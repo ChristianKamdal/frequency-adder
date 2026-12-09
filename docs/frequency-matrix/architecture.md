@@ -1,0 +1,212 @@
+# Frequency matrix chip – architecture note
+
+Status: working assumptions and hand estimates (typical process values, not foundry data). A separate chip from the single frequency adder (FA) modelled in this repo. Date: 2026-12-09.
+
+Files in this folder:
+- `HANDOFF.md` – summary for continuing in a new session
+- `examples.md`, `example_3bit.py`, `example_8bit.py` – worked configurations, computed with the engines' arithmetic
+- `architecture.md` – this note
+- `cost_power_model.py` – die cost and power model vs number of FAs (`python cost_power_model.py --plot`)
+- `cost_power.csv`, `cost_power.png` – model output
+
+## Goal
+A programmable, high-density matrix that connects the inputs and outputs of many frequency adders (FAs) on one die, with **64 input pins (x = 64) and 16 output pins (y = 16)** in an LQFP128. **Target: M = 20 000 FAs with 13 sum engines at 200 MHz (0.5 ms update), ~6.6 mm die, ~$2.18 silicon, ~94 mW** (see *Sizing*).
+- Every signal is a separate square wave; the information is in its edges (its frequency).
+- **Frequency range: 0 Hz to 2 MHz.** 0 Hz is an input held constant high or constant low. Full scale K = f_FA / 100 = 2 MHz at 200 MHz, as the single FA; sums clamp at K. The slowest non-zero input is set by the global timeout (settable, up to ~20 s, i.e. down to ~0.05 Hz). See *Input measurement*.
+- Every FA input (A0–A62) and ADD/SUB can be connected to any source: an external input, any FA output, constant low, constant high, or a constant-frequency source C1–C8. Every output pin can take any source.
+- Fan-out: one source can feed any number of destinations.
+- Configuration is loaded from outside over a serial bus. It is fixed while running and updated while no data flows; live updates may come later.
+
+## Design principle: simplicity and traceability
+The main use is to take a set of wanted input signals and get a wanted signal on each output pin. The chip must therefore behave exactly like a board of single FA chips wired together:
+- **Pure connections only.** Each destination selects one source. No weight field and no sign bit: they would give several ways to reach the same result and make a configuration harder to trace back.
+- **Each FA is unchanged:** `min(Σ inputs, K)` in ADD, `max(0, K − Σ inputs)` in SUB. Differences are built from SUB mode (A − B = SUB(B, SUB(A))); multiples by repeated connections (3 × A = A on three inputs).
+- **A configuration is a netlist.** A host tool can draw it as a schematic, trace any output back to its inputs, and simulate it with the existing single-FA Python model.
+- The only difference from wired chips: FAs inside the chip pass exact values (no NCO jitter or extra gate time per stage), so results are slightly more precise, never different in behaviour.
+- No extra computational blocks unless a requirement forces them.
+- **Constant-frequency sources C1–C8 (decided).** Plain connections cannot divide, so from nothing only 0 Hz and K = 2 MHz can be made. Eight extra source addresses each hold a 48-bit frequency written over SPI (e.g. C1 = 1.000000 Hz). They are constants like constant low/high, not computation, so configurations stay plain netlists. Resolution 0.7 µHz; absolute accuracy that of the 200 MHz clock. An external reference on an input pin (e.g. GPS 1PPS) remains possible when better accuracy is needed. See [examples.md](examples.md).
+
+## Options considered
+
+| Option | Verdict |
+|---|---|
+| S-T-S / TDM time switch (640 to 25 000 × 64 kb/s channels) | Rejected. Routing an edge signal needs 1 bit per clock (200 Mb/s per route), so 25 000 TDM channels at 200 MHz carry only about 8 edge routes. |
+| Unclocked space crossbar for edges (one multiplexer per destination) | Works and gives full any-to-any connection with fan-out, but grows with M². M = 380 in 65 nm: 446 × 24 384 crossbar (10.9 M crosspoints), die ~38 mm², 0.3–0.9 W. Not practical in 180 nm (~325 mm²). |
+| **Value routing (recommended)** | Measure each source once and route measured frequency values with a time-switch-style list memory. See below. |
+
+## Block diagram
+
+```
+ 64 input pins ─> Front end ×64 ─────> Value RAM ──────────> Output ×16 ───────> 16 output pins
+                  (sync, edge,         (64 + M values,        (NCO or raw)
+                   measure; 200 MHz)    const 0 / 1)
+                                         │        ▲
+                                    read │        │ write back FA results
+                                         ▼        │
+                  List RAM ×B ─────> Sum engines ×B
+                  (M lists, 64        (add, ADD/SUB clamp; 200 MHz)    
+                   entries each)
+                        ▲
+ Quad SPI ──────> Config logic ──────> clock divider N, input enables, output sources
+ UPDATE pin       (shadow banks, commit, readback, CRC, lock)
+
+ SYNC pin ──────────> phase reset of output NCOs with "follow SYNC" set
+ CLK pair 200 MHz ────> one clock domain for front ends, NCOs, SRAM and engines
+```
+
+Clock domains: one 200 MHz domain for everything except the configuration logic, which runs on SCLK.
+
+**The matrix** is the list RAM, the value RAM and the read side of the sum engines. The matrix and the FAs are merged: each FA is one list in the list RAM, one slot in the value RAM, and a share of an engine's time. Only the input measurement (front ends) and the NCOs remain as separate blocks, at the pins.
+
+## Recommended architecture: value routing
+1. **Front end, once per external input:** synchroniser, edge detect, start and n registers, and a shared divider, as in today's FA, with a 32-bit timestamp and an adaptive timeout (see *Input measurement*). The result is a 48-bit frequency value (NCO step units).
+2. **Value RAM:** one 48-bit value plus the current logic level for every source: 64 external inputs, M FA results, constant low, constant high, and the 8 constant-frequency sources C1–C8 (values from SPI registers).
+3. **List RAM (the "switch"):** for each FA, up to 63 source addresses plus one ADD/SUB source address. No weight or sign bit (see design principle). One source-select register per output pin.
+4. **Sum engines:** each reads its lists in order (one entry per clock), adds the values, applies the ADD/SUB clamp (`min(Σf, K)` / `max(0, K − Σf)`), and writes the result back to the value RAM as a new source.
+5. **One 48-bit NCO per output pin (16).** Each regenerates a square wave at its selected source's frequency, with independent phase, up to full scale K = 2 MHz. An FA that feeds another FA passes its value directly, with no NCO and no re-measurement.
+6. **Raw pass-through (decided).** Each output pin has one source-select register, and the source type decides the path, so no extra mode bit is needed:
+   - an external input → the pin carries a raw copy of that input's edges (a 66:1 multiplexer per output: 64 inputs + constant low/high), with no regeneration and only gate delay of a few ns;
+   - an FA → the pin carries the 48-bit NCO output (≤ 2 MHz, independent phase);
+   - constant low / high → the pin is held low / high.
+7. **SYNC (decided).** One dedicated SYNC input pin. A rising edge resets the phase of every output NCO whose "follow SYNC" bit is set, so selected outputs (also across chips) start in phase; an SPI "sync now" command does the same. SYNC cannot go through the matrix (it carries numbers, not edge timing), and internal FAs have no NCOs, so there is no per-FA SYNC. Outputs in pass-through follow their input's phase and ignore SYNC.
+
+Example: FA_1 to output pin 1 and to FA_2 input 3 = two configuration entries (output pin 1 source = FA_1; FA_2 list entry 3 = FA_1), then a commit. Pin 1 carries a square wave regenerated at FA_1's frequency; FA_2 uses FA_1's exact value.
+
+Properties:
+- Any-to-any connection with free fan-out.
+- A shared source is measured once, so all FAs that use it see the same value.
+- Cascades pass exact values, adding no NCO jitter and no extra gate time at each stage.
+- The host orders the lists so that one pass is enough. A loop uses the previous pass's value, so it acts as an integrator.
+
+## Protection
+- **No shorts inside the matrix.** Each destination selects one source (multiplexer or memory address), so a net never has two drivers. An invalid source address reads as constant low and is flagged at commit.
+- **Constant low and high are values, not supply nets.** In the core they are two reserved addresses; in the pass-through multiplexer and NCOs they come from tie-low and tie-high cells. Selecting them never joins anything to ground or the supply.
+- **Fixed pin directions:** the 64 signal inputs are input only and the 16 outputs are output only, so no configuration can drive against an external signal. UPDATE is input only. The SPI data lines are high-Z while CS_N is high.
+- **Output pins:** current-limited pads (e.g. 4–8 mA); a high-Z setting per pin separate from constant low, which is also the reset state; readback of each pin's level, with a status flag (and optional switch-off) if it disagrees with the driven level.
+- **Simultaneous switching:** one I/O supply pair per ~6 outputs, interleaved with the output pins.
+- **Loops:** the host numbers the FAs in calculation order. The engine checks that FA k only uses external inputs, constants and FAs numbered below k (one comparator). A violation sets a flag, and the entry reads as 0 or the commit is rejected; an "allow loops" bit permits intentional feedback.
+- Standard ESD protection on all pins.
+
+## Input measurement and low frequencies
+Decided 2026-12-09.
+
+| Item | Single FA today | Matrix chip |
+|---|---|---|
+| Timestamp | 27 bits (wraps after 0.67 s) | **32 bits** (wraps after 21 s) |
+| Values and NCOs | 32 bits (steps of 0.047 Hz) | **48 bits** (steps of 0.7 µHz) |
+| Gate (minimum measurement time) | 0.5 ms | 0.5 ms, unchanged |
+| Timeout | fixed 2 ms | **global timeout settable over SPI** (up to ~20 s); sets the slowest non-zero input |
+| Stop detection | gate + timeout | **adaptive**: an input counts as stopped once its next edge is overdue by k of its own last periods; k settable over SPI (2, 4 or 8, a shift; default 4), never longer than the global timeout |
+
+- A measurement ends at the first edge after the gate, so a slow input completes after one period without a longer gate, and fast inputs still update every 0.5 ms.
+- Behaviour on an input:
+
+| Change | New value appears after |
+|---|---|
+| Faster (e.g. 1 → 40 Hz) | 1–2 periods of the new frequency (≥ 0.5 ms gate); the first value spans old and new signal |
+| Slower (e.g. 40 → 1 Hz) | 1–2 periods of the new frequency (physical limit). With a large drop the input may first be declared stopped (reads 0 Hz) until the new edges arrive |
+| Stops (held high or low) | k periods of the last frequency (adaptive); 0 Hz is reported, never an unmeasured in-between value |
+| Never toggled | reads 0 Hz |
+
+- Hardware: +5 bits in the shared timestamp and each of the 64 start registers; overdue check "time since last edge × n > k × c" with k a power of 2 (a shift) plus one shared multiplier in the scanner; continuous scan of the 64 inputs (~0.3 µs per sweep). All inside the front ends: the FAs, the matrix and the configuration's meaning are unchanged.
+- Checked in the single-FA Python model (gate 0.5 ms, 32-bit timestamp): 3 × 1 Hz → 2.9337 Hz with 32-bit values, 2.999998 Hz with 48-bit; 0.1 Hz → 0.0931 / 0.100000 Hz; 1.234567 MHz unchanged, first output after 0.5 ms. The adaptive timeout is not yet in the model.
+- Cost: +0–5 % die cost (wider value RAM copies) and ~+1 mW (wider NCOs, continuous scan); included in the tables below.
+
+## Clock scheme
+- **CLK** is an input of at least 200 MHz. Make it a differential pair (LVDS): above ~200–250 MHz single-ended 1.8 V gets difficult, and a differential pair tolerates core switching noise better.
+- **Decided: CLK = 200 MHz, one clock domain.** Front ends, timestamp, NCOs, SRAM and sum engines all run at 200 MHz (K = 2 MHz). No ÷N and no 400 MHz matrix clock; more throughput comes from more engines.
+- **Input limit:** the synchronisers handle inputs up to ~f_FA / 4 (~50 MHz), far above the 2 MHz range. K = f_FA / 100 fixes f_FA at 200 MHz for a 2 MHz full scale.
+- **Timers:** gate, global timeout and k are programmed over SPI; gate and timeout in FA clock cycles.
+- **Option:** an on-chip PLL from a 10–25 MHz crystal would remove the external 200 MHz oscillator (20–60 mW, the largest consumer in the system), at the cost of an analogue block.
+
+## Sizing
+M_max ≈ update period × f_matrix × B / 64 (one value-RAM read per list entry; B = number of sum engines).
+
+| f_matrix | Engines B | M_max, 0.5 ms update | M_max, 0.25 ms update |
+|---|---|---|---|
+| 200 MHz | 1 | ~1 560 | ~780 |
+| 400 MHz | 1 | ~3 100 | ~1 560 |
+| 200 MHz | 2 | ~3 100 | ~1 560 |
+| 200 MHz | 4 | ~6 200 | ~3 100 |
+
+- **Preferred lever: more engines.** The lists split into B banks, each with its own engine. Each engine needs a read port into the value RAM, so use one dual-port copy per 2 engines; a copy is (64 + M + 2) × 48 bit, ~195 kbit at M = 4 000. This works in 180 nm too.
+- **Higher f_matrix** is realistic in 65 nm (SRAM at 400–500 MHz), but not in 180 nm, where ~200 MHz is the ceiling.
+- **Area eventually limits M.** The list RAM grows by 64 × log₂(sources) bits per FA, and the value RAM copies grow roughly with M².
+- **Shadow bank:** if updates only ever happen while idle, it can be dropped to halve the list RAM.
+
+In 180 nm the SRAM is ~7× larger: the list RAM for M = 4 000 alone is ~20–40 mm², and a 7 mm die holds only ~3 000 FAs. 65 nm (low-power variant) is the natural node.
+
+## Die cost and power vs number of FAs (65 nm, model output)
+
+From `cost_power_model.py` (0.5 ms update, engines at 200 MHz, shadow bank, low-power process). Die cost is silicon only, for a good die: 300 mm wafer at US$3 000, 0.1 defects/cm², Poisson yield. LQFP128 packaging and test add roughly US$0.5–1 per chip.
+
+| FAs | Engines | SRAM | Die | Die cost | Chip power |
+|---|---|---|---|---|---|
+| 1 000 | 1 | 1.5 Mbit | 2.0 × 2.0 mm (pad-limited) | $0.20 | 12 mW |
+| 4 000 | 3 | 6.5 Mbit | 2.9 × 2.9 mm | $0.40 | 21 mW |
+| 10 000 | 7 | 20 Mbit | 4.5 × 4.5 mm | $1.02 | 44 mW |
+| 15 000 | 10 | 31 Mbit | 5.5 × 5.5 mm | $1.50 | 67 mW |
+| 20 000 | 13 | 45 Mbit | 6.6 × 6.6 mm | $2.18 | 94 mW |
+| 25 000 | 16 | 58 Mbit | 7.3 × 7.3 mm | $2.78 | 123 mW |
+
+![Die cost and power vs number of FAs](cost_power.png)
+
+- Cost and power grow almost linearly with the number of FAs. Below ~2 000 FAs the 128 pads set the die size.
+- Up to ~10 000 FAs, packaging and test cost more than the silicon.
+
+## Thermal limit without a heat sink
+- LQFP128 (14 × 20 mm) on a 4-layer board: θJA ≈ 40–50 °C/W (exposed-pad variant ≈ 25–30 °C/W).
+- Budget at 125 °C junction: ~0.8–1 W at 85 °C ambient (industrial), ~1.1–1.4 W at 70 °C (commercial).
+- The chip uses ≤ ~125 mW even at 25 000 FAs (temperature rise ≈ 5–7 °C), so **heat does not limit M**; power alone would allow ~100 000 FAs.
+- **Die size limits M first:** ~7 × 7 mm is a practical ceiling for this package body (confirm with the assembly house), which gives **~20 000–24 000 FAs** (~30 000 without the shadow bank).
+- A general-purpose 65 nm process adds ~0.1–0.2 W SRAM leakage at 20 000 FAs; still no heat sink needed, but the low-power variant is preferred.
+
+## Power breakdown (65 nm, M = 4 000, 4 engines)
+
+| Block | Power |
+|---|---|
+| SRAM reads (list RAM and value RAM) | ~8–12 mW |
+| Sum engines, clock tree, control | ~3–8 mW |
+| SRAM leakage (~7 Mbit) | ~1–2 mW (low-power process), 10–20 mW (general-purpose) |
+| CLK receiver (LVDS) | ~2–3 mW |
+| Front ends, 64 inputs (synchronisers at 200 MHz) | ~1 mW |
+| 16 output NCOs | ~1 mW |
+| 16 output pads at 2 MHz into 15 pF | ~2 mW |
+| 64 input pads | ~0.4 mW |
+| **Chip** | **~20–45 mW** |
+
+- **The outputs are not the largest consumer.** NCO outputs stop at full scale K = 2 MHz, so each costs ~0.1 mW. Raw pass-through of a 2 MHz input costs the same.
+- **On the chip, memory traffic dominates** (SRAM reads plus leakage).
+- **In the system, the external 200 MHz oscillator (20–60 mW) is the largest consumer**, more than the chip. An on-chip PLL is the biggest remaining saving.
+
+## Package: LQFP128 (14 × 20 mm), all pins used
+
+| Pins | Count |
+|---|---|
+| Signal inputs | 64 |
+| Signal outputs | 16 |
+| CLK pair (LVDS) | 2 |
+| Quad SPI (SCLK, CS_N, IO0–IO3) | 6 |
+| UPDATE, RST_N, BOOT, IRQ | 4 |
+| JTAG | 5 |
+| I/O supply (9 pairs: ~6 for inputs and control, 3 for the outputs) | 18 |
+| Core supply (4 pairs) | 8 |
+| Clock receiver supply | 2 |
+| SYNC | 1 |
+| Extra ground next to the outputs | 2 |
+| **Total** | **128** |
+
+- **Decided: 16 outputs** (19 was the maximum). The 3 freed pins are used for SYNC and two extra grounds next to the outputs.
+- The package is set by the pin count, not by M.
+
+## Configuration interface
+- **Quad SPI slave** (SCLK, CS_N, IO0–IO3), with an optional UPDATE pin. A full load of 3.3 Mbit (M = 4 000) takes ~17 ms at 50 MHz; plain SPI at 10 MHz would take ~0.33 s.
+- **Writes** go to the shadow bank (lists, output sources, constant-frequency values C1–C8, input enables, gate, global timeout, k, follow-SYNC bits). A commit command or a pulse on UPDATE swaps banks in one step; with UPDATE wired in parallel, several chips can switch together.
+- **Clock:** configuration writes are clocked by SCLK, so they work with the system clock stopped.
+- **Readback** of both banks. Burst writes with auto-increment.
+- **Reset:** every destination selects constant low; all output pins are high-Z.
+- **Optional:** boot from an external SPI flash via the BOOT pin; a CRC check before commit; a lock bit; a status register.
+
+## Open questions
+- Default values for the global timeout and k at reset (proposal: timeout 2 s, k = 4).
+- On-chip PLL (removes the external 200 MHz oscillator) or not.

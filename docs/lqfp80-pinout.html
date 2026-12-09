@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frequency adder LQFP-80 pinout</title>
+<meta name="claude:search" content="Datasheet-style pinout page for a frequency adder chip in an LQFP-80 package. Shows the package outline with all 80 pins labelled and colour-coded by type, the internal block diagram drawn inside the package, a full pin table and the reasoning behind the pin placement. Also called a pin map, pin assignment or package drawing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm component datasheet, precise and factual.
+   IDEA: the pinout page of a chip datasheet.
+   PICTURE: the LQFP-80 package seen from above, pins labelled, blocks drawn on the die.
+   COLOUR and TYPE: white, ink, one deep teal; pin types in a few muted hues. Libre Caslon titles, Inter text.
+   LAYOUT: title, the package drawing large, legend, pin table, placement notes. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e6eaec);--mut:light-dark(#5d646d,#9aa4ab);--rule:light-dark(#d9dde1,#26343a);--teal:light-dark(#0b5d63,#5fc2c9);--die:light-dark(#f4f6f7,#152126);--body:light-dark(#2a2e33,#1b2a30);--in:light-dark(#14161a,#e6eaec);--ctl:light-dark(#8a5a00,#e3b660);--clk:light-dark(#b42318,#ff8a80);--out:light-dark(#1d4ed8,#8ab4ff);--pwr:light-dark(#0b5d63,#5fc2c9);--tst:light-dark(#6b4fa0,#c2a8f0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:26px;margin-bottom:14px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.lede{color:var(--mut);max-width:68ch;margin:12px 0 0}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band" style="padding-bottom:8px">
+<h1>Frequency adder, LQFP-80 pinout</h1>
+<p class="lede">63 frequency inputs, ADD/SUB on A63, shared external clock, SYNC and scan test. Ten supply pins, at least one I/O supply pair on every side. Suggested layout, top view.</p>
+</header>
+
+<style>
+.pkg{margin:0;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:32px;align-items:start}
+.pkg svg{width:100%;height:auto;max-width:900px;display:block;color:var(--ink);font-family:Inter,system-ui,sans-serif}
+.pkg figcaption{font-size:14px;color:var(--mut)}
+.leg{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px;font-size:14px;color:var(--ink)}
+.leg li{display:flex;gap:10px;align-items:center}
+.sw{width:14px;height:14px;border-radius:3px;flex:none}
+.counts{font-size:14px;border-top:1px solid var(--rule);padding-top:12px;display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+.counts span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.pkg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="padding-top:12px">
+<figure class="pkg">
+<svg id="pkg" viewBox="0 0 980 980" role="img" aria-label="Top view of the LQFP-80 package with all 80 pins labelled and the chip's signal chain drawn on the die: input ring, period meters, scanner, shared divider, sum, ADD/SUB with clamp, NCO, clock and reset, scan test control."></svg>
+<div>
+<ul class="leg" id="leg"></ul>
+<div class="counts" id="counts"></div>
+<figcaption style="margin-top:16px">Pin 1 is marked by the dot. Numbering runs anticlockwise from the top of the left side, as on every LQFP. SCAN_IN shares pin 1 (A0) and SCAN_OUT shares pin 74 (SQ_OUT) when TEST_MODE is high.</figcaption>
+</div>
+</figure>
+</section>
+
+<style>
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:13px;color:var(--mut)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;width:4em}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;border:1px solid currentColor;white-space:nowrap}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.filters button{font:500 14px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--rule);background:none;color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+</style>
+<section class="band">
+<h2>Pin table</h2>
+<div class="filters" id="flt" role="group" aria-label="Filter by pin type"></div>
+<table class="stack"><thead><tr><th>Pin</th><th>Name</th><th>Type</th><th>Side</th><th>Note</th></tr></thead><tbody id="tb"></tbody></table>
+</section>
+
+<style>
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 36px}
+.notes h3{font:600 16px Inter,system-ui,sans-serif;margin:0 0 6px}
+.notes p{margin:0;color:var(--mut)}
+</style>
+<section class="band" style="border-top:1px solid var(--rule)">
+<h2>Why the pins sit where they do</h2>
+<div class="notes">
+<div><h3>Clock between quiet supplies</h3><p>CLK (78) sits between core VSS (77) and core VDD (79), so no switching signal runs next to it. The pins on both sides of the clock are supplies, which act as shields.</p></div>
+<div><h3>CLK and SYNC side by side</h3><p>SYNC (76) must meet setup and hold against CLK on every chip. Keeping the two pins two apart lets the board route them as a matched pair.</p></div>
+<div><h3>Output away from the clock</h3><p>SQ_OUT (74) is the only output that switches. It sits four pins from CLK, beside the static ADD/SUB pin and the last input.</p></div>
+<div><h3>One I/O supply pair per side</h3><p>VDDIO/VSSIO pairs sit in the middle of the left, bottom and right sides, so every input has a short return path. Core supplies take the top and the left corner.</p></div>
+<div><h3>Inputs in blocks of eight</h3><p>A0–A49 run in groups of eight or nine between supply pairs, in order around the package. The PCB fan-out stays regular and A-numbers are easy to find.</p></div>
+<div><h3>Test pins in one corner</h3><p>TEST_MODE (39) and SCAN_EN (40) sit together at the bottom-right corner. Tie both low in normal use; they are only driven by the tester.</p></div>
+</div>
+<p style="margin-top:24px;font-size:14px;color:var(--mut)">Suggested layout for discussion, not a foundry-checked pad ring. The real ring also depends on the chosen I/O library and on how many supply pins the pad cells need.</p>
+</section>
+
+<script>
+{
+const T={in:['Input','--in'],ctl:['Control input','--ctl'],clk:['Clock','--clk'],out:['Output','--out'],pwr:['Supply','--pwr'],tst:['Test input','--tst']};
+const P=[];
+const add=(name,type,note='')=>P.push({n:P.length+1,name,type,note});
+const A=(i)=>add('A'+i,'in',i===0?'Shared: SCAN_IN in test mode':'');
+// Left, pins 1-20
+for(let i=0;i<8;i++)A(i);add('VDDIO','pwr','I/O supply');add('VSSIO','pwr','I/O ground');for(let i=8;i<16;i++)A(i);add('VDD','pwr','Core supply');add('VSS','pwr','Core ground');
+// Bottom, 21-40
+for(let i=16;i<24;i++)A(i);add('VDDIO','pwr','I/O supply');add('VSSIO','pwr','I/O ground');for(let i=24;i<32;i++)A(i);add('TEST_MODE','tst','High: scan test; tie low');add('SCAN_EN','tst','Shift enable; tie low');
+// Right, 41-60
+for(let i=32;i<41;i++)A(i);add('VDDIO','pwr','I/O supply');add('VSSIO','pwr','I/O ground');for(let i=41;i<50;i++)A(i);
+// Top, 61-80
+for(let i=50;i<63;i++)A(i);add('SQ_OUT','out','Square wave out; SCAN_OUT in test mode');add('ADD/SUB','ctl','A63: low = ADD, high = SUB; may toggle (FSK)');add('SYNC','ctl','Rising edge resets NCO phase; synchronous to CLK');add('VSS','pwr','Core ground, clock shield');add('CLK','clk','External clock, shared between chips');add('VDD','pwr','Core supply, clock shield');add('RST_N','ctl','Active-low reset');
+const side=n=>n<=20?'Left':n<=40?'Bottom':n<=60?'Right':'Top';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const col=t=>`var(${T[t][1]})`;
+
+// Package drawing
+const B0=200,B1=780,L=22,pitch=26,c0=243;
+let g=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>`;
+g+=`<rect x="${B0}" y="${B0}" width="${B1-B0}" height="${B1-B0}" rx="10" fill="var(--die)" stroke="currentColor" stroke-width="1.5"/>`;
+g+=`<circle cx="${B0+24}" cy="${B0+24}" r="7" fill="currentColor"/>`;
+g+=`<text x="${(B0+B1)/2}" y="${B0+34}" text-anchor="middle" font-size="15" font-weight="600" fill="currentColor">Frequency adder · LQFP-80 · top view</text>`;
+for(const p of P){
+ const s=side(p.n),c=col(p.type);let i,x,y,lead,lab,num;
+ if(s==='Left'){i=p.n-1;y=c0+pitch*i;lead=`<rect x="${B0-L}" y="${y-6}" width="${L}" height="12" fill="${c}"/>`;lab=`<text x="${B0-L-6}" y="${y}" text-anchor="end" dominant-baseline="central" font-size="12" fill="${c}">${esc(p.name)}</text>`;num=`<text x="${B0+8}" y="${y}" dominant-baseline="central" font-size="10" fill="var(--mut)">${p.n}</text>`;}
+ else if(s==='Bottom'){i=p.n-21;x=c0+pitch*i;lead=`<rect x="${x-6}" y="${B1}" width="12" height="${L}" fill="${c}"/>`;lab=`<text transform="translate(${x},${B1+L+6}) rotate(-90)" text-anchor="end" dominant-baseline="central" font-size="12" fill="${c}">${esc(p.name)}</text>`;num=`<text x="${x}" y="${B1-10}" text-anchor="middle" font-size="10" fill="var(--mut)">${p.n}</text>`;}
+ else if(s==='Right'){i=p.n-41;y=B1-(c0-B0)-pitch*i;lead=`<rect x="${B1}" y="${y-6}" width="${L}" height="12" fill="${c}"/>`;lab=`<text x="${B1+L+6}" y="${y}" dominant-baseline="central" font-size="12" fill="${c}">${esc(p.name)}</text>`;num=`<text x="${B1-8}" y="${y}" text-anchor="end" dominant-baseline="central" font-size="10" fill="var(--mut)">${p.n}</text>`;}
+ else{i=p.n-61;x=B1-(c0-B0)-pitch*i;lead=`<rect x="${x-6}" y="${B0-L}" width="12" height="${L}" fill="${c}"/>`;lab=`<text transform="translate(${x},${B0-L-6}) rotate(-90)" dominant-baseline="central" font-size="12" fill="${c}">${esc(p.name)}</text>`;num=`<text x="${x}" y="${B0+16}" text-anchor="middle" font-size="10" fill="var(--mut)">${p.n}</text>`;}
+ g+=lead+lab+num;
+}
+// Blocks on the die
+const blk=(x,y,w,h,t,s,hi)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="var(--bg)" stroke="${hi?'var(--teal)':'currentColor'}" stroke-width="${hi?1.6:1}"/><text x="${x+w/2}" y="${y+h/2-(s?8:0)}" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="600" fill="currentColor">${t}</text>`+(s?`<text x="${x+w/2}" y="${y+h/2+10}" text-anchor="middle" dominant-baseline="central" font-size="11" fill="var(--mut)">${s}</text>`:'');
+const ar=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="1.2" marker-end="url(#ar)"/>`;
+g+=blk(250,262,480,48,'Input ring ×64','Schmitt trigger + 2-FF synchroniser, A0–A62 and ADD/SUB');
+g+=blk(250,340,480,48,'Period meters ×63','n periods, c clocks, gate ≥ T, timeout → 0 Hz');
+g+=blk(250,418,150,48,'Scanner','round-robin select');
+g+=blk(430,418,300,48,'Shared divider + MUX','step = n·2³² / c');
+g+=blk(560,496,170,48,'Sum S','+new − old');
+g+=blk(250,496,280,48,'ADD/SUB + clamp','S or K − S, 0 … K = 2³²/100',1);
+g+=blk(250,574,280,48,'NCO, 32-bit phase','top bit → SQ_OUT · SYNC resets');
+g+=blk(560,574,170,48,'Clock + reset','CLK tree, RST_N sync');
+g+=blk(250,652,480,40,'Scan test control','TEST_MODE, SCAN_EN · SCAN_IN on A0, SCAN_OUT on SQ_OUT');
+g+=ar(490,310,490,338)+ar(580,388,580,416)+ar(400,442,428,442)+ar(645,466,645,494)+ar(560,520,532,520)+ar(390,544,390,572);
+g+=`<text x="${(B0+B1)/2}" y="${B1-28}" text-anchor="middle" font-size="12" fill="var(--mut)">Inputs arrive from all four sides; control, clock and output pins are on the top edge.</text>`;
+document.getElementById('pkg').innerHTML=g;
+
+// Legend and counts
+const cnt={};P.forEach(p=>cnt[p.type]=(cnt[p.type]||0)+1);
+document.getElementById('leg').innerHTML=Object.entries(T).map(([k,[l,v]])=>`<li><span class="sw" style="background:var(${v})"></span>${l}</li>`).join('');
+document.getElementById('counts').innerHTML=[['Frequency inputs A0–A62',cnt.in],['Control (ADD/SUB, SYNC, RST_N)',cnt.ctl],['Clock',cnt.clk],['Output',cnt.out],['Test',cnt.tst],['Supply',cnt.pwr],['Total',P.length]].map(([a,b])=>`<span>${a}</span><span>${b}</span>`).join('');
+
+// Table with filter
+let cur='all';
+const flt=document.getElementById('flt'),tb=document.getElementById('tb');
+const opts=[['all','All 80'],...Object.entries(T).map(([k,[l]])=>[k,l])];
+flt.innerHTML=opts.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${l}</button>`).join('');
+const draw=()=>{tb.innerHTML=P.filter(p=>cur==='all'||p.type===cur).map(p=>`<tr><td class="n">${p.n}</td><td><strong>${esc(p.name)}</strong></td><td><span class="tag" style="color:${col(p.type)}">${T[p.type][0]}</span></td><td>${side(p.n)}</td><td>${esc(p.note)}</td></tr>`).join('');
+ for(const b of flt.children)b.setAttribute('aria-pressed',b.dataset.k===cur);};
+flt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;draw();});
+draw();
+}
+</script>
+</body>
+</html>
