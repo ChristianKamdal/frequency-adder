@@ -4,7 +4,9 @@ Status: working assumptions and hand estimates (typical process values, not foun
 
 Files in this folder:
 - `HANDOFF.md` – summary for continuing in a new session
-- `examples.md`, `example_3bit.py`, `example_8bit.py` – worked configurations, computed with the engines' arithmetic
+- `capabilities.md` – what one chip can do (summary of the 2026-12-09 investigation)
+- `examples.md`, `example_3bit.py`, `example_8bit.py`, `example_band_mul.py` – worked configurations, computed with the engines' arithmetic
+- `speech/` – audio and spoken-letter investigation (FFT signatures, recognition simulation, zero crossings)
 - `architecture.md` – this note
 - `cost_power_model.py` – die cost and power model vs number of FAs (`python cost_power_model.py --plot`)
 - `cost_power.csv`, `cost_power.png` – model output
@@ -62,7 +64,7 @@ Clock domains: one 200 MHz domain for everything except the configuration logic,
 1. **Front end, once per external input:** synchroniser, edge detect, start and n registers, and a shared divider, as in today's FA, with a 32-bit timestamp and an adaptive timeout (see *Input measurement*). The result is a 48-bit frequency value (NCO step units).
 2. **Value RAM:** one 48-bit value plus the current logic level for every source: 64 external inputs, M FA results, constant low, constant high, and the 8 constant-frequency sources C1–C8 (values from SPI registers).
 3. **List RAM (the "switch"):** for each FA, up to 63 source addresses plus one ADD/SUB source address. No weight or sign bit (see design principle). One source-select register per output pin.
-4. **Sum engines:** each reads its lists in order (one entry per clock), adds the values, applies the ADD/SUB clamp (`min(Σf, K)` / `max(0, K − Σf)`), and writes the result back to the value RAM as a new source.
+4. **Sum engines:** each reads its lists in order (one entry per clock), adds the values, applies the ADD/SUB clamp (`min(Σf, K)` / `max(0, K − Σf)`), and writes the result back to the value RAM as a new source. Each list stores its length (6 bits), so unconnected inputs are skipped, and passes are scheduled by dependency level (see *Pass scheduling*).
 5. **One 48-bit NCO per output pin (16).** Each regenerates a square wave at its selected source's frequency, with independent phase, up to full scale K = 2 MHz. An FA that feeds another FA passes its value directly, with no NCO and no re-measurement.
 6. **Raw pass-through (decided).** Each output pin has one source-select register, and the source type decides the path, so no extra mode bit is needed:
    - an external input → the pin carries a raw copy of that input's edges (a 66:1 multiplexer per output: 64 inputs + constant low/high), with no regeneration and only gate delay of a few ns;
@@ -77,6 +79,15 @@ Properties:
 - A shared source is measured once, so all FAs that use it see the same value.
 - Cascades pass exact values, adding no NCO jitter and no extra gate time at each stage.
 - The host orders the lists so that one pass is enough. A loop uses the previous pass's value, so it acts as an integrator.
+
+## Pass scheduling (decided)
+- **List length per FA (6 bits).** Engines read only the connected entries, so a pass takes as long as the configuration actually used, not 64 × M entries.
+- **Dependency levels.** The host gives each FA a level = the longest path from a source (external input, constant, C1–C8) to that FA, and stores the lists grouped by level. All B engines share the lists of one level, then wait at a barrier (pipeline drain, ~5 clocks) before the next level starts. Every FA therefore sees this pass's results of the FAs it reads, even when they ran on another engine, and one pass computes any loop-free configuration.
+- **Pass time** ≈ Σ over levels of (connected entries + ADD/SUB reads in the level / B, rounded up, but at least the longest single list) + ~5 clocks per level.
+- **Passes run only when something changed (decided).** A pass starts when a front end delivers a new measured value that differs from the stored one, an input level changes, or a commit / SPI write changes the configuration or C1–C8. Changes that arrive during a pass trigger one more pass afterwards (coalesced). Otherwise the engines are clock-gated and the SRAM is not read. A configuration bit selects free-running passes instead, for configurations that rely on loops (integrators, delay chains).
+- Capacity is unchanged: 20 000 FAs, 13 engines. The worst case (inputs changing continuously, full configuration) is the same as before: ~0.5 ms per pass, ~94 mW. A full configuration (20 000 FAs × 64 entries) still takes ~0.5 ms per pass; small or shallow configurations are much faster.
+- Example 3 (8-bit input, 28 FAs, 5 levels, 50 entries + 28 ADD/SUB reads): ~45 clocks ≈ 0.2 µs per pass when it is the whole configuration, so a pin change reaches output 1/2 in < 1 µs (was ≤ 1 ms with fixed 64 × M passes).
+- Power effect (Example 4, speech, 432 FAs, ~12 300 entries per pass): back-to-back passes ~45–70 mW, change-triggered passes ~10–30 mW (then mostly SRAM leakage of the 45 Mbit and the CLK receiver). With active frequency inputs, measured values change at most about every 0.5 ms per input, so passes stay far below back-to-back. The cost model keeps the worst case (passes always full). Cost: a value comparator per front end and a dirty flag, a few hundred gates.
 
 ## Protection
 - **No shorts inside the matrix.** Each destination selects one source (multiplexer or memory address), so a net never has two drivers. An invalid source address reads as constant low and is flagged at commit.
@@ -120,7 +131,7 @@ Decided 2026-12-09.
 - **Option:** an on-chip PLL from a 10–25 MHz crystal would remove the external 200 MHz oscillator (20–60 mW, the largest consumer in the system), at the cost of an analogue block.
 
 ## Sizing
-M_max ≈ update period × f_matrix × B / 64 (one value-RAM read per list entry; B = number of sum engines).
+M_max ≈ update period × f_matrix × B / 64 (one value-RAM read per list entry; B = number of sum engines). This is the worst case with all 64 entries connected; with list lengths, the pass time follows the connected entries (see *Pass scheduling*).
 
 | f_matrix | Engines B | M_max, 0.5 ms update | M_max, 0.25 ms update |
 |---|---|---|---|

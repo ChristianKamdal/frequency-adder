@@ -27,7 +27,8 @@ is unchanged and is defined by the existing model and `docs/design-notes.md`.
 | Output pins | One source select per output: external input → raw pass-through of its edges (output follows the input, including its phase); FA → 48-bit NCO; constant → held low/high. |
 | Package | LQFP128, all 128 pins used (pin budget in architecture.md). |
 | Clock | CLK = 200 MHz, differential (LVDS); one clock domain for front ends, NCOs, SRAM and engines (K = 2 MHz). |
-| Scaling | More sum engines (B) is the preferred lever: M_max ≈ T_update × f_matrix × B / 64. |
+| Scaling | More sum engines (B) is the preferred lever: M_max ≈ T_update × f_matrix × B / 64 (worst case, all entries connected). |
+| Pass scheduling | List length per FA (6 bits, unconnected inputs skipped); FAs grouped by dependency level, all engines share a level, barrier between levels, so one pass computes any loop-free configuration. Full 20 000-FA configuration ~0.5 ms per pass; Example 3 alone ~0.2 µs per pass (< 1 µs pin to output). Passes run only when an input value/level or the configuration changes (decided; free-running mode for loop configurations); capacity stays 20 000 FAs, worst case unchanged (~94 mW), Example 4 speech ~10–30 mW instead of ~45–70 mW. |
 | Configuration | The matrix is updated by writing chip RAM: list RAM entries (source address per FA input / ADD/SUB), output source selects, C1–C8 and control registers are memory-mapped over Quad SPI slave + UPDATE pin; shadow bank + commit; readback; reset = all destinations constant low, outputs high-Z. Updated only while idle for now. |
 | Protection | No internal shorts (one source per destination); constants are values, not supply nets; fixed pin directions; current-limited outputs with readback; loop check in the engine. |
 | Principle | **Simplicity and traceability**: pure connections only, no weight field, no sign bit, no extra computational blocks. Each FA behaves exactly like the single FA chip; a configuration is a netlist that can be traced back and simulated with the existing model. |
@@ -62,6 +63,9 @@ oscillator (20–60 mW).
 
 ## Rejected during discussion
 - Weight field per list entry (and the sign bit): rejected for simplicity and traceability; repeated connections and SUB mode cover multiples and differences. Only fractional ratios (e.g. ×1.5) are lost.
+
+## Capabilities (investigation 2026-12-09)
+See `capabilities.md`: arithmetic, routing, levels → frequency, comparators/logic/band detectors, signal × signal multiplication (~140 FAs, 8-bit, checked) and division by shift-and-add, pitch tracking, spoken letters with an external FFT block (97.4 % synthetic), probably keyword spotting (an FA with the A − B construction is a ReLU unit); not: transcription, creating values from nothing. Undecided proposals there: 16 C sources instead of 8, SPI-written sources, max tree.
 
 ## Worked examples
 See `examples.md` / `example_3bit.py`: 3 pins as a 3-bit level → 0–7 Hz on output 1 (11 FAs; reference from a pin or from C1), and 1 Hz → 3 Hz. Key facts: levels steer FAs via ADD/SUB; SUB with no inputs gives K; plain connections cannot divide, hence C1–C8.

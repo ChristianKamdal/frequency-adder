@@ -1,0 +1,5 @@
+1456 clips: 1040 train (5 accents x 4 voices x 2 speeds), 416 test (2 unseen accents)
+avg64 : test accuracy float 66.6%, whole-number weights 62.5% (train 95.2%)
+onset : test accuracy float 96.9%, whole-number weights 97.4% (train 100.0%)
+chip netlist: 432 FAs, output 1 = (letter index + 1) x 10 Hz; agrees with the whole-number classifier on 416/416, correct 405/416 = 97.4% (0.4 s to evaluate)
+errors (said -> recognised): Q->K x3, L->F x3, S->X x2, A->E x2, F->A x1

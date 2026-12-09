@@ -102,4 +102,25 @@ weights 64 and 128 use one helper FA_R32 = ADD(R × 32), fed twice and four time
 | 255 (11111111) | 254.999840 / 0.000000 Hz | 255.000000 / 0.000000 Hz |
 
 - Worst error over all 256 values: A 160 µHz (0.6 ppm, from measuring the 1 Hz reference), B 0.9 µHz.
+- Timing on the chip (with list lengths and level scheduling): 28 FAs in 5 levels, 50 entries + 28 ADD/SUB reads ≈ 45 clocks ≈ 0.2 µs per pass when this is the whole configuration, so a pin change reaches the outputs in < 1 µs (≤ 1 ms with fixed full-length passes). Inside a full 20 000-FA configuration the pass is ~0.5 ms.
 - "Inverse" here is 255 − v. Other readings: K − v (2 MHz − v) is one SUB FA; 1/v is not possible with plain connections (no division).
+
+## Example 4: spoken letters with an external FFT block (simulation)
+
+Files in [`speech/`](speech/): `letters.py`, `sliced.py` (signatures and pictures), `classify.py` (recognition simulation), `classify_output.txt`. Needs espeak-ng, numpy, scipy, scikit-learn, matplotlib.
+
+**Set-up (decided as the option to pursue):** the FFT block is separate. It detects start and end of the spoken letter and sends a 64-value signature on the 64 inputs, each value encoded as a frequency (1 dB = 10 Hz, 0–40 dB → 0–400 Hz in the simulation). The chip is unchanged.
+- Signature: 16 mel bands (100 Hz – 7.6 kHz) × 4 time slices of the letter: 0–50 ms, 50–100 ms, and the rest split in two. The short onset slices keep the consonant burst that separates B, D, P, T etc.; an average over the whole letter loses it (see `signatures.png` vs `signatures_16x4_onset.png`).
+- Chip: one whole-number template per letter (weights −15…+15 as repeated connections, negative part via the A − B construction, bias from C1–C3 = 10 Hz / 100 Hz / 1 kHz), max tree, comparator flags, and output 1 = (letter index + 1) × 10 Hz (A = 10 Hz … Z = 260 Hz). **432 FAs.**
+
+**Result** (synthetic speakers: 7 espeak-ng accents × 4 voice variants × 2 speeds, random pitch; 1 456 clips; trained on 5 accents, tested on 2 accents never seen in training):
+
+| Signature | Float classifier | Whole-number weights (chip) |
+|---|---|---|
+| 64 bands averaged over the letter | 66.6 % | 62.5 % |
+| **16 bands × 4 time slices** | **96.9 %** | **97.4 %** (±15); 91.1 % with ±7; 97.1 % with ±31 |
+
+- The chip netlist, evaluated with the engines' exact 48-bit arithmetic, gives the same decision as the whole-number classifier on all 416 test clips.
+- Remaining errors: Q→K ×3, L→F ×3, S→X ×2, A→E ×2, F→A ×1.
+- Timing: one pass ≈ 6.5 µs (12 300 entries, 63 levels; ≈ 5 µs with a max tree). The 1 dB = 10 Hz encoding is slow to measure (20–100 ms); recommended FFT-block encoding: kHz–MHz with an offset so no input is 0 Hz (~1 ms response), or values over SPI. See capabilities.md.
+- Caveat: synthetic voices are far more regular than people. Real speech will score lower; for reference, the ISOLET corpus (150 human speakers) reached 95.9 % with a neural network and much richer features. Next step: the same script on real recordings (10–20 clips per letter per speaker, 16 kHz mono WAV, plus reject clips).
