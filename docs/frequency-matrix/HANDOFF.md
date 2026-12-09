@@ -28,7 +28,7 @@ is unchanged and is defined by the existing model and `docs/design-notes.md`.
 | Package | LQFP128, all 128 pins used (pin budget in architecture.md). |
 | Clock | CLK = 200 MHz, differential (LVDS); one clock domain for front ends, NCOs, SRAM and engines (K = 2 MHz). |
 | Scaling | More sum engines (B) is the preferred lever: M_max ≈ T_update × f_matrix × B / 64. |
-| Configuration | Quad SPI slave + UPDATE pin; shadow bank + commit; readback; reset = all destinations constant low, outputs high-Z. Updated only while idle for now. |
+| Configuration | The matrix is updated by writing chip RAM: list RAM entries (source address per FA input / ADD/SUB), output source selects, C1–C8 and control registers are memory-mapped over Quad SPI slave + UPDATE pin; shadow bank + commit; readback; reset = all destinations constant low, outputs high-Z. Updated only while idle for now. |
 | Protection | No internal shorts (one source per destination); constants are values, not supply nets; fixed pin directions; current-limited outputs with readback; loop check in the engine. |
 | Principle | **Simplicity and traceability**: pure connections only, no weight field, no sign bit, no extra computational blocks. Each FA behaves exactly like the single FA chip; a configuration is a netlist that can be traced back and simulated with the existing model. |
 | Process | 65 nm low-power variant preferred (180 nm SRAM is ~7× larger). |

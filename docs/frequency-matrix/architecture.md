@@ -47,7 +47,7 @@ The main use is to take a set of wanted input signals and get a wanted signal on
                   (M lists, 64        (add, ADD/SUB clamp; 200 MHz)    
                    entries each)
                         ▲
- Quad SPI ──────> Config logic ──────> clock divider N, input enables, output sources
+ Quad SPI ──────> Config logic ──────> lists, output sources, C1–C8, timers, SYNC enables
  UPDATE pin       (shadow banks, commit, readback, CRC, lock)
 
  SYNC pin ──────────> phase reset of output NCOs with "follow SYNC" set
@@ -113,7 +113,7 @@ Decided 2026-12-09.
 - Cost: +0–5 % die cost (wider value RAM copies) and ~+1 mW (wider NCOs, continuous scan); included in the tables below.
 
 ## Clock scheme
-- **CLK** is an input of at least 200 MHz. Make it a differential pair (LVDS): above ~200–250 MHz single-ended 1.8 V gets difficult, and a differential pair tolerates core switching noise better.
+- **CLK** is a differential pair (LVDS): it tolerates core switching noise better than a single-ended 1.8 V input.
 - **Decided: CLK = 200 MHz, one clock domain.** Front ends, timestamp, NCOs, SRAM and sum engines all run at 200 MHz (K = 2 MHz). No ÷N and no 400 MHz matrix clock; more throughput comes from more engines.
 - **Input limit:** the synchronisers handle inputs up to ~f_FA / 4 (~50 MHz), far above the 2 MHz range. K = f_FA / 100 fixes f_FA at 200 MHz for a 2 MHz full scale.
 - **Timers:** gate, global timeout and k are programmed over SPI; gate and timeout in FA clock cycles.
@@ -200,7 +200,8 @@ From `cost_power_model.py` (0.5 ms update, engines at 200 MHz, shadow bank, low-
 - The package is set by the pin count, not by M.
 
 ## Configuration interface
-- **Quad SPI slave** (SCLK, CS_N, IO0–IO3), with an optional UPDATE pin. A full load of 3.3 Mbit (M = 4 000) takes ~17 ms at 50 MHz; plain SPI at 10 MHz would take ~0.33 s.
+- **The matrix is updated by writing chip RAM.** The configuration *is* on-chip memory: the list RAM (one entry per FA input and ADD/SUB: the source address), the output source-select registers, the C1–C8 values and the control registers are memory-mapped and written over Quad SPI. Changing a connection = writing one RAM word; no other setup or compilation step.
+- **Quad SPI slave** (SCLK, CS_N, IO0–IO3), with an optional UPDATE pin. A full load at M = 20 000 (list RAM 20 000 × 64 × 15 bit ≈ 19 Mbit) takes ~0.1 s at 50 MHz Quad SPI (plain SPI at 10 MHz: ~2 s); single connections are one word each.
 - **Writes** go to the shadow bank (lists, output sources, constant-frequency values C1–C8, input enables, gate, global timeout, k, follow-SYNC bits). A commit command or a pulse on UPDATE swaps banks in one step; with UPDATE wired in parallel, several chips can switch together.
 - **Clock:** configuration writes are clocked by SCLK, so they work with the system clock stopped.
 - **Readback** of both banks. Burst writes with auto-increment.
