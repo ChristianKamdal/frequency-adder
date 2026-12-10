@@ -58,14 +58,15 @@ outputs stop at 2 MHz). Biggest in the system: the external 200 MHz
 oscillator (20–60 mW).
 
 ## Open questions (pick up here)
+- Proposal recorded 2026-12-10: on-chip PLL with bypass and 400 MHz internal clock (K stays 2 MHz, 13 engines kept: ~0.25 ms full passes at 400 MHz, 0.5 ms in bypass); next step IP quotes. See architecture.md.
 0. Reset defaults for the global timeout and k (proposal: 2 s, k = 4).
-1. On-chip PLL or external 200 MHz oscillator.
+1. PLL proposal: get IP quotes, then decide PLL + 400 MHz vs external 200 MHz.
 
 ## Rejected during discussion
 - Weight field per list entry (and the sign bit): rejected for simplicity and traceability; repeated connections and SUB mode cover multiples and differences. Only fractional ratios (e.g. ×1.5) are lost.
 
 ## Capabilities (investigation 2026-12-09)
-See `capabilities.md`: arithmetic, routing, levels → frequency, comparators/logic/band detectors, signal × signal multiplication (~140 FAs, 8-bit, checked) and division by shift-and-add, pitch tracking, spoken letters with an external FFT block (97.4 % synthetic), probably keyword spotting (an FA with the A − B construction is a ReLU unit); not: transcription, creating values from nothing. Undecided proposals there: 16 C sources instead of 8, SPI-written sources, max tree.
+See `capabilities.md`: arithmetic, routing, levels → frequency, comparators/logic/band detectors, signal × signal multiplication (~140 FAs, 8-bit, checked) and division by shift-and-add, pitch tracking, spoken letters with an external FFT block (97.4 % synthetic), probably keyword spotting (an FA with the A − B construction is a ReLU unit); not: transcription, creating values from nothing. Undecided proposals there: 16 C sources instead of 8, SPI-written sources, max tree, TDC front ends (kept as proposal; see *Measurement speed* in architecture.md). Decided 2026-12-10: gate per input (4 gate classes over SPI, 2 bits per input).
 
 ## Worked examples
 See `examples.md` / `example_3bit.py`: 3 pins as a 3-bit level → 0–7 Hz on output 1 (11 FAs; reference from a pin or from C1), and 1 Hz → 3 Hz. Key facts: levels steer FAs via ADD/SUB; SUB with no inputs gives K; plain connections cannot divide, hence C1–C8.

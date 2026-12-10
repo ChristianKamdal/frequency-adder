@@ -105,7 +105,7 @@ Decided 2026-12-09.
 |---|---|---|
 | Timestamp | 27 bits (wraps after 0.67 s) | **32 bits** (wraps after 21 s) |
 | Values and NCOs | 32 bits (steps of 0.047 Hz) | **48 bits** (steps of 0.7 µHz) |
-| Gate (minimum measurement time) | 0.5 ms | 0.5 ms, unchanged |
+| Gate (minimum measurement time) | 0.5 ms | per input: one of 4 gate classes set over SPI (default 0.5 ms) |
 | Timeout | fixed 2 ms | **global timeout settable over SPI** (up to ~20 s); sets the slowest non-zero input |
 | Stop detection | gate + timeout | **adaptive**: an input counts as stopped once its next edge is overdue by k of its own last periods; k settable over SPI (2, 4 or 8, a shift; default 4), never longer than the global timeout |
 
@@ -123,12 +123,35 @@ Decided 2026-12-09.
 - Checked in the single-FA Python model (gate 0.5 ms, 32-bit timestamp): 3 × 1 Hz → 2.9337 Hz with 32-bit values, 2.999998 Hz with 48-bit; 0.1 Hz → 0.0931 / 0.100000 Hz; 1.234567 MHz unchanged, first output after 0.5 ms. The adaptive timeout is not yet in the model.
 - Cost: +0–5 % die cost (wider value RAM copies) and ~+1 mW (wider NCOs, continuous scan); included in the tables below.
 
+## Measurement speed: gate, TDC and clock accuracy (2026-12-10)
+- **What the gate trades.** A reading is timed in 5 ns clock steps over the gate: precision ≈ 5 ns / gate (0.5 ms → 10 ppm, 50 µs → 100 ppm, 5 µs → 1 000 ppm). For inputs above ~2 kHz the gate dominates the response time; below that, the input's own period does. Cascades inside the chip add no further gate time.
+- **Gate per input (decided 2026-12-10).** Four gate classes, each a gate time register set over SPI (reset values proposal: 0.5 ms, 50 µs, 5 µs, 5 ms); each input selects one class with 2 bits. Fast inputs can use e.g. 50 µs at 100 ppm while others keep 0.5 ms at 10 ppm. Cost: 4 registers and 128 configuration bits.
+- **Overlapping measurements** (4 staggered windows per input, ~11 000 edge-clocked FFs, ~1 % die): 4× more frequent values at full precision, but a step change is still fully seen only after one gate. Smoother, not faster; not proposed.
+- **Proposal B: TDC (time-to-digital converter) in each front end — kept as a proposal.** A delay line (~100 taps of ~50 ps) times the first and last edge of each measurement; edges in between are still counted in clock cycles. Precision ~100× better: 5 µs gate at today's 10 ppm, or 50 µs at ~1 ppm.
+  - Does not affect the FAs: still 20 000 FAs, 13 engines, same pins.
+  - Cost: ~0.002–0.01 mm² per input, 64 inputs ≈ +0.3–1.5 % die (~$0.01–0.03); < 1 mW (2 conversions per measurement); ~7 more fractional timestamp bits.
+  - Calibration: automatic, no host action, nothing stored. At power-on (a few ms) the delay line measures the clock period (N taps = 5 ns) and builds a tap-width table from a code-density histogram of the random input edges; measurements meanwhile use plain 5 ns timing. Then continuous background tracking of N every few ms (temperature, voltage). Status bit "calibrated". Alternative: a DLL locks the delay line to the clock period.
+  - Downsides: a new, partly analogue circuit type sensitive to layout and supply noise (front ends may need a quieter supply and distance from the SRAM/engines); calibration logic; gain lost if input edges or the clock are noisier than ~50 ps; harder production test.
+- **Clock accuracy is separate from the TDC (fact).** Inputs, FA arithmetic and output NCOs all count in clock cycles, so the oscillator's ppm error cancels between input and output: sums, differences and multiples are exact relative to their inputs. Clock accuracy only matters for C1–C8 values, thresholds against them, and absolute readout over SPI (XO ±20–50 ppm, TCXO ±0.5–2 ppm, OCXO ±0.01 ppm, or GPS-disciplined).
+
 ## Clock scheme
 - **CLK** is a differential pair (LVDS): it tolerates core switching noise better than a single-ended 1.8 V input.
 - **Decided: CLK = 200 MHz, one clock domain.** Front ends, timestamp, NCOs, SRAM and sum engines all run at 200 MHz (K = 2 MHz). No ÷N and no 400 MHz matrix clock; more throughput comes from more engines.
 - **Input limit:** the synchronisers handle inputs up to ~f_FA / 4 (~50 MHz), far above the 2 MHz range. K = f_FA / 100 fixes f_FA at 200 MHz for a 2 MHz full scale.
 - **Timers:** gate, global timeout and k are programmed over SPI; gate and timeout in FA clock cycles.
 - **Option:** an on-chip PLL from a 10–25 MHz crystal would remove the external 200 MHz oscillator (20–60 mW, the largest consumer in the system), at the cost of an analogue block.
+
+## Proposal: on-chip PLL and 400 MHz internal clock (2026-12-10)
+- **PLL with bypass.** A strap selects either a 10–40 MHz reference (crystal oscillator or TCXO) → on-chip PLL → internal clock, or the external 200 MHz LVDS clock directly (today's scheme). The CLK pin pair becomes reference input / crystal pins; pin count unchanged. Lock time ~10–100 µs, lock-detect status bit; several chips lock to one shared reference (same ppm error, so input → output results still cancel; SYNC still aligns outputs).
+- **Why:** system power and cost. A 200 MHz LVDS oscillator draws ~16–121 mA (~55–400 mW) and costs ~$9–14; a 25 MHz oscillator ~2.5–3.6 mA at 1.8 V (~5–7 mW, ~$1); a 65 nm PLL ~1–4 mW and ~0.007–0.02 mm² (< 0.1 % die). The LVDS receiver (~2–3 mW) also goes. Any reference works, so a cheap TCXO (±0.5–2 ppm) makes C1–C8 and thresholds accurate.
+- **Internal clock 400 MHz (with the PLL).** K stays 2 MHz (full-scale divider 200 instead of 100), so FA function and configurations are unchanged; gate times and timeouts are in cycles, so their values double (host software); timestamp +1 bit.
+  - **Engines stay at 13** whatever the clock source (proposal updated 2026-12-10). At 400 MHz a full 20 000-FA pass takes ~0.25 ms (2× faster); in bypass at 200 MHz it is ~0.5 ms, exactly as decided today. Die 6.56 mm and silicon ~$2.18 unchanged.
+  - Gains: input timing 5 → 2.5 ns (10 ppm with a 0.25 ms gate, or 2× precision); full passes ~0.25 ms; NCO output jitter ~1 % → ~0.5 % at 2 MHz.
+  - Power: typical (passes on change) ~15–40 mW vs ~10–30 mW at 200 MHz (same work per change, done faster); worst case (full configuration, inputs always changing) ~150 mW instead of ~94 mW, still far below the ~0.8–1 W no-heat-sink budget. The ~50+ mW saved on the external oscillator covers the typical increase.
+  - Alternative considered: 7 engines at 400 MHz (0.5 ms passes, die 6.35 mm, ~$2.04, worst ~90–95 mW), but bypass at 200 MHz would then need ~1 ms per full pass.
+  - Engines' 48-bit additions and SRAM reads need one more pipeline stage (routine in 65 nm).
+  - 800 MHz considered and not proposed: SRAM and 48-bit additions at 800 MHz are risky in 65 nm, for 4 engines, $1.95 and ~100–110 mW worst case.
+- **Licensing routes** (prices are quoted per project, not published): commercial 65 nm PLL hard macros (e.g. True Circuits: per-use licence with reuse options, no royalty; Silicon Creations; Analog Bits for GF 65LPe; UMC 65 nm catalogue PLLs), arranged directly or through Europractice (TSMC 65 nm access for small European companies); or an in-house synthesizable digital PLL (no licence, design time and respin risk). Rough guess, not a quote: tens of thousands of USD one-time for a mature-node hard macro. Next step: quotes from 2–3 vendors for "65 nm, 10–40 MHz in, 200/400 MHz out, integer-N, low power".
 
 ## Sizing
 M_max ≈ update period × f_matrix × B / 64 (one value-RAM read per list entry; B = number of sum engines). This is the worst case with all 64 entries connected; with list lengths, the pass time follows the connected entries (see *Pass scheduling*).
@@ -220,5 +243,6 @@ From `cost_power_model.py` (0.5 ms update, engines at 200 MHz, shadow bank, low-
 - **Optional:** boot from an external SPI flash via the BOOT pin; a CRC check before commit; a lock bit; a status register.
 
 ## Open questions
+- TDC front ends (proposal B, kept as proposal): see *Measurement speed*. Reset values of the four gate classes.
 - Default values for the global timeout and k at reset (proposal: timeout 2 s, k = 4).
-- On-chip PLL (removes the external 200 MHz oscillator) or not.
+- On-chip PLL with bypass and 400 MHz internal clock: recorded as a proposal (see *Proposal: on-chip PLL*); needs IP quotes.
