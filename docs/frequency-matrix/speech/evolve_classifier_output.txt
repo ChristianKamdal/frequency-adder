@@ -1,0 +1,13 @@
+1456 clips: 1040 train (5 accents x 4 voices x 2 speeds), 416 test (2 unseen accents)
+start: 432 FAs, train 100.0%, test 97.4%, sum |w| = 3433
+floor 100% seed 1: 413 FAs, train 100.0%, test 81.0%, sum |w| = 966, nonzero weights 363/1664 (32 s)
+floor 100% seed 2: 414 FAs, train 100.0%, test 81.5%, sum |w| = 1001, nonzero weights 344/1664 (32 s)
+floor 99% seed 1: 414 FAs, train 99.0%, test 79.8%, sum |w| = 965, nonzero weights 357/1664 (32 s)
+floor 99% seed 2: 414 FAs, train 99.0%, test 84.1%, sum |w| = 863, nonzero weights 311/1664 (32 s)
+floor 97% seed 1: 412 FAs, train 97.0%, test 79.6%, sum |w| = 817, nonzero weights 292/1664 (32 s)
+floor 97% seed 2: 412 FAs, train 97.0%, test 76.4%, sum |w| = 681, nonzero weights 251/1664 (33 s)
+offset from one constant source: start 420 FAs
+  evolved at floor 100%: 388 FAs, train 100.0%, test 80.5%
+keep margin: 417 FAs, train 100.0%, test 94.2%, sum |w| = 2145, nonzero weights 756/1664
+keep margin, offset from one source: 393 FAs, train 100.0%, test 96.4%, sum |w| = 2177, nonzero weights 765/1664
+chip netlist of the keep-margin result: 417 FAs, agrees with the template classifier on 416/416, correct 392/416 = 94.2%

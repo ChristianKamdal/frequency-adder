@@ -33,6 +33,7 @@ is unchanged and is defined by the existing model and `docs/design-notes.md`.
 | Protection | No internal shorts (one source per destination); constants are values, not supply nets; fixed pin directions; current-limited outputs with readback; loop check in the engine. |
 | Principle | **Simplicity and traceability**: pure connections only, no weight field, no sign bit, no extra computational blocks. Each FA behaves exactly like the single FA chip; a configuration is a netlist that can be traced back and simulated with the existing model. |
 | Process | 65 nm low-power variant preferred (180 nm SRAM is ~7× larger). |
+| Die / redundancy | **One die design** (decided 2026-12-10, for now). A double-core die (~9.1 mm) does not fit the LQFP128, costs about the same per unit as two chips and needs a second mask set. Redundancy is layered: parity + lockstep engines on chip (proposal), two copies of a function in one chip (possible today), and a chip pair for whole-chip faults and safe adaptation. Single chip, pair or three chips is the system designer's choice (same silicon, only wiring and configuration differ). See architecture.md, *Redundancy and fault detection*. |
 | Thermal | No heat sink needed: ≤ ~125 mW even at 25 000 FAs vs ~0.8–1 W package budget. Die size limits M first (~20–25 k FAs at a ~7 mm die). |
 
 ## How we got here (rejected options)
@@ -57,8 +58,33 @@ Biggest consumer on chip: SRAM traffic and leakage (not the outputs – NCO
 outputs stop at 2 MHz). Biggest in the system: the external 200 MHz
 oscillator (20–60 mW).
 
+## RTL
+VHDL-2008 RTL in `hdl/frequency-matrix/` (2026-12-10): fm_chip top, fm_core (config banks, front ends, engines, scheduler, outputs, link core), fm_spi, fm_link_tx/rx, PLL and TDC placeholders. `./run.sh` (GHDL) runs two testbenches: 8-bit example + inverse, 3 × 100 kHz, pass-through/constant/high-Z, band detector, copy, and a two-chip link ring with live update; all pass bit-exact. README lists the register map and the simplifications compared with silicon (array memories, no pipelining, oversampled SPI and link).
+
+**Block-RAM version and checks (2026-12-10, later the same day).**
+* **Memories:** all large memories are now `fm_ram` instances (simple dual-port, clocked read): list headers / entries and the value RAM with one copy per engine plus one auxiliary copy; schedule, level ends, routing and export tables. The register map is unchanged.
+* **Engines:** pipelined, one entry per clock. The scheduler reads ahead; a single writer puts results and imports into the value RAM.
+* **Random cross-check:** `tb_fm_random` with `tb/gen_random.py`. Random netlists, C values and input levels, every FA value compared with a reference model. 2 × 60 cases with 1, 2, 5 and 13 engines, all bit-identical. The old version also passed with 1 and 3 engines.
+* **Synthesis (GHDL + Yosys, xc7), test size (M = 64, 2 engines):**
+  * Block RAM is inferred.
+  * Logic is ~63 000 LUTs and ~23 000 flip-flops, dominated by the 64 input front ends.
+  * Timing is not checked; that needs Vivado.
+* **FPGA prototype:** needs an Artix-7 200T / Kintex-7 class part, or fewer inputs. `syn/fpga_capacity.py` gives FAs per device: ~540 with 2 engines in an Artix-7 100T, about 3× more with banked lists.
+* **Feature testbench `tb_fm_features`:** passes.
+  * Covered: free-running and loops (integrator), SYNC pin and sync-now, IRQ, quad SPI, copy during link traffic with cable delay and skew, reset during operation.
+  * Two bugs found and fixed: the link paused during a copy and lost packets; outputs kept driving after a reset.
+  * Link skew window in the RTL (20 ns bits): −9 to +12 ns.
+  * The link has no packet error check; proposal: a CRC in the 6 control bits.
+* **Next RTL steps:**
+  * banked list RAM (no copies; also the silicon plan);
+  * front-end state in a RAM, processed in turn;
+  * a Vivado run for timing on the chosen FPGA.
+
 ## Open questions (pick up here)
+- Pad switching noise when up to 5 TX link ports (15 output pins) run at 200 Mb/s: check in pad-ring design; fallbacks: ≤ 3 fast TX ports, 100 Mb/s per lane, or 1–2 signal pins to supply. With all proposals: LQFP128 kept, die ~6.6–6.7 mm, ≤ ~180 mW per chip, no heat sink.
+- Proposal recorded 2026-12-10: chip-to-chip value link, section model: one-way ports (TX on output pins, RX on input pins; 5 TX / 8 RX per chip), roles input / compute / output / ring by configuration, 80-bit packets (10-bit chip number), 4 000–16 000 routing entries, scaling 1 chip → 7-chip section (140 000 FAs, ~3 µs) → 64-chip board → ~1 024 chips (~20 M FAs, ~32 µs). Exact values, dual-use pins preferred, board-level LVDS for long paths. See architecture.md, block-diagram-link.svg, section-diagram.svg.
 - Proposal recorded 2026-12-10: on-chip PLL with bypass and 400 MHz internal clock (K stays 2 MHz, 13 engines kept: ~0.25 ms full passes at 400 MHz, 0.5 ms in bypass); next step IP quotes. See architecture.md.
+- Proposal recorded 2026-12-10: parity on list and value RAM (repair from the shadow bank, background scrubber) and lockstep sum engines: die ~6.75 mm, ~$2.30, ~110 mW worst case, LQFP128 unchanged. Decide full lockstep or a rotating 14th check engine.
 0. Reset defaults for the global timeout and k (proposal: 2 s, k = 4).
 1. PLL proposal: get IP quotes, then decide PLL + 400 MHz vs external 200 MHz.
 
@@ -87,3 +113,11 @@ See `examples.md` / `example_3bit.py`: 3 pins as a 3-bit level → 0–7 Hz on o
 - A copy of the design note also lives in the claude.ai project
   "Frequency Adder" (`claude/frequency-matrix-architecture.md`); the repo
   version is the more complete one.
+
+## Evolution experiments (`evolution/`)
+
+* CGP from scratch with the exact FA arithmetic (`evolution/cgp.c`, checked on unseen cases with `evolution/verify.py`).
+  * 3-bit encoder: 7 FAs instead of 11, correct for every C1 value tried.
+  * Band detector: 5 FAs instead of 15, and its edges are better than the hand design's. It needed a stricter test set: with the first set, the evolved designs reported in-band slightly outside the band, and one of them also near 32 kHz.
+* Hybrid (`speech/evolve_classifier.py`): pruning against training accuracy alone took the test accuracy from 97.4 % to 81 %. Pruning that also keeps the margin, plus the offset from one constant source, gave 393 FAs (from 432) at 96.4 %.
+* In-chip evolution: possible with a sandbox of free FAs, loaded with copy → shadow → commit, without changing any live value. It costs only pass latency. It is slow (about 0.1 s per candidate), so it suits online adaptation, and large searches belong on the PC model. The chip-pair alternative gives full isolation. Details are in `evolution/README.md`.

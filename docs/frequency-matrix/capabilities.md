@@ -70,6 +70,7 @@ For letters the chip is not the bottleneck: the spoken letter (~0.3–0.5 s) and
 | System add-ons: FFT block (MCU, ~1 % load) / 200 MHz oscillator | ~10–50 mW / ~20–60 mW |
 
 ## Proposals not yet decided
+- **Chip-to-chip value link** for chaining chips, section model: input chips, compute mesh/torus, output chips; one-way ports (5 TX / 8 RX), 80-bit packets, up to ~1 024 chips / ~20 million FAs with ~32 µs longest path. Originally proposed as exact 48-bit values in a ring (LINK_IN / LINK_OUT, clock + 2 data each, 1.8 V, ≤ 200 Mb/s per lane), ~1 µs per hop, ~0–5 mW per chip; dual-use pins preferred (inputs 62–64, outputs 14–16; 61 in / 13 out when chained), LQFP144 alternative; LVDS added on the board for longer paths. See architecture.md.
 - **On-chip PLL with bypass + 400 MHz internal clock** (K kept at 2 MHz): saves the external 200 MHz oscillator (~55+ mW, ~$9–14), 2.5 ns input timing, 13 engines kept (full passes ~0.25 ms at 400 MHz, 0.5 ms in bypass), worst case ~150 mW; needs PLL IP (quotes). See architecture.md.
 - **TDC front ends** (~100× finer timing: 5 µs gate at 10 ppm; +0.3–1.5 % die; new partly analogue circuit). Gate per input is decided (4 gate classes). See *Measurement speed* in architecture.md. Clock accuracy cancels for input → output arithmetic; it only affects C values, thresholds and absolute readout.
 - **16 constant-frequency sources instead of 8.** Multiplication, division and bit encodings use up C1–C8 quickly (units 1…128 plus a rounding margin). A few hundred more flip-flops, design otherwise unchanged.

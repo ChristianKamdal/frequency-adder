@@ -6,7 +6,11 @@ Files in this folder:
 - `HANDOFF.md` – summary for continuing in a new session
 - `capabilities.md` – what one chip can do (summary of the 2026-12-09 investigation)
 - `examples.md`, `example_3bit.py`, `example_8bit.py`, `example_band_mul.py` – worked configurations, computed with the engines' arithmetic
-- `speech/` – audio and spoken-letter investigation (FFT signatures, recognition simulation, zero crossings)
+- `block-diagram-link.svg` – block diagram including the proposed value link and PLL
+- `section-diagram.svg` – multi-chip section (input chip, compute mesh, output chip)
+- `../../hdl/frequency-matrix/` – VHDL-2008 RTL of this design (decided blocks + value link; PLL/TDC placeholders) with GHDL testbenches; see its README for the register map and the simplifications compared with silicon
+- `speech/` – audio and spoken-letter investigation (FFT signatures, recognition simulation, zero crossings, evolved classifier)
+- `evolution/` – evolutionary design experiments (CGP in C with the exact FA arithmetic, verification sweeps, in-chip evolution and chip pair)
 - `architecture.md` – this note
 - `cost_power_model.py` – die cost and power model vs number of FAs (`python cost_power_model.py --plot`)
 - `cost_power.csv`, `cost_power.png` – model output
@@ -98,6 +102,55 @@ Properties:
 - **Loops:** the host numbers the FAs in calculation order. The engine checks that FA k only uses external inputs, constants and FAs numbered below k (one comparator). A violation sets a flag, and the entry reads as 0 or the commit is rejected; an "allow loops" bit permits intentional feedback.
 - Standard ESD protection on all pins.
 
+## Redundancy and fault detection (2026-12-10)
+
+**Decided (for now): one die design.** A die with two 20 000-FA cores would be ~9.1 × 9.1 mm (82 mm²). That exceeds the ~7 mm limit of the LQFP128, so it would need an LQFP176/208 or a BGA. Its unit cost would be about the same as two chips (~$5.2–5.9 against ~$5.4–6.4 with package and test). It would also need a second mask set, and its two cores would share the clock, the supply and the input front ends. Redundancy is therefore built in layers on the one design:
+
+1. **Inside the chip: parity and lockstep engines (proposal).** These detect and repair memory and arithmetic faults automatically.
+2. **Two copies of a function in one chip (possible today, no hardware change).** The function is configured twice in the FAs and the results are compared with A−B. This costs half the capacity. It catches engine and RAM faults, but not faults in shared front ends, clock or supply. **This layer is for fault detection only, not for evolution:** the check needs both copies to stay the same, so neither copy can be changed. Adaptation needs a candidate that is allowed to differ (the sandbox, or chip B of a pair).
+3. **Chip pair (method for redundancy and adaptation).** Two identical chips measure the same signals; see *Chip pair* below.
+
+**Single, pair or three chips is the system designer's choice (decided 2026-12-10).** All three use the same silicon and differ only in board wiring and configuration, so the chip itself fixes nothing:
+
+| Setup | Fault check | Adaptation |
+|---|---|---|
+| Single chip | parity + lockstep (if adopted); optionally two copies of a function (dual function) | sandbox (no isolation); **none with a dual function**: both copies must stay identical, so neither can evolve |
+| Pair | either a fault check (same configuration) at any one time … | … or isolated adaptation (B differs) |
+| Three chips | continuous (A and A′ identical) | isolated, at the same time (B) |
+
+### Proposal: parity on the RAMs
+- **Why:** soft errors (particle-induced bit flips) and stuck cells. Typical 65 nm SRAM figures are a few hundred to ~1 000 FIT per Mbit at sea level. For 45 Mbit that is roughly one flipped bit every 2–10 years per chip, and about one every few days in a 1 000-chip system.
+- **List RAM:** +1 parity bit per 16-bit entry. **Repair from the shadow bank:** after each commit the host (or an auto-copy bit) copies active → shadow, so both banks hold the same configuration. A parity error in the active bank then reads the entry from the shadow bank and rewrites it. This works like error correction for one extra bit, where SEC-DED on 16-bit words would need 6 bits (+37 %). The repair is not available while the shadow bank holds a different, pending configuration. In that window, the error is flagged and the entry reads as 0.
+- **Value RAM:** +1 parity bit per 48-bit value. A value is a result, so a parity error marks the FA dirty and forces a pass, and the value is correct again within one pass (≤ 0.5 ms).
+- **Scrubber:** with passes only on change, some lists are rarely read. A background scanner reads both banks in idle cycles and repairs errors before they are needed.
+- **Reporting:** a STATUS error flag, an error counter, and the address of the last error, readable over SPI.
+
+### Proposal: lockstep sum engines
+- Each of the 13 engines gets a second datapath (adder, clamp, control). It receives the same data every clock, and a comparator checks both results before the write. On a mismatch the result is not written, the error flag is set and the FA is computed again.
+- This catches stuck gates and timing failures at temperature or voltage corners. It matters most with the 400 MHz PLL proposal.
+- Cheaper variant: a 14th spare engine that repeats the work of one engine at a time, taking them in turn. It checks all engines, but detection is slower.
+
+### Cost (parity + full lockstep)
+| | Area | Die | Worst-case power |
+|---|---|---|---|
+| Today | 43.0 mm² | 6.56 mm, $2.18 | 94 mW |
+| + parity (+2.7 Mbit) | +2.2 mm² | | +~3 mW |
+| + lockstep (13 × 0.02 mm²) | +0.26 mm² | | +~13 mW (much less with passes on change) |
+| **Total** | **~45.6 mm²** | **~6.75 mm, ~$2.30** | **~110 mW** |
+
+The die stays below the ~7 mm limit, and the LQFP128 and the pins are unchanged.
+
+### Not covered inside one chip
+Single-instance parts are not covered: input front ends, the divider, NCOs and output pins, the clock and the supply. Partial on-chip checks: tie one signal to two input pins and compare the measured values with A−B. Output pin readback (already in *Protection*) checks the pin level. The full answer is the chip pair.
+
+### Chip pair (method)
+- Chip A runs the live function. Chip B gets the same inputs, through board fan-out or the value link (B imports A's input values), and its outputs are compared with A's, on chip with A−B over the link or by the host.
+- **Redundancy:** B runs the same configuration as A, so any whole-chip fault (front end, clock, supply, package) shows as a disagreement.
+- **Safe adaptation:** B evolves or adapts while A runs undisturbed. When B's configuration has proven better on real inputs, it is copied into A's shadow bank and committed, or the two chips swap roles. See `evolution/README.md`.
+- In-chip alternative without isolation: a sandbox of free FAs (copy → shadow → commit). It does not change any live value and costs only pass latency.
+- **Redundancy and adaptation do not overlap in time.** While B is adapting, it runs a different configuration, so its outputs are a fitness measure for the candidate, not a fault check on A. During that time A is protected only by its own parity and lockstep. If A must be checked continuously while B adapts, a third chip is needed (A and A′ identical and compared, B adapting).
+- **Comparing designs that differ:** an evolved candidate does the same function with a different netlist. Its output matches A's only where both are exact; near decision edges they can differ (see `evolution/README.md`: the edge zones differ by up to ~0.15 Hz). The comparison is therefore a tolerance or agreement rate over time, not an exact bit check.
+
 ## Input measurement and low frequencies
 Decided 2026-12-09.
 
@@ -152,6 +205,82 @@ Decided 2026-12-09.
   - Engines' 48-bit additions and SRAM reads need one more pipeline stage (routine in 65 nm).
   - 800 MHz considered and not proposed: SRAM and 48-bit additions at 800 MHz are risky in 65 nm, for 4 engines, $1.95 and ~100–110 mW worst case.
 - **Licensing routes** (prices are quoted per project, not published): commercial 65 nm PLL hard macros (e.g. True Circuits: per-use licence with reuse options, no royalty; Silicon Creations; Analog Bits for GF 65LPe; UMC 65 nm catalogue PLLs), arranged directly or through Europractice (TSMC 65 nm access for small European companies); or an in-house synthesizable digital PLL (no licence, design time and respin risk). Rough guess, not a quote: tens of thousands of USD one-time for a mature-node hard macro. Next step: quotes from 2–3 vendors for "65 nm, 10–40 MHz in, 200/400 MHz out, integer-N, low power".
+
+## Proposal: chip-to-chip value link (2026-12-10)
+Diagrams: [block-diagram-link.svg](block-diagram-link.svg) (one chip with the link), [section-diagram.svg](section-diagram.svg) (multi-chip section).
+
+### Section model (update 2026-12-10, replaces the ring as the general case)
+- **One-way ports.** A port is 3 pins (clock + 2 data) in one direction. TX ports are built from output pins, RX ports from input pins, so pin directions never change.
+  - TX ports T1–T5: outputs 14–16, 11–13, 8–10, 5–7, 2–4 (max 5 per chip).
+  - RX ports R1–R8: inputs 62–64, 59–61, 56–58, 53–55, 50–52, 47–49, 44–46, 41–43 (max 8 per chip; enough for a mesh of a few chips).
+  - Each enabled port takes its 3 pins away from normal signal use; unused ports leave the pins as normal inputs / outputs.
+- **Roles by configuration only** (same silicon):
+
+| Role | Signal pins kept | Ports typically used |
+|---|---|---|
+| Standalone | 64 in / 16 out | none |
+| Input chip | all 64 inputs (outputs not needed) | up to 5 TX on its outputs |
+| Compute chip | none needed | up to 5 TX + 8 RX |
+| Output chip | all 16 outputs (inputs not needed) | up to 8 RX on its inputs (+1 TX if needed) |
+| Ring member (special case) | 61 in / 13 out | T1 + R1 |
+
+- **Forwarding table per chip:** for each global value number, a bitmask of TX ports to forward on (multicast, like fan-out in the matrix), plus the import table into the value RAM. The host computes these with the netlist partition; it stays one netlist.
+- **Example section, 7 chips** (section-diagram.svg): 1 input chip (64 inputs, 5 TX) → 5 compute chips in a full mesh (each 1 RX from input, 4 RX + 4 TX to the others, 1 TX to output) → 1 output chip (5 RX, 16 outputs). 64 in / 16 out, 140 000 FAs, longest path input → Ci → Cj → output = 3 hops ≈ 3 µs.
+
+### Scaling and fixed parameters
+- **Packet (fixed now so large systems need no chip change):** ~80 bits = 10-bit source chip number (up to 1 024 chips) + 16-bit **system-wide** global value id + 48-bit value + 6 control bits (as implemented in the RTL: the routing table is indexed directly by the global id, N_ROUTE entries); ~0.2 µs per packet on 2 lanes at 200 Mb/s. (Replaces the earlier ~64-bit estimate, which left too few bits for numbering.)
+- **Routing / forwarding table:** 4 000–16 000 entries per chip (values that pass through a chip in a torus need entries too; SpiNNaker2 uses 16 000 for comparison).
+- **Ports:** 5 TX + 8 RX per chip: full mesh up to ~6 chips, 2D torus (N/E/S/W + 1 spare TX) beyond.
+
+| Tier | Chips | Topology | FAs | Longest path | Power |
+|---|---|---|---|---|---|
+| One chip | 1 | — | 20 000 | µs | 10–150 mW |
+| Section | up to ~7 | full mesh, 1 hop | 140 000 | ~3 µs | ~0.1–1 W |
+| Board | e.g. 8 × 8 = 64 | 2D torus | ~1.3 million | ~8 hops ≈ 8 µs | ~1–10 W |
+| Rack of boards | e.g. 32 × 32 = 1 024 | torus across boards (LVDS between boards) | ~20 million | ~32 hops ≈ 32 µs | ~10–150 W |
+
+- **Bandwidth across the middle of a torus:** 8 × 8: 16 links each way ≈ 50 million values/s, i.e. ~25 000 changing values per 0.5 ms can cross; heavy traffic needs a good partition.
+- **Clock reference** shared by all chips (fan-out buffers per board, distributed between boards; easy with the PLL proposal's 25 MHz reference).
+- **Configuration:** ~0.1 s per chip at 20 000 FAs over Quad SPI; load chips in parallel (separate SPI buses per board) and commit all together with UPDATE.
+- **Consistency:** after an input change the system settles within the longest path (µs to tens of µs); outputs can glitch briefly meanwhile.
+- **External I/O does not grow with size:** only edge chips have real I/O (more inputs → more input chips, more outputs → more output chips).
+
+### Related systems
+Neuromorphic systems chain chips the same way (small packets, multicast routing tables): SpiNNaker / SpiNNaker2 (6 links per chip, routing table per chip), Intel Loihi / Loihi 2 (2D / hierarchical mesh up to thousands of chips), IBM TrueNorth (tiled 2D mesh). They are research platforms with spiking neurons and software frameworks, without frequency I/O; their routing and partitioning work is a useful reference. No product found that combines frequency I/O, netlist configuration and chaining (quick search 2026-12-10, not a patent search).
+
+
+**Purpose:** chain several chips when 64 inputs, 16 outputs or 20 000 FAs are not enough, while keeping values exact across chips. (Without the link, chips can already be chained by wiring outputs to inputs, but each hop regenerates and re-measures the value: one gate of delay, precision loss and jitter, and at most 16 values per chip.)
+
+**How it works**
+- **Export table** per chip: which of its sources (inputs or FA results) it sends, each with a global value number.
+- **Import table / import slots:** received values appear as extra sources in the value RAM (like C1–C8); FAs list them as inputs like any local source.
+- **Ring:** LINK_OUT of each chip goes to LINK_IN of the next; the last closes the ring (2 chips: A → B → A). A packet (~80 bits: chip number, value number, 48-bit value; see *Scaling*) is sent when an exported value changes; every chip forwards it, chips that import it copy it into their value RAM, and the sender drops it when it returns.
+- **Event-driven:** an imported value that changes starts a pass on the receiving chip (passes on change). Delay ~1 µs per chip in the ring (an 80-bit packet takes ~0.2 µs on two 200 Mb/s lanes).
+- **Capacity:** ~3–6 million values per second shared by the ring, i.e. thousands of changed values per 0.5 ms.
+- **Host:** still one netlist. Software splits the FAs over the chips (cuts where the fewest values cross) and fills in the export and import tables. Chips share the SPI bus (one CS each), UPDATE (common commit) and SYNC.
+- **Requirement:** all chips run from the same clock reference (one shared 200 MHz clock, or the PLL proposal with one shared reference), so a value means the same frequency on every chip.
+
+**Pins: dual-use (preferred)**
+
+| Normal function | In chain mode |
+|---|---|
+| Input 62 / 63 / 64 | LINK_IN clock / data 0 / data 1 |
+| Output 14 / 15 / 16 | LINK_OUT clock / data 0 / data 1 |
+
+- Directions never change (inputs become link receive, outputs link transmit), so the fixed-pin-direction protection still holds.
+- After reset the link is off and all 64 inputs and 16 outputs work normally. The host sets a "link enable" bit plus the tables over SPI and commits; small multiplexers then route inputs 62–64 to Link RX (their source slots read 0, flagged "in use by link") and outputs 14–16 from Link TX. A configuration that uses those pins in chain mode is rejected at commit. Per chip: a standalone chip never enables the link.
+- A chained chip then has 61 inputs and 13 outputs; N chips give 61·N inputs, 13·N outputs, 20 000·N FAs.
+- Inputs 62–64 need a fast input pad (or a Schmitt pad whose hysteresis can be switched off) for 200 Mb/s; output drive (4–8 mA) is enough for short traces. Place the six pins together at one corner with a ground next to them, away from the frequency inputs.
+- Cost: 6 multiplexers, a mode bit, faster pads on 3 inputs; no package change.
+- **Alternative:** LQFP144 with dedicated link pins (keeps 64 inputs / 16 outputs when chained; slightly larger package).
+
+**Electrical**
+- 1.8 V single-ended, source-synchronous (clock sent with the data), ≤ 200 Mb/s per lane, link clock running only while packets are sent. For neighbouring chips with short traces (a few cm).
+- **Longer paths: LVDS on the board.** Add LVDS driver and receiver chips between chips where needed (e.g. TI SN65LVDS31 / DS90LV047A drivers, DS90LV048A receiver, 400 Mbps, ~1.7 ns delay, 13–25 mW). These run from 3.3 V with LVTTL inputs, so a 1.8 ↔ 3.3 V level translator is needed on each side (or LVDS parts with 1.8 V logic I/O). Route clock and data through the same driver and receiver so their delays match. On-chip LVDS link pads were considered and not proposed: ~15–20 mW per chip while enabled for little gain on short traces.
+
+**Power and area**
+- Link power per chip follows ring traffic: ≈ 0 when values are stable, ~0.05 mW at 100 000 values/s, ~1 mW at 2 million/s, ~3–5 mW at full link. Energy ~0.5 nJ per value per hop.
+- Logic: serialiser, forwarding, export table (e.g. 256 entries), import slots (e.g. 1 024 values in the value RAM): well under 1 % of the die.
 
 ## Sizing
 M_max ≈ update period × f_matrix × B / 64 (one value-RAM read per list entry; B = number of sum engines). This is the worst case with all 64 entries connected; with list lengths, the pass time follows the connected entries (see *Pass scheduling*).
@@ -243,6 +372,11 @@ From `cost_power_model.py` (0.5 ms update, engines at 200 MHz, shadow bank, low-
 - **Optional:** boot from an external SPI flash via the BOOT pin; a CRC check before commit; a lock bit; a status register.
 
 ## Open questions
+- RTL (hdl/frequency-matrix, 2026-12-10) defines two details not fixed before: the level of a non-input source used as ADD/SUB is 1 when its value is non-zero; FA ids must be in calculation order (an FA may only read lower ids unless loops are allowed).
+- **Pad switching noise with link ports (check during pad-ring design).** The 16 outputs and their 3 I/O supply pairs were sized for ≤ 2 MHz square waves; a compute chip with all 5 TX ports active drives 15 output pins at up to 200 Mb/s. Check simultaneous switching; use the 2 extra grounds next to the outputs; if marginal, limit fast TX ports to ~3 at a time or run the link at 100 Mb/s per lane (still 1.5–3 million values/s). Worst case: move one or two signal pins to supply pins; the package stays LQFP128.
+- **Budget check with all proposals (2026-12-10):** LQFP128 unchanged; die ~6.6–6.7 mm (< ~7 mm limit); power typical ~20–50 mW, worst ~180 mW per chip (400 MHz core 150 mW + 5 busy TX ports ~25 mW + PLL; with parity and lockstep, die ~6.8 mm and worst case ~200 mW, still within the limits); temperature rise ~4–9 °C vs ~0.8–1 W no-heat-sink budget. Systems: 7-chip section ~0.15–1.3 W, 64-chip board ~1.5–12 W (airflow/spacing, no heat sinks), ~1 024 chips ~20–180 W.
 - TDC front ends (proposal B, kept as proposal): see *Measurement speed*. Reset values of the four gate classes.
 - Default values for the global timeout and k at reset (proposal: timeout 2 s, k = 4).
+- Chip-to-chip value link: recorded as a proposal, section model with one-way ports (5 TX / 8 RX), 80-bit packets, 4 000–16 000 routing entries, scaling to ~1 024 chips (dual-use pins preferred, LQFP144 alternative); see *Proposal: chip-to-chip value link*.
+- Parity on list and value RAM (repair from the shadow bank, scrubber) and lockstep engines: recorded as a proposal (~6.75 mm, ~$2.30, ~110 mW worst case); see *Redundancy and fault detection*. Decide full lockstep or the rotating 14th engine.
 - On-chip PLL with bypass and 400 MHz internal clock: recorded as a proposal (see *Proposal: on-chip PLL*); needs IP quotes.

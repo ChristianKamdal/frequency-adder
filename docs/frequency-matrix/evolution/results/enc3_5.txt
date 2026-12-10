@@ -1,0 +1,11 @@
+problem enc3 seed 5: exact=0 err=5e-07 active FAs=9 first exact at generation -1
+  FA0   ADD/SUB=bit2  inputs: 1xconst_lo 14xbit0
+  FA1   ADD/SUB=bit1  inputs: 11xFA0 44xFA0
+  FA2   ADD/SUB=bit0  inputs: 9xFA0
+  FA3   ADD/SUB=bit1  inputs: 1xC1(1Hz) 3xbit2
+  FA4   ADD/SUB=FA2  inputs: 1xFA3 62xFA2
+  FA10  ADD/SUB=FA1  inputs: 1xC1(1Hz) 12xconst_hi 50xFA1
+  FA11  ADD/SUB=FA3  inputs: 1xFA4 7xFA3
+  FA14  ADD/SUB=C1(1Hz)  inputs: 7xFA1 19xFA2 1xFA3
+  FA19  ADD/SUB=FA11  inputs: 1xFA11 3xC1(1Hz) 1xFA14 3xFA10
+  output = FA19

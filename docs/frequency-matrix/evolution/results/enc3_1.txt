@@ -1,0 +1,10 @@
+problem enc3 seed 1: exact=1 err=0 active FAs=8 first exact at generation 5559040
+  FA1   ADD/SUB=const_hi  inputs: 18xbit1 39xbit0 1xC1(1Hz)
+  FA2   ADD/SUB=bit0  inputs: 1xbit1 32xFA1
+  FA3   ADD/SUB=bit1  inputs: 42xFA1 21xFA1
+  FA4   ADD/SUB=bit2  inputs: 1xC1(1Hz) 62xFA1
+  FA5   ADD/SUB=const_hi  inputs: 29xbit0 1xFA1 33xFA3
+  FA8   ADD/SUB=const_hi  inputs: 47xFA4 1xFA1
+  FA15  ADD/SUB=const_hi  inputs: 8xFA2 1xFA1
+  FA20  ADD/SUB=const_lo  inputs: 1xFA15 2xFA5 4xFA8
+  output = FA20

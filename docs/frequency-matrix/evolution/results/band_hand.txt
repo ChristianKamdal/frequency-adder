@@ -1,0 +1,17 @@
+problem band hand design (examples.md): 15 FAs
+  FA0   ADD/SUB=const_hi  inputs: 1xf
+  FA1   ADD/SUB=const_hi  inputs: 1xC1(435Hz) 1xFA0
+  FA2   ADD/SUB=const_lo  inputs: 63xFA1
+  FA3   ADD/SUB=const_lo  inputs: 63xFA2
+  FA4   ADD/SUB=const_lo  inputs: 63xFA3
+  FA5   ADD/SUB=const_lo  inputs: 63xFA4
+  FA6   ADD/SUB=const_hi  inputs: 1xC2(445Hz)
+  FA7   ADD/SUB=const_hi  inputs: 1xf 1xFA6
+  FA8   ADD/SUB=const_lo  inputs: 63xFA7
+  FA9   ADD/SUB=const_lo  inputs: 63xFA8
+  FA10  ADD/SUB=const_lo  inputs: 63xFA9
+  FA11  ADD/SUB=const_lo  inputs: 63xFA10
+  FA12  ADD/SUB=const_hi  inputs: 1xFA5
+  FA13  ADD/SUB=const_hi  inputs: 1xFA11
+  FA14  ADD/SUB=const_hi  inputs: 1xFA12 1xFA13
+  output = FA14

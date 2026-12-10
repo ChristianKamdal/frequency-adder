@@ -1,0 +1,7 @@
+problem band2 seed 2: exact=1 err=0 active FAs=5 first exact at generation 293480
+  FA0   ADD/SUB=const_lo  inputs: 32xf 22xconst_lo
+  FA1   ADD/SUB=const_lo  inputs: 2xFA0 43xf 18xconst_lo
+  FA21  ADD/SUB=C2(445Hz)  inputs: 13xconst_hi 42xFA1
+  FA29  ADD/SUB=FA21  inputs: 45xFA21
+  FA38  ADD/SUB=FA29  inputs: (none)
+  output = FA38

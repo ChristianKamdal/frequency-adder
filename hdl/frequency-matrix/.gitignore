@@ -1,0 +1,5 @@
+work_ghdl/
+*.o
+*.cf
+syn/*.log
+syn/*.json
