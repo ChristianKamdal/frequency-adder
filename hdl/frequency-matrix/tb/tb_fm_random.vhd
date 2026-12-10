@@ -13,14 +13,16 @@ use work.fm_pkg.all;
 use work.fm_tb_pkg.all;
 
 entity tb_fm_random is
-  generic (B_ENG : positive := 2; CASES_FILE : string := "tb/random_cases.txt");
+  generic (B_ENG : positive := 2; CASES_FILE : string := "tb/random_cases.txt";
+           G_N_IN : positive := 64; G_N_OUT : positive := 16; G_M : positive := 64; G_N_IMP : positive := 16;
+           G_N_TX : natural := 5; G_N_RX : natural := 8);   -- must match gen_random.py
 end entity;
 
 architecture sim of tb_fm_random is
-  constant N_IN  : natural := 64;
-  constant N_OUT : natural := 16;
-  constant M     : natural := 64;
-  constant N_IMP : natural := 16;
+  constant N_IN  : natural := G_N_IN;
+  constant N_OUT : natural := G_N_OUT;
+  constant M     : natural := G_M;
+  constant N_IMP : natural := G_N_IMP;
   constant FA_B  : natural := IN_BASE + N_IN + N_IMP;     -- 96
 
   signal clk      : std_logic := '0';
@@ -39,7 +41,7 @@ begin
 
   dut : entity work.fm_chip
     generic map (N_IN => N_IN, N_OUT => N_OUT, M => M, B => B_ENG, N_IMP => N_IMP, N_EXP => 8,
-                 N_ROUTE => 64, N_LEV => 64, N_TX => 5, N_RX => 8)
+                 N_ROUTE => 64, N_LEV => 64, N_TX => G_N_TX, N_RX => G_N_RX)
     port map (clk_ref => clk, pll_bypass => '1', rst_n => rst_n, in_pins => in_pins,
               out_pins => out_pins, out_oe => out_oe, spi_sclk => sclk, spi_cs_n => cs_n,
               spi_io_in => io_in, spi_io_out => io_out, spi_io_oe => io_oe,

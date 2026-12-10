@@ -12,6 +12,7 @@ use work.fm_pkg.all;
 use work.fm_tb_pkg.all;
 
 entity tb_fm_examples is
+  generic (G_DIV_STEPS : positive := 4);
 end entity;
 
 architecture sim of tb_fm_examples is
@@ -45,7 +46,7 @@ begin
 
   dut : entity work.fm_chip
     generic map (N_IN => N_IN, N_OUT => N_OUT, M => M, B => 2, N_IMP => N_IMP, N_EXP => 8,
-                 N_ROUTE => 64, N_LEV => 16, N_TX => 5, N_RX => 8)
+                 N_ROUTE => 64, N_LEV => 16, N_TX => 5, N_RX => 8, DIV_STEPS => G_DIV_STEPS)
     port map (clk_ref => clk, pll_bypass => '1', rst_n => rst_n, in_pins => in_pins,
               out_pins => out_pins, out_oe => out_oe, spi_sclk => sclk, spi_cs_n => cs_n,
               spi_io_in => io_in, spi_io_out => io_out, spi_io_oe => io_oe,

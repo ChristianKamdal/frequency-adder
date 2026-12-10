@@ -1,0 +1,3 @@
+ghdl --PREFIX=/usr/lib/ghdl/mcode/vhdl --std=08 -gN_IN=8 -gN_OUT=4 -gM=32 -gB=2 -gN_IMP=4 -gN_EXP=4 -gN_ROUTE=16 -gN_LEV=16 -gN_TX=1 -gN_RX=1 -gDIV_STEPS=1 src/fm_pkg.vhd src/fm_ram.vhd src/fm_link_tx.vhd src/fm_link_rx.vhd src/fm_core.vhd src/fm_spi.vhd src/fm_clock_unit.vhd src/fm_tdc_stub.vhd src/fm_chip.vhd -e fm_chip
+synth_ecp5 -top fm_chip -json syn/proto_ecp5.json
+stat

@@ -13,11 +13,14 @@ is computed here with the same rules as the chip:
 FA values persist across cases (FAs that a case does not schedule keep their value),
 and every case is written to the shadow bank and committed, so both banks are used.
 
-    python3 tb/gen_random.py [cases] [seed]
+    python3 tb/gen_random.py [cases] [seed] [n_in n_imp m]
 """
 import random, sys
 
-N_IN, N_IMP, M = 64, 16, 64          # must match tb_fm_random.vhd
+# sizes: must match the generics of tb_fm_random.vhd (defaults 64 / 16 / 64)
+N_IN  = int(sys.argv[3]) if len(sys.argv) > 3 else 64
+N_IMP = int(sys.argv[4]) if len(sys.argv) > 4 else 16
+M     = int(sys.argv[5]) if len(sys.argv) > 5 else 64
 IN_BASE, C_BASE = 16, 2
 FA_BASE = IN_BASE + N_IN + N_IMP      # 96
 N_SRC = FA_BASE + M
@@ -36,7 +39,7 @@ def rand_value(r):
 def make_case(r, fa_vals):
     nfa = r.randrange(1, M + 1)
     cvals = [rand_value(r) for _ in range(8)]
-    pins = r.randrange(0, 256)                      # levels of inputs 0..7
+    pins = r.randrange(0, 256) & ((1 << min(8, N_IN)) - 1)   # levels of inputs 0..7
     # levels non-decreasing with id; an FA may read FAs of strictly lower levels
     level, lev = [], 0
     for i in range(nfa):
@@ -51,10 +54,10 @@ def make_case(r, fa_vals):
             c = r.random()
             if lower and c < 0.45: return FA_BASE + r.choice(lower)
             if c < 0.70: return C_BASE + r.randrange(8)
-            if c < 0.82: return IN_BASE + r.randrange(8)
+            if c < 0.82: return IN_BASE + r.randrange(min(8, N_IN))
             if c < 0.92: return r.choice([0, 1])
             if for_addsub: return r.choice([0, 1])
-            return r.choice([10, 15, IN_BASE + 40, FA_BASE - 3, N_SRC + 5])   # read as 0
+            return r.choice([10, 15, IN_BASE + N_IN - 1, FA_BASE - 3, N_SRC + 5])   # read as 0
         asrc = pick_src(True)
         shape = r.random()
         if shape < 0.15: n = 0

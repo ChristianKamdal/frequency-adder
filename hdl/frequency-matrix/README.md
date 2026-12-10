@@ -30,7 +30,7 @@ Other engine counts: `ghdl -r --std=08 --workdir=work_ghdl tb_fm_random -gB_ENG=
 | `tb/tb_fm_link.vhd` | two chips in a ring over the value link, including a live update |
 | `tb/tb_fm_features.vhd` | free-running passes and loops (integrator), SYNC pin and sync-now, IRQ, quad SPI, copy during link traffic with cable delay / skew (generics `CABLE_DELAY_PS`, `SKEW_PS`), reset during operation |
 | `tb/tb_fm_random.vhd`, `tb/gen_random.py`, `tb/random_cases.txt` | random cross-check: random netlists, C values and input levels; every FA value compared bit for bit with a reference model; generic `B_ENG` |
-| `syn/synth_small.ys`, `syn/fpga_capacity.py` | open-source synthesis check (`yosys -m ghdl syn/synth_small.ys`; the `--PREFIX` path is for Ubuntu's GHDL package), block-RAM capacity per FPGA |
+| `syn/synth_small.ys`, `syn/proto_ecp5.ys`, `syn/proto_xc7.ys`, `syn/fpga_capacity.py` | open-source synthesis check (`yosys -m ghdl syn/synth_small.ys`; the `--PREFIX` path is for Ubuntu's GHDL package), block-RAM capacity per FPGA |
 
 ## Generics (fm_chip / fm_core)
 
@@ -186,3 +186,19 @@ Configuration of the testbench: 64 inputs, 16 outputs, M = 64, 2 engines, N_IMP 
 
 - The link has no error check on packet contents: a corrupted packet can be routed or imported silently. Proposal: a CRC in the 6 control bits of the 80-bit packet.
 - The skew window scales with the bit time: at the specified 200 Mb/s per lane (5 ns) the silicon link needs proper source-synchronous capture (the simplification listed above).
+
+## Prototype configuration for a small FPGA (2026-12-10)
+
+Generics: `N_IN = 8, N_OUT = 4, M = 32, B = 2, N_IMP = 4, N_EXP = 4, N_ROUTE = 16, N_LEV = 16, N_TX = 1, N_RX = 1, DIV_STEPS = 1`
+(8 inputs, 4 outputs, 32 FAs, one link port each way for a chip pair).
+
+| Check | Result |
+|---|---|
+| random cross-check at this size (`gen_random.py 40 5 8 4 32`, `tb_fm_random -gG_N_IN=8 -gG_N_OUT=4 -gG_M=32 -gG_N_IMP=4 -gG_N_TX=1 -gG_N_RX=1`) | 40 cases, 1 280 FA values bit-identical |
+| `tb_fm_examples -gG_DIV_STEPS=1` (divider one bit per clock) | all pass |
+| Lattice ECP5 LFE5U-45F, Yosys + nextpnr (open-source, placed and routed) | 29 300 of 43 800 LUT4 (67 %), 7 000 flip-flops, 12 of 108 block RAMs, 4 of 72 multipliers; **27 MHz** |
+| Xilinx Artix-7 35T, Yosys estimate | ~14 000 of 20 800 LUTs, ~7 000 flip-flops, 6 of 50 RAMB36, 4 DSP; timing needs Vivado |
+| Lattice ECP5-25F (24 000 LUT4), iCE40 (≤ 7 700 LUTs) | too small with this code |
+
+- **Timing:** the critical path is in the front ends (the divider finishing, the measured value and the timeout state in one long chain within one clock). Until the front end is pipelined, the clock must be low: K = f_core / `FULL_SCALE_DIV`, so 24 MHz with `FULL_SCALE_DIV = 12` keeps the 2 MHz full scale (input timing 42 ns: ~80 ppm at a 0.5 ms gate; NCO output edges move in 42 ns steps).
+- **Where the logic goes (ECP5, LUT4):** front ends ~800 per input, copy command ~5 000, SPI readback ~2 400, each engine ~1 200, link port pair ~2 000. The copy logic and the front ends are the places to save.
