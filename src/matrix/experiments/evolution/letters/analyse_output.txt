@@ -1,0 +1,19 @@
+version                  seed   train  unseen  sum|w|   FAs
+trained templates (ML)      -  100.0%   97.4%    3433   432
+guided, no budget           1   99.9%   95.2%   10345   552
+guided, budget 3433         1   99.9%   96.9%    3433   437
+guided, no budget           2  100.0%   94.5%    9448   539
+guided, budget 3433         2   99.9%   97.1%    3433   435
+guided, no budget           3  100.0%   92.1%   10476   557
+guided, budget 3433         3   99.9%   96.9%    3433   435
+pure, no budget             1   99.9%   90.9%    9349   536
+pure, budget 3433           1   99.0%   95.2%    3433   445
+pure, no budget             2   99.9%   92.8%    9904   546
+pure, budget 3433           2   99.1%   95.0%    3433   443
+pure, no budget             3   99.9%   93.5%    9691   540
+pure, budget 3433           3   99.2%   95.4%    3433   441
+chip netlist, guided, budget 3433 seed 1 (best training accuracy): 437 FAs, 403/416 = 96.9% on the unseen accents
+chip netlist, guided, no budget seed 2 (best training accuracy): 539 FAs, 393/416 = 94.5% on the unseen accents
+chip netlist, pure, budget 3433 seed 3 (best training accuracy): 441 FAs, 397/416 = 95.4% on the unseen accents
+chip netlist, pure, no budget seed 1 (best training accuracy): 536 FAs, 378/416 = 90.9% on the unseen accents
+wrote evolution_letters.png

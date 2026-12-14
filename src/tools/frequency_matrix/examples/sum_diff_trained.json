@@ -1,0 +1,38 @@
+{
+ "name": "sum and difference (fmtrain, accuracy)",
+ "profile": "a7",
+ "inputs": {
+  "a": 0,
+  "b": 1
+ },
+ "fas": [
+  {
+   "name": "fa0",
+   "in": [
+    "a"
+   ],
+   "sub": "hi"
+  },
+  {
+   "name": "fa1",
+   "in": [
+    "b",
+    "fa0"
+   ],
+   "sub": "hi"
+  },
+  {
+   "name": "fa2",
+   "in": [
+    "a",
+    "b"
+   ]
+  }
+ ],
+ "outputs": {
+  "0": "fa2",
+  "1": "fa1"
+ },
+ "timeout_s": 2.0,
+ "k": 4
+}

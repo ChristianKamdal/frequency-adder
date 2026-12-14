@@ -1,0 +1,57 @@
+References,Qty,Value,Description,Manufacturer,MPN,Footprint,Unit price USD,Ext. price USD,Price source,Group
+U23,1,XC7A35T-1FTG256C,"Artix-7 35T FPGA, 256-ball 1.0 mm BGA (pin-compatible: 15T/50T/75T/100T)",AMD (Xilinx),XC7A35T-1FTG256C,Xilinx_FTG256,46.30,46.30,Newark USD 46.30 (1 pc); DigiKey EUR 41.95; LCSC from USD 29.98,fpga
+R27 R28,2,4.7k,4.7k 1% 0402,Yageo,RC0402FR-074K7L,R_0402_1005Metric,0.01,0.02,estimate,config
+R29,1,330,330 1% 0402,Yageo,RC0402FR-07330RL,R_0402_1005Metric,0.01,0.01,estimate,config
+U19,1,MT25QL128ABA1ESE-0SIT,"128 Mbit quad SPI NOR, configuration flash (Vivado-supported); W25Q128JVSIQ fits the same footprint",Micron,MT25QL128ABA1ESE-0SIT,SOIC-8_5.23x5.23mm_P1.27mm,1.90,1.90,LCSC USD 1.90 (1 pc),config
+FB1 FB2 FB3,3,220R@100MHz,"ferrite bead 220 R @ 100 MHz, 1.4 A, 0603",Murata,BLM18PG221SN1D,L_0603_1608Metric,0.03,0.09,estimate,clock
+J8,1,REF IN,SMA edge-mount jack: external 10-50 MHz reference in,Amphenol RF,132289,SMA_Amphenol_132289_EdgeMount,3.50,3.50,estimate,clock
+R15 R19,2,22,22 1% 0402,Yageo,RC0402FR-0722RL,R_0402_1005Metric,0.01,0.02,estimate,clock
+R16,1,49.9,49.9 1% 0402,Yageo,RC0402FR-0749R9L,R_0402_1005Metric,0.01,0.01,estimate,clock
+U18,1,SN74LVC1G17DBVR,"Schmitt buffer, squares the external reference",Texas Instruments,SN74LVC1G17DBVR,SOT-23-5,0.15,0.15,estimate,clock
+X1,1,20 MHz TCXO,"20 MHz TCXO, HCMOS, +-2.5 ppm, 3.2x2.5 mm (pin 1 = enable, tied high)",ECS,ECS-TXO-3225MV-200-TR,Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm,2.45,2.45,DigiKey USD 2.45 (1 pc),clock
+C1 C69 C71,3,100u,100 uF 6.3 V X5R 1210,Murata,GRM32ER60J107ME20L,C_1210_3225Metric,0.40,1.20,estimate,power
+C2 C3 C9 C14 C34,5,10u,10 uF 16 V X5R 0805,Murata,GRM21BR61C106KE15L,C_0805_2012Metric,0.05,0.25,estimate,power
+D1 D2,2,SS34,"Schottky 40 V 3 A SMA, USB VBUS OR-ing",onsemi,SS34,D_SMA,0.10,0.20,estimate,power
+D3,1,SMF5.0CA,"TVS 5 V bidirectional, SOD-123F",Littelfuse,SMF5.0CA,D_SOD-123F,0.15,0.15,estimate,power
+D4 D6,2,green,LED green 0603,Wurth,150060GS75000,LED_0603_1608Metric,0.10,0.20,estimate,power
+F1,1,2 A,"PTC resettable fuse 2 A hold, 1812",Bourns,MF-MSMF200-2,Fuse_1812_4532Metric,0.30,0.30,estimate,power
+J2,1,5 V in,"screw terminal 2-pole 5.08 mm, external 5 V in",Phoenix Contact,1729128,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",0.90,0.90,estimate,power
+R13 R23 R24 R25 R26 R30 R44 R45 R46 R47 R48 R49,12,1k,1k 1% 0402,Yageo,RC0402FR-071KL,R_0402_1005Metric,0.01,0.12,estimate,power
+C4 C8 C10 C15 C19 C20 C21 C22 C23 C24 C25 C26 C27 C28 C29 C30 C31 C32 C33 C35 C36 C37 C38 C77 C78 C80 C81 C82 C84 C85 C86 C87 C88 C89,34,100n,100 nF 16 V X7R 0402,Murata,GRM155R71C104KA88D,C_0402_1005Metric,0.01,0.34,estimate,reg1V0
+C5 C6 C11 C12 C16 C17,6,22u,22 uF 10 V X5R 0805,Murata,GRM21BR61A226ME44L,C_0805_2012Metric,0.08,0.48,estimate,reg1V0
+C7 C13 C18,3,3.3n,3.3 nF 50 V X7R 0402,Murata,GRM155R71H332KA01D,C_0402_1005Metric,0.01,0.03,estimate,reg1V0
+L1 L2 L3,3,2.2u,2.2 uH 5.5 A shielded 4x4 mm,Coilcraft,XAL4020-222MEC,L_Coilcraft_XAL4020-XXX,1.20,3.60,estimate,reg1V0
+R3,1,24.9k,24.9k 1% 0402,Yageo,RC0402FR-0724K9L,R_0402_1005Metric,0.01,0.01,estimate,reg1V0
+R4 R5 R6 R9 R11 R12,6,100k,100k 1% 0402,Yageo,RC0402FR-07100KL,R_0402_1005Metric,0.01,0.06,estimate,reg1V0
+U1 U2 U3,3,TPS62130RGTR,"3 A buck 3-17 V in, +1V0 rail",Texas Instruments,TPS62130RGTR,VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm_ThermalVias,1.34,4.02,LCSC USD 1.33 (1 pc),reg1V0
+R7,1,150k,150k 1% 0402,Yageo,RC0402FR-07150KL,R_0402_1005Metric,0.01,0.01,estimate,reg1V8
+R8,1,120k,120k 1% 0402,Yageo,RC0402FR-07120KL,R_0402_1005Metric,0.01,0.01,estimate,reg1V8
+R10,1,316k,316k 1% 0402,Yageo,RC0402FR-07316KL,R_0402_1005Metric,0.01,0.01,estimate,reg3V3
+C39 C40 C41 C48 C49 C54 C55 C56 C57 C58 C76 C79 C83,13,4.7u,4.7 uF 10 V X5R 0603,Murata,GRM188R61A475KE15D,C_0603_1608Metric,0.03,0.39,estimate,decoupling
+C42 C43 C44 C45 C46 C47 C50 C51 C52 C53 C59 C60 C61 C62 C63 C64 C65 C66 C67 C68,20,470n,470 nF 10 V X5R 0402,Murata,GRM155R61A474KE15D,C_0402_1005Metric,0.02,0.40,estimate,decoupling
+C70 C72 C73,3,47u,47 uF 10 V X5R 1210,Murata,GRM32ER61A476KE20L,C_1210_3225Metric,0.25,0.75,estimate,decoupling
+C74 C75,2,27p,27 pF 50 V C0G 0402,Murata,GRM1555C1H270JA01D,C_0402_1005Metric,0.01,0.02,estimate,usb
+J1,1,USB-C,"USB-C receptacle, USB 2.0, 5 V power + JTAG/SPI data",GCT,USB4105-GF-A,USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,0.80,0.80,estimate,usb
+R1 R2,2,5.1k,5.1k 1% 0402,Yageo,RC0402FR-075K1L,R_0402_1005Metric,0.01,0.02,estimate,usb
+R31,1,12k,12k 1% 0402,Yageo,RC0402FR-0712KL,R_0402_1005Metric,0.01,0.01,estimate,usb
+R33,1,2.2k,2.2k 1% 0402,Yageo,RC0402FR-072K2L,R_0402_1005Metric,0.01,0.01,estimate,usb
+U20,1,FT2232HL-REEL,"USB 2.0 HS dual MPSSE: A = JTAG (Vivado program_ftdi), B = SPI host",FTDI,FT2232HL-REEL,LQFP-64_10x10mm_P0.5mm,5.30,5.30,DigiKey USD 5.30 (1 pc),usb
+U21,1,93LC56BT-I/SN,"2 kbit Microwire EEPROM (FT2232H config, written by program_ftdi), SOIC-8",Microchip,93LC56BT-I/SN,SOIC-8_3.9x4.9mm_P1.27mm,0.30,0.30,estimate,usb
+U22,1,USBLC6-2SC6,USB ESD protection,STMicroelectronics,USBLC6-2SC6,SOT-23-6,0.25,0.25,estimate,usb
+Y1,1,12 MHz,"12 MHz crystal 18 pF, 3225",Abracon,ABM8-12.000MHZ-B2-T,Crystal_SMD_3225-4Pin_3.2x2.5mm,0.40,0.40,estimate,usb
+J9,1,JTAG,Xilinx 14-pin JTAG header 2 mm (optional; USB JTAG is on board),Molex,87831-1420,PinHeader_2x07_P2.00mm_Vertical,1.20,1.20,estimate,jtag
+J10,1,SPI,pin header 2x6: external SPI host (microcontroller) alternative to USB,Wurth,61301221121,PinHeader_2x06_P2.54mm_Vertical,0.40,0.40,estimate,spi
+D5,1,blue,LED blue 0603,Wurth,150060BS75000,LED_0603_1608Metric,0.10,0.10,estimate,ui
+D7,1,red,LED red 0603,Wurth,150060RS75000,LED_0603_1608Metric,0.10,0.10,estimate,ui
+D8 D9 D10 D11,4,yellow,LED yellow 0603,Wurth,150060YS75000,LED_0603_1608Metric,0.10,0.40,estimate,ui
+RN40,1,10k,"4 x 10k array, convex 0603",Yageo,YC164-JR-0710KL,R_Array_Convex_4x0603,0.03,0.03,estimate,ui
+SW1 SW2,2,PROG / RESET,push button: PROGRAM_B (reload from flash),E-Switch,TL3342F160QG,SW_SPST_TL3342,0.35,0.70,estimate,ui
+SW3,1,DIP4,"4-way DIP switch: DIP0 = reference select (on = external), DIP1-3 user",Nidec Copal,CVS-04TB,SW_DIP_SPSTx04_Slide_6.7x11.72mm_W8.61mm_P2.54mm_LowProfile,0.90,0.90,estimate,ui
+J3 J4 J5 J6 J7,5,fin 0-15 / fin 16-31 / fin 32-47 / fin 48-63 / fout 0-15,"IDC box header 2x17 2.54 mm: odd pins = inputs, even pins and 33/34 = GND",Wurth,61203421621,IDC-Header_2x17_P2.54mm_Vertical,0.90,4.50,estimate,J_IN0
+RN1 RN3 RN5 RN7 RN9 RN11 RN13 RN15 RN17 RN19 RN21 RN23 RN25 RN27 RN29 RN31,16,100,"4 x 100 array, convex 0603",Yageo,YC164-JR-07100RL,R_Array_Convex_4x0603,0.03,0.48,estimate,J_IN0
+RN2 RN4 RN6 RN8 RN10 RN12 RN14 RN16 RN18 RN20 RN22 RN24 RN26 RN28 RN30 RN32,16,100k,"4 x 100k array, convex 0603",Yageo,YC164-JR-07100KL,R_Array_Convex_4x0603,0.03,0.48,estimate,J_IN0
+U4 U5 U6 U7 U8 U9 U10 U11 U12 U13 U14 U15,12,SN74LVC14APWR,"hex Schmitt inverter, 5 V tolerant inputs, input buffer",Texas Instruments,SN74LVC14APWR,TSSOP-14_4.4x5mm_P0.65mm,0.25,3.00,estimate,J_IN0
+R14 R17 R18 R20 R21 R22 R32 R34 R35 R36 R37 R38 R39 R40 R41 R42 R43,17,10k,10k 1% 0402,Yageo,RC0402FR-0710KL,R_0402_1005Metric,0.01,0.17,estimate,J_OUT
+RN33 RN34 RN35 RN36 RN37 RN38 RN39,7,33,"4 x 33 array, convex 0603",Yageo,YC164-JR-0733RL,R_Array_Convex_4x0603,0.03,0.21,estimate,J_OUT
+U16 U17,2,SN74LVC245APWR,"octal buffer, output driver, high-Z until FPGA enables",Texas Instruments,SN74LVC245APWR,TSSOP-20_4.4x6.5mm_P0.65mm,0.30,0.60,estimate,J_OUT
+"TOTAL (components, 1 board)",234,,,,,,,88.26,,

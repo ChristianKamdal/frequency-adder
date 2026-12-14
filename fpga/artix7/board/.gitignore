@@ -1,0 +1,16 @@
+sch.net
+drc.rpt
+route.dsn
+route.ses
+*.svg
+schprev*.png
+__pycache__/
+fm_a7_board-backups/
+*.kicad_prl
+fp-info-cache
+gerbers/
+step_export.log
+_step_tmp.kicad_pcb
+pcb_3d.png
+fab/
+assembly/

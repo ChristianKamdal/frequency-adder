@@ -21,8 +21,8 @@ A63 = ADD/SUB (sync 2 FF)                SYNC -> NCO phase reset
 
 No dependencies beyond Python 3.10+. `pytest` for the tests, `matplotlib` optional for plots.
 
-Design decisions, estimates and open items: [docs/design-notes.md](docs/design-notes.md).
-Suggested package pinout: [docs/lqfp80-pinout.md](docs/lqfp80-pinout.md) (drawing in [docs/lqfp80-pinout.html](docs/lqfp80-pinout.html)).
+Design decisions, estimates and open items: [docs/adder/design-notes.md](docs/adder/design-notes.md).
+Suggested package pinout: [docs/adder/lqfp80-pinout.md](docs/adder/lqfp80-pinout.md) (drawing in [docs/adder/lqfp80-pinout.html](docs/adder/lqfp80-pinout.html)).
 
 ## Quick start
 
@@ -93,7 +93,7 @@ flip-flop per active clock (incl. clock tree), leakage, 1.8 V I/O, pad and load
 capacitances. They are rough, for comparing options, not process data. With the
 defaults at 200 MHz: about 4.5 mW idle and 5–6 mW loaded (180 nm), about 2–2.6 mW
 (65 nm). The always-on synchronisers, timestamp counter and the CLK pad dominate;
-the gated blocks add well under 0.1 mW. `examples/power.py` prints the table and
+the gated blocks add well under 0.1 mW. `src/adder/examples/power.py` prints the table and
 shows the effect of a 20 MHz clock.
 
 Several chips with the same `f_clk` and `clock_offset` share one clock, so
@@ -120,8 +120,11 @@ Several chips with the same `f_clk` and `clock_offset` share one clock, so
 ## Layout
 
 ```
-frequency_adder/   signals.py (EdgeSignal, SquareWave), chip.py (FrequencyAdder), vcd.py
-examples/          basic.py, modulation.py, cascade_and_sync.py, power.py
-docs/              design-notes.md (decision log), lqfp80-pinout.html (package drawing + pin table), lqfp80-pinout.md
-tests/             pytest suite (python -m pytest)
+src/adder/frequency_adder/   signals.py (EdgeSignal, SquareWave), chip.py (FrequencyAdder), vcd.py
+src/adder/examples/          basic.py, modulation.py, cascade_and_sync.py, power.py
+docs/adder/                  design-notes.md (decision log), lqfp80-pinout.html (package drawing + pin table), lqfp80-pinout.md
+tests/                       pytest suite (python -m pytest)
+
+The frequency matrix chip (a separate design) is in docs/matrix/, src/matrix/, src/tools/ and fpga/:
+see docs/README.md.
 ```

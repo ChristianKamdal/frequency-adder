@@ -1,0 +1,11 @@
+{
+ "name": "sum and inverse",
+ "profile": "a7",
+ "inputs": {"a": 0, "b": 1, "sel": 2},
+ "fas": [
+  {"name": "s", "in": ["a", "b"]},
+  {"name": "inv", "in": ["s"], "sub": "hi"},
+  {"name": "x3", "in": ["a", "a", "a"], "sub": "sel"}
+ ],
+ "outputs": {"0": "s", "1": "inv", "2": "x3", "3": "a"}
+}

@@ -1,0 +1,61 @@
+# Pin constraints for fm_top_ecp5 (Lattice ECP5, LPF format used by nextpnr-ecp5).
+# Fill in the SITE names from your board's schematic or its reference .lpf file and remove the '#'
+# in front of each LOCATE line. Without LOCATE lines nextpnr places the pins itself (useful only
+# for a trial build).
+#
+# Link port (chip pair): TX port 0 = fout[1..3] (clock, data 0, data 1),
+#                       RX port 0 = fin[5..7]  (clock, data 0, data 1), when enabled in MODE.
+
+FREQUENCY PORT "clk_25mhz" 25 MHZ;
+
+#LOCATE COMP "clk_25mhz" SITE "??";
+#LOCATE COMP "btn_rst_n" SITE "??";
+#LOCATE COMP "fin[0]" SITE "??";
+#LOCATE COMP "fin[1]" SITE "??";
+#LOCATE COMP "fin[2]" SITE "??";
+#LOCATE COMP "fin[3]" SITE "??";
+#LOCATE COMP "fin[4]" SITE "??";
+#LOCATE COMP "fin[5]" SITE "??";
+#LOCATE COMP "fin[6]" SITE "??";
+#LOCATE COMP "fin[7]" SITE "??";
+#LOCATE COMP "fout[0]" SITE "??";
+#LOCATE COMP "fout[1]" SITE "??";
+#LOCATE COMP "fout[2]" SITE "??";
+#LOCATE COMP "fout[3]" SITE "??";
+#LOCATE COMP "spi_sclk" SITE "??";
+#LOCATE COMP "spi_cs_n" SITE "??";
+#LOCATE COMP "spi_io[0]" SITE "??";
+#LOCATE COMP "spi_io[1]" SITE "??";
+#LOCATE COMP "spi_io[2]" SITE "??";
+#LOCATE COMP "spi_io[3]" SITE "??";
+#LOCATE COMP "update" SITE "??";
+#LOCATE COMP "sync" SITE "??";
+#LOCATE COMP "irq" SITE "??";
+#LOCATE COMP "led[0]" SITE "??";
+#LOCATE COMP "led[1]" SITE "??";
+
+IOBUF PORT "clk_25mhz" IO_TYPE=LVCMOS33 PULLMODE=NONE;
+IOBUF PORT "btn_rst_n" IO_TYPE=LVCMOS33 PULLMODE=UP;
+IOBUF PORT "fin[0]" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
+IOBUF PORT "fin[1]" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
+IOBUF PORT "fin[2]" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
+IOBUF PORT "fin[3]" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
+IOBUF PORT "fin[4]" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
+IOBUF PORT "fin[5]" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
+IOBUF PORT "fin[6]" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
+IOBUF PORT "fin[7]" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
+IOBUF PORT "fout[0]" IO_TYPE=LVCMOS33 DRIVE=8;
+IOBUF PORT "fout[1]" IO_TYPE=LVCMOS33 DRIVE=8;
+IOBUF PORT "fout[2]" IO_TYPE=LVCMOS33 DRIVE=8;
+IOBUF PORT "fout[3]" IO_TYPE=LVCMOS33 DRIVE=8;
+IOBUF PORT "spi_sclk" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
+IOBUF PORT "spi_cs_n" IO_TYPE=LVCMOS33 PULLMODE=UP;
+IOBUF PORT "spi_io[0]" IO_TYPE=LVCMOS33 PULLMODE=UP DRIVE=8;
+IOBUF PORT "spi_io[1]" IO_TYPE=LVCMOS33 PULLMODE=UP DRIVE=8;
+IOBUF PORT "spi_io[2]" IO_TYPE=LVCMOS33 PULLMODE=UP DRIVE=8;
+IOBUF PORT "spi_io[3]" IO_TYPE=LVCMOS33 PULLMODE=UP DRIVE=8;
+IOBUF PORT "update" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
+IOBUF PORT "sync" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
+IOBUF PORT "irq" IO_TYPE=LVCMOS33 DRIVE=8;
+IOBUF PORT "led[0]" IO_TYPE=LVCMOS33 DRIVE=8;
+IOBUF PORT "led[1]" IO_TYPE=LVCMOS33 DRIVE=8;

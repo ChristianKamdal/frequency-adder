@@ -1,0 +1,84 @@
+{
+ "name": "3-bit encoder (fmtrain, fas)",
+ "profile": "a7",
+ "inputs": {
+  "b0": 0,
+  "b1": 1,
+  "b2": 2
+ },
+ "constants": {
+  "C1": 1000.0
+ },
+ "fas": [
+  {
+   "name": "fa0",
+   "in": [
+    "C1",
+    "C1"
+   ],
+   "sub": "hi"
+  },
+  {
+   "name": "fa1",
+   "in": [
+    "C1",
+    "fa0"
+   ],
+   "sub": "b0"
+  },
+  {
+   "name": "fa2",
+   "in": [
+    "fa0",
+    "fa0"
+   ],
+   "sub": "b2"
+  },
+  {
+   "name": "fa3",
+   "in": [
+    "fa0",
+    "fa2"
+   ],
+   "sub": "b1"
+  },
+  {
+   "name": "fa4",
+   "in": [
+    "C1",
+    "fa3",
+    "fa3"
+   ],
+   "sub": "fa1"
+  },
+  {
+   "name": "fa5",
+   "in": [
+    "fa4",
+    "fa3"
+   ],
+   "sub": "hi"
+  },
+  {
+   "name": "fa6",
+   "in": [
+    "fa1",
+    "fa0"
+   ],
+   "sub": "fa0"
+  },
+  {
+   "name": "fa7",
+   "in": [
+    "fa5",
+    "fa5",
+    "fa6"
+   ]
+  }
+ ],
+ "outputs": {
+  "0": "fa7"
+ },
+ "timeout_s": 2.0,
+ "k": 4
+}

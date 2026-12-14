@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "frequency-adder"
 version = "0.2.0"
-description = "Bit-accurate simulation model of the frequency adder chip"
+description = "Bit-accurate models of the frequency adder chip and host software for the frequency matrix chip"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []
@@ -13,10 +13,26 @@ dependencies = []
 [project.optional-dependencies]
 dev = ["pytest"]
 plot = ["matplotlib"]
+matrix = ["numpy"]
+board = ["pyftdi"]
+
+[project.scripts]
+fmtool = "frequency_matrix.cli:main"
+fmsim = "frequency_matrix.simserver:main"
+fmtrain = "frequency_matrix.train:main"
 
 [tool.setuptools]
-packages = ["frequency_adder"]
+packages = ["frequency_adder", "frequency_matrix"]
+
+[tool.setuptools.package-dir]
+frequency_adder = "src/adder/frequency_adder"
+frequency_matrix = "src/tools/frequency_matrix"
+
+[tool.setuptools.package-data]
+frequency_matrix = ["fmevo.c", "README.md", "examples/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]
+pythonpath = ["src/adder", "src/tools"]
+addopts = "-m 'not rtl'"
+markers = ["rtl: compares the Python model with the GHDL RTL (slow, needs ghdl)"]

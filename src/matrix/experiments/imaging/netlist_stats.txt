@@ -1,0 +1,14 @@
+columns 200, rows 202 (incl. 2 blank)
+FAs 21654
+list entries incl. ADD/SUB 179331
+loop entries (previous-pass reads) 3804
+dependency depth (levels) 422
+  x decoder                      1000
+  y decoder                       820
+  colour                           14
+  row banks                      5400
+  processing: bank select        4000
+  processing: runs and flags     5200
+  processing: events             1599
+  flag latches                   3600
+  count                            21

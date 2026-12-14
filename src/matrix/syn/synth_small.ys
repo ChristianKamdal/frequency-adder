@@ -1,0 +1,4 @@
+ghdl --PREFIX=/usr/lib/ghdl/mcode/vhdl --std=08 -gM=64 -gB=2 -gN_IMP=16 -gN_EXP=8 -gN_ROUTE=64 -gN_LEV=16 rtl/fm_pkg.vhd rtl/fm_ram.vhd rtl/fm_link_tx.vhd rtl/fm_link_rx.vhd rtl/fm_core.vhd rtl/fm_spi.vhd rtl/fm_clock_unit.vhd rtl/fm_tdc_stub.vhd rtl/fm_chip.vhd -e fm_chip
+synth_xilinx -family xc7 -top fm_chip
+stat
+ltp -noff

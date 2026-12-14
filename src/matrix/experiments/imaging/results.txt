@@ -1,0 +1,16 @@
+Imaging experiment: dot counter, results (2026-12-11)
+Netlist: gen_netlist.py 200 200 -> 21 654 FAs, 179 331 list entries, 422 levels, 3 804 loop reads.
+Simulator: sim_netlist.c (exact 48-bit FA arithmetic, level order, one pass per input change).
+
+image    dots (bounding box, px)          reference  chip   measurement error  extra passes/pixel
+image    34, 26, 18, 12                   2          2      0                  0
+image    34, 26, 18, 12                   2          2      +-1000 ppm         2
+image    34, 26, 18, 12                   2          2      +-1800 ppm         0
+image    34, 26, 18, 12                   2          256    +-2500 ppm         0   (beyond the +-1960 ppm margin: fails)
+image2   40, 22, 20, 18                   2          2      +-500 ppm          0
+image3   20, 20, 20, 20                   0          0      +-500 ppm          1
+image4   44, 30, 60, 24                   4          4      +-1000 ppm         0
+image5   21, 20, 21, 19 (boundary)        2          2      +-500 ppm          0
+
+Output frequency = count x 7 812.5 Hz (2 dots -> 15 625 Hz, 4 dots -> 31 250 Hz).
+Passes per image: 161 802 (one per input change: X, R, G, B per pixel, Y per row; 202 rows).
