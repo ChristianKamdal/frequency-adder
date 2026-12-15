@@ -28,7 +28,7 @@ These guides sit beside what they describe:
 
 * RTL, register map, testbenches: [src/matrix/README.md](../src/matrix/README.md)
 * Experiments: [evolution](../src/matrix/experiments/evolution/README.md),
-  [imaging](../src/matrix/experiments/imaging/README.md), speech (`src/matrix/experiments/speech/`, described in
+  [imaging](../src/matrix/experiments/imaging/README.md), [patterns (experiment 3)](../src/matrix/experiments/patterns/README.md), [shared imaging test set](../src/matrix/experiments/imaging_testset/README.md), speech (`src/matrix/experiments/speech/`, described in
   [matrix/examples.md](matrix/examples.md))
 * Host software (fmtool, fmsim, fmtrain): [src/tools/frequency_matrix/README.md](../src/tools/frequency_matrix/README.md)
 * FPGA: [fpga/README.md](../fpga/README.md), [Artix-7 test board](../fpga/artix7/README.md),

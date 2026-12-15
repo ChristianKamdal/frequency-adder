@@ -25,7 +25,8 @@ connected by a programmable matrix (value routing), configured over SPI, chainab
 | `examples.md`, `example_3bit.py`, `example_8bit.py`, `example_band_mul.py` | worked configurations, computed with the engines' arithmetic |
 | `prior-art-and-licensing.md` | related chips and licences (2026-12-13) |
 | `cost_power_model.py`, `cost_power.csv`, `cost_power.png` | die cost and power vs number of FAs |
-| `block-diagram-link.svg`, `section-diagram.svg` | block diagram with link and PLL; multi-chip section |
+| `block-diagram-link.svg`, `section-diagram.svg`, `one-input-system.svg` | block diagram with the value link and the proposed PLL; multi-chip section; one input feeding a linked system and its limits |
+| `presentation/` | overview deck (24 slides, 2026-12-15): PDF, browser version with speaker notes, slide sources; copy of the claude.ai deck, see its README |
 The scripts here only compute numbers for these docs. The experiments (code, data and results) are in
 `src/matrix/experiments/`:
 
@@ -33,7 +34,12 @@ The scripts here only compute numbers for these docs. The experiments (code, dat
 |---|---|
 | `src/matrix/experiments/speech/` | audio and spoken-letter investigation |
 | `src/matrix/experiments/evolution/` | evolutionary design experiments (CGP in C, letter classifier pure vs guided) |
-| `src/matrix/experiments/imaging/` | imaging experiment: dot counter on an invented pixel-streaming sensor (21 654 FAs) |
+| `src/matrix/experiments/imaging/` | imaging experiments 1 and 2: dot counter on an invented pixel-streaming sensor (21 654 FAs; version 2: one self-clocked line, 21 280 FAs) |
+| `src/matrix/experiments/patterns/` | imaging experiment 3: 3×3 pattern bank and circle signature on the line stream (2 702 FAs), fixed against learned f_clk; 3b: parallel rows + detector clock + row-done line (635 FAs for 10 rows) |
+| `src/matrix/experiments/letters/` | imaging experiment 4: letter / digit reader (0–9, A–Z, any place and size) from 3×3 pattern counts per frame and per third of the character's box; evolved: 5 patterns, 1 240 FAs, 96.8 % (86.8 % in unseen fonts); output 8 channels × 5 bands |
+| `src/matrix/experiments/imaging_testset/` | one shared test set (22 images, answer key) and runner for imaging experiments 1–3b, with the comparison |
+
+Imaging experiments, newest first: 4 (`letters/`), 3b and 3 (`patterns/`), 2 and 1 (`imaging/`); table in HANDOFF.md.
 
 Host software (fmtool, fmsim, fmtrain): `src/tools/frequency_matrix/`; see its README.
 

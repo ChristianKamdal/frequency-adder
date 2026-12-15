@@ -1,0 +1,10 @@
+| Design | Start | Training shapes | Run | FAs | Entries | Levels | Scan (4 µs) | Patterns / counters / decision FAs | Test set | Test misses | Fresh shapes | Circles / others | Chip simulation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| hand 3b | hand | — | — | 495 | 7320 | 30 | 0.242 s | 12 / 12 / 71 | 19/22 | T3, S4, S13 | 91.9 % | 97.2 / 86.4 % |  |
+| guided_s1 | guided | 420 | 15 min, 1.26 M gen | 329 | 4091 | 24 | 0.186 s | 5 / 4 / 9 | 20/22 | S4, S10 | 87.4 % | 94.4 / 80.1 % | chip simulation 20/22 right (wrong: S4, S10); equal to the evolution's prediction on 22/22 |
+| guided_s2 | guided | 420 | 15 min, 1.20 M gen | 316 | 4105 | 26 | 0.188 s | 4 / 3 / 10 | 19/22 | T3, S2, S4 | 84.5 % | 81.3 / 87.9 % | chip simulation 19/22 right (wrong: T3, S2, S4); equal to the evolution's prediction on 22/22 |
+| guided_1500 | guided | 1500 | 15 min, 0.67 M gen | 342 | 4181 | 25 | 0.188 s | 6 / 4 / 14 | 19/22 | T3, S4, S13 | 92.9 % | 92.5 / 93.2 % | chip simulation 19/22 right (wrong: T3, S4, S13); equal to the evolution's prediction on 22/22 |
+| guided_1500b | guided | 1500 | 30 min, 1.48 M gen | 334 | 4104 | 27 | 0.189 s | 5 / 4 / 14 | 20/22 | T3, S13 | 91.7 % | 94.4 / 88.8 % | chip simulation 20/22 right (wrong: T3, S13); equal to the evolution's prediction on 22/22 |
+| scratch_s1 | scratch | 420 | 15 min, 2.10 M gen | 327 | 4228 | 22 | 0.186 s | 7 / 2 / 3 | 19/22 | T7, S2, S11 | 83.3 % | 89.3 / 77.2 % | chip simulation 19/22 right (wrong: T7, S2, S11); equal to the evolution's prediction on 22/22 |
+| scratch_s2 | scratch | 420 | 15 min, 1.71 M gen | 337 | 4345 | 24 | 0.190 s | 8 / 2 / 5 | 19/22 | T7, S2, S11 | 82.6 % | 88.8 / 76.2 % | chip simulation 19/22 right (wrong: T7, S2, S11); equal to the evolution's prediction on 22/22 |
+| scratch_1500 | scratch | 1500 | 30 min, 1.24 M gen, criteria NOT met | 484 | 5233 | 30 | 0.210 s | 19 / 9 / 22 | 19/22 | T7, S3, S11 | 88.1 % | 90.2 / 85.9 % | chip simulation 19/22 right (wrong: T7, S3, S11); equal to the evolution's prediction on 22/22 |

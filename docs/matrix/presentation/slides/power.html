@@ -1,0 +1,15 @@
+<section id="power" class="dark">
+<p class="eyebrow">Results · power</p>
+<h2>Power stays near the floor; energy per image falls</h2>
+<div class="grid3" style="grid-template-columns:repeat(4,1fr);gap:32px">
+<div class="col rise" style="--i:0;gap:8px"><p class="num">~45 mW</p><p class="numlabel">floor while on: memory leakage 23, engines 13, I/O 9</p></div>
+<div class="col rise" style="--i:1;gap:8px"><p class="num">60–80 mW</p><p class="numlabel">one-chip experiments while scanning</p></div>
+<div class="col rise" style="--i:2;gap:8px"><p class="num">~130 mW</p><p class="numlabel">experiments 1–2, two chips</p></div>
+<div class="col rise" style="--i:3;gap:8px"><p class="num">200×</p><p class="numlabel">less energy per image, experiment 1 → 4</p></div>
+</div>
+<div class="grid2">
+<div class="block"><h3>Leakage dominates small designs</h3><p>The experiments use 300–2 700 of 20 000 adders, but all the memory leaks. A 2 000-adder chip would have a floor near 12 mW.</p></div>
+<div class="block"><h3>The system adds the clock</h3><p>The external 200 MHz oscillator draws 20–60 mW, often more than the chip. The clock multiplier is the fix.</p></div>
+</div>
+<aside>Hand estimates from the repository's 65 nm cost and power model: about 19 pJ per list entry read, plus the fixed floor. Not measurements. The FPGA test board will draw several hundred mW to about 1 W whatever runs on it.</aside>
+</section>

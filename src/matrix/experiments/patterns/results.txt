@@ -1,0 +1,119 @@
+Experiment 3: 3x3 pattern bank and circle signature, results (2026-12-14)
+
+== Netlists
+columns 200, rows 202 (incl. 2 blank), f_clk fixed
+FAs 2702
+list entries incl. ADD/SUB 10816
+loop entries (previous-pass reads) 1277
+dependency depth (levels) 41
+constants C1..C8 used: 8
+  line front end                   28
+  window shift chain             2427
+  pattern bank                     22
+  counters                        154
+  signature                        71
+
+columns 200, rows 202 (incl. 2 blank), f_clk learned
+FAs 2707
+list entries incl. ADD/SUB 10829
+
+== Bit-exact check: 140 random shapes (size 16-150 px, random position and angle), fixed f_clk, +-500 ppm, in-between measurements
+   (chip simulation sim_pat.c against the numpy reference signature.py: all 22 counts and the decision)
+   circle filled      called circle 10/10
+   circle outline     called circle 10/10
+   decisions chip vs reference different: 0; images with any count different: 0 of 140
+   ellipse filled     called circle  1/10
+   ellipse outline    called circle  0/10
+   hexagon filled     called circle  0/10
+   hexagon outline    called circle  0/10
+   octagon filled     called circle  3/10
+   octagon outline    called circle  8/10
+   rect filled        called circle  0/10
+   rect outline       called circle  0/10
+   square filled      called circle  0/10
+   square outline     called circle  0/10
+   triangle filled    called circle  0/10
+   triangle outline   called circle  0/10
+   the ellipse called circle: 26 x 16 px at 59 degrees (reference makes the same call)
+
+   Reference model only (signature.py, 60 random shapes per kind, 12-150 px): circles 57/60 filled and 59/60 outline
+   (misses all below 26 px); squares 1/60 + 0/60, rect 0, triangle 0, ellipse 0 + 2/60, hexagon 0, octagon 33/60 + 28/60.
+   D/S ratio over circles >= 26 px: 0.27-0.56 (median 0.46); octagons median 0.47: not separable with 3x3 windows.
+
+== Sweeps, fixed against learned f_clk (filled circle 60 px; c60b = same circle at grey 63 on grey 64)
+fixed c60 sent=990000 config=990000 ppm=500 drift=0 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+fixed c60 sent=990000 config=990000 ppm=0 drift=0 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+fixed c60 sent=990000 config=990000 ppm=1000 drift=0 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+fixed c60 sent=990000 config=990000 ppm=1500 drift=0 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+fixed c60 sent=990000 config=990000 ppm=2000 drift=0 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+fixed c60 sent=990000 config=990000 ppm=3000 drift=0 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+fixed c60b sent=990000 config=990000 ppm=500 drift=0 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+fixed c60b sent=990000 config=990000 ppm=800 drift=0 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+fixed c60b sent=990000 config=990000 ppm=1000 drift=0 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+fixed c60 sent=990000 config=990000 ppm=300 drift=-10000 -> circle 0 counts_exact=no Sh=48 Sv=8 Dp=18 Dn=3
+fixed c60 sent=990000 config=990000 ppm=300 drift=-5000 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+fixed c60 sent=990000 config=990000 ppm=300 drift=-4000 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+fixed c60 sent=990000 config=990000 ppm=300 drift=-3000 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+fixed c60 sent=990000 config=990000 ppm=300 drift=-2000 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+fixed c60 sent=990000 config=990000 ppm=300 drift=2000 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+fixed c60 sent=990000 config=990000 ppm=300 drift=3000 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+fixed c60 sent=990000 config=990000 ppm=300 drift=4000 -> circle 0 counts_exact=no Sh=931 Sv=0 Dp=0 Dn=0
+fixed c60 sent=990000 config=990000 ppm=300 drift=5000 -> circle 0 counts_exact=no Sh=0 Sv=0 Dp=0 Dn=0
+fixed c60 sent=990000 config=990000 ppm=300 drift=10000 -> circle 0 counts_exact=no Sh=0 Sv=0 Dp=0 Dn=0
+fixed c60b sent=990000 config=990000 ppm=0 drift=-3000 -> circle 0 counts_exact=no Sh=396 Sv=0 Dp=0 Dn=0
+fixed c60b sent=990000 config=990000 ppm=0 drift=-2000 -> circle 0 counts_exact=no Sh=396 Sv=0 Dp=0 Dn=0
+fixed c60b sent=990000 config=990000 ppm=0 drift=-1000 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+fixed c60b sent=990000 config=990000 ppm=0 drift=1000 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+fixed c60b sent=990000 config=990000 ppm=0 drift=2000 -> circle 0 counts_exact=no Sh=0 Sv=0 Dp=0 Dn=0
+fixed c60b sent=990000 config=990000 ppm=0 drift=3000 -> circle 0 counts_exact=no Sh=0 Sv=0 Dp=0 Dn=0
+fixed c60b sent=990000 config=990000 ppm=0 drift=7000 -> circle 0 counts_exact=no Sh=0 Sv=0 Dp=0 Dn=0
+fixed c60 sent=750000 config=750000 ppm=500 drift=0 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+fixed c60b sent=990000 config=990000 ppm=0 drift=9000 -> circle 0 counts_exact=no Sh=0 Sv=0 Dp=0 Dn=0
+fixed c60 sent=950000 config=950000 ppm=500 drift=0 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+fixed c60 sent=900000 config=900000 ppm=500 drift=0 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+fixed c60 sent=988000 config=990000 ppm=300 drift=0 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+fixed c60 sent=986000 config=990000 ppm=300 drift=0 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+fixed c60 sent=992000 config=990000 ppm=300 drift=0 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+fixed c60 sent=994000 config=990000 ppm=300 drift=0 -> circle 0 counts_exact=no Sh=651 Sv=0 Dp=0 Dn=0
+fixed c60 sent=1000000 config=990000 ppm=300 drift=0 -> circle 0 counts_exact=no Sh=0 Sv=0 Dp=0 Dn=0
+learned c60 sent=990000 config=990000 ppm=0 drift=0 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+learned c60 sent=990000 config=990000 ppm=500 drift=0 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+learned c60 sent=990000 config=990000 ppm=1000 drift=0 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+learned c60 sent=990000 config=990000 ppm=1500 drift=0 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+learned c60 sent=990000 config=990000 ppm=2000 drift=0 -> circle 0 counts_exact=no Sh=158 Sv=4 Dp=10 Dn=0
+learned c60 sent=990000 config=990000 ppm=3000 drift=0 -> circle 0 counts_exact=no Sh=1744 Sv=0 Dp=0 Dn=0
+learned c60b sent=990000 config=990000 ppm=500 drift=0 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+learned c60b sent=990000 config=990000 ppm=800 drift=0 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+learned c60b sent=990000 config=990000 ppm=1000 drift=0 -> circle 0 counts_exact=no Sh=16 Sv=20 Dp=10 Dn=13
+learned c60 sent=990000 config=990000 ppm=300 drift=-10000 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+learned c60 sent=990000 config=990000 ppm=300 drift=-5000 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+learned c60 sent=990000 config=990000 ppm=300 drift=-4000 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+learned c60 sent=990000 config=990000 ppm=300 drift=-3000 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+learned c60 sent=990000 config=990000 ppm=300 drift=-2000 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+learned c60 sent=990000 config=990000 ppm=300 drift=2000 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+learned c60 sent=990000 config=990000 ppm=300 drift=3000 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+learned c60 sent=990000 config=990000 ppm=300 drift=4000 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+learned c60 sent=990000 config=990000 ppm=300 drift=5000 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+learned c60 sent=990000 config=990000 ppm=300 drift=10000 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+learned c60b sent=990000 config=990000 ppm=0 drift=-3000 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+learned c60b sent=990000 config=990000 ppm=0 drift=-2000 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+learned c60b sent=990000 config=990000 ppm=0 drift=-1000 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+learned c60b sent=990000 config=990000 ppm=0 drift=1000 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+learned c60b sent=990000 config=990000 ppm=0 drift=2000 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+learned c60b sent=990000 config=990000 ppm=0 drift=3000 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+learned c60b sent=990000 config=990000 ppm=0 drift=7000 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+learned c60b sent=990000 config=990000 ppm=0 drift=9000 -> circle 0 counts_exact=no Sh=0 Sv=0 Dp=0 Dn=0
+learned c60 sent=750000 config=750000 ppm=500 drift=0 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+learned c60 sent=900000 config=900000 ppm=500 drift=0 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+learned c60 sent=950000 config=950000 ppm=500 drift=0 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+learned c60 sent=986000 config=990000 ppm=300 drift=0 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+learned c60 sent=988000 config=990000 ppm=300 drift=0 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+learned c60 sent=992000 config=990000 ppm=300 drift=0 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+learned c60 sent=994000 config=990000 ppm=300 drift=0 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+learned c60 sent=1000000 config=990000 ppm=300 drift=0 -> circle 1 counts_exact=yes Sh=28 Sv=28 Dp=12 Dn=13
+fixed c60 sent=990000 config=990000 ppm=3500 drift=0 -> circle 1 counts_exact=yes
+fixed c60 sent=990000 config=990000 ppm=4500 drift=0 -> circle 0 counts_exact=no
+fixed c60b sent=990000 config=990000 ppm=1200 drift=0 -> circle 1 counts_exact=yes
+fixed c60b sent=990000 config=990000 ppm=1500 drift=0 -> circle 1 counts_exact=yes
+fixed c60 sent=990000 config=990000 ppm=300 drift=-7000 -> circle 1 counts_exact=yes
+fixed c60 sent=990000 config=990000 ppm=300 drift=-9000 -> circle 0 counts_exact=no

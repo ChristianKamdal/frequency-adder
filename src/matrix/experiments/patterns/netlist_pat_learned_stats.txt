@@ -1,0 +1,11 @@
+columns 200, rows 202 (incl. 2 blank), f_clk learned
+FAs 2707
+list entries incl. ADD/SUB 10829
+loop entries (previous-pass reads) 1279
+dependency depth (levels) 47
+constants C1..C8 used: 8
+  line front end                   33
+  window shift chain             2427
+  pattern bank                     22
+  counters                        154
+  signature                        71

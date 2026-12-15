@@ -1,0 +1,47 @@
+Imaging experiment, version 2 (one self-clocked line): results (2026-12-14)
+Netlist: gen_netlist_line.py 200 200 -> 21 280 FAs, 122 347 list entries, 440 levels, 4 610 loop reads.
+Simulator: sim_line.c (exact 48-bit FA arithmetic, level order, one pass per measured value).
+Line: f_clk, then per pixel f_clk + (g + 2) x 3 906.25 Hz and back to f_clk; g = max(R, G, B).
+Each change of the line gives one measurement across the change (random mix of old and new frequency),
+then 1 measurement of the new frequency (reps = 2: two). Error: random, up to +-ppm per measurement.
+Drift: every frequency the sensor makes scaled by (1 + drift). The chip is never told f_clk.
+
+image    dots (px)            ref  chip  f_clk sent  f_clk learned  error      reps  drift
+image    34, 26, 18, 12       2    2     990 000     990 000.0      0          1     0
+image    34, 26, 18, 12       2    2     990 000     989 505.0      +-500 ppm  1     0
+image2   40, 22, 20, 18       2    2     990 000     989 505.0      +-500 ppm  1     0
+image3   20, 20, 20, 20       0    0     990 000     989 505.0      +-500 ppm  1     0
+image4   44, 30, 60, 24       4    4     990 000     989 505.0      +-500 ppm  1     0
+image5   21, 20, 21, 19       2    2     990 000     989 505.0      +-500 ppm  1     0
+image    34, 26, 18, 12       2    2     950 000     949 525.0      +-500 ppm  1     0
+image    34, 26, 18, 12       2    2     900 000     899 550.0      +-500 ppm  1     0
+image    34, 26, 18, 12       2    2     750 000     749 625.0      +-500 ppm  1     0
+image    34, 26, 18, 12       2    2     990 000     989 505.0      +-500 ppm  2     0
+image    34, 26, 18, 12       2    2     990 000     989 010.1      +-1000 ppm 1     0
+image5   21, 20, 21, 19       2    2     990 000     989 010.1      +-1000 ppm 1     0
+image    34, 26, 18, 12       2    2     990 000     988 515.1      +-1500 ppm 1     0
+image    34, 26, 18, 12       2    0     990 000     988 020.0      +-2000 ppm 1     0     fails: clk ticks lost
+image    34, 26, 18, 12       2    0     990 000     987 030.1      +-3000 ppm 1     0     fails: clk ticks lost
+image    34, 26, 18, 12       2    2     990 000     994 452.5      +-500 ppm  1     +5000 ppm
+image    34, 26, 18, 12       2    2     990 000     984 557.5      +-500 ppm  1     -5000 ppm
+image    34, 26, 18, 12       2    2     990 000     999 400.1      +-500 ppm  1     +10000 ppm
+image5   21, 20, 21, 19       2    2     990 000     994 452.6      +-500 ppm  1     +5000 ppm
+
+Worst case for the grey threshold: image6 = image's dots at grey 63 on a background of grey 64.
+image6   34, 26, 18, 12       2    2     990 000     990 000.0      0          1     0
+image6   34, 26, 18, 12       2    2     990 000     989 505.0      +-500 ppm  1     0
+image6   34, 26, 18, 12       2    2     990 000     989 208.1      +-800 ppm  1     0
+image6   34, 26, 18, 12       2    4     990 000     989 010.0      +-1000 ppm 1     0     fails: grey 64 read as dark
+image6   34, 26, 18, 12       2    2     990 000     996 930.0      0          1     +7000 ppm
+image6   34, 26, 18, 12       2    0     990 000     998 910.0      0          1     +9000 ppm  fails: grey 63 read as light
+
+Margins (calculated):
+  clk ticks: 1 step (3 906.25 Hz) against the errors of the clk measurement and of the learned f_clk:
+    about +-1 970 ppm at f_clk = 0.99 MHz (fails at 2 000 ppm above)
+  grey threshold (63 / 64): half a step (1 953 Hz) against the errors of pixel and f_clk (~2.24 MHz together):
+    about +-870 ppm; images with grey values far from 64 (all others here) keep the clk limit
+  sensor drift: the 0.99 MHz base cancels (f_clk is learned); only the 65-step difference scales:
+    0.5 / 65 = +-7 700 ppm at the grey threshold
+
+Passes per image: 161 602 (2 per line change: the mixed measurement and the clean one).
+Output frequency = count x 7 812.5 Hz (2 dots -> 15 625 Hz, 4 dots -> 31 250 Hz).

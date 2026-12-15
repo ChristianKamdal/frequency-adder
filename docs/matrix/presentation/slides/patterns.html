@@ -1,0 +1,15 @@
+<section id="patterns">
+<p class="eyebrow">Imaging 3 and 3b</p>
+<h2>Count small shapes, fit the sensor</h2>
+<p class="lead" style="max-width:1600px">Imaging 3 counts 22 small 3×3 patterns over the picture; a circle shows as edges balanced in every direction. Imaging 3b reads 10 rows in parallel with a column-ready and a row-done pulse, so the chip stores only 2 columns.</p>
+<div class="col" style="gap:14px;flex:0">
+<p class="small muted">Adders per design (log scale)</p>
+<div class="row" style="gap:20px;align-items:center"><p class="small" style="width:280px">Imaging 1</p><div class="rise" style="--i:0;width:973px;height:34px;background:#792b45"></div><p class="small"><b>21 654</b></p></div>
+<div class="row" style="gap:20px;align-items:center"><p class="small" style="width:280px">Imaging 2</p><div class="rise" style="--i:1;width:966px;height:34px;background:#792b45"></div><p class="small"><b>21 280</b></p></div>
+<div class="row" style="gap:20px;align-items:center"><p class="small" style="width:280px">Imaging 3</p><div class="rise" style="--i:2;width:596px;height:34px;background:#792b45"></div><p class="small"><b>2 702</b></p></div>
+<div class="row" style="gap:20px;align-items:center"><p class="small" style="width:280px">Imaging 3b</p><div class="rise" style="--i:3;width:334px;height:34px;background:#792b45"></div><p class="small"><b>635</b> · 0.26 s per image</p></div>
+<div class="row" style="gap:20px;align-items:center"><p class="small" style="width:280px">3b evolved</p><div class="rise" style="--i:4;width:218px;height:34px;background:#3c3c3c"></div><p class="small"><b>334</b> · 0.19 s per image</p></div>
+</div>
+<p class="lead" style="color:#792b45"><b>34× fewer adders</b> from 1 to 3b, mostly by changing how the sensor sends its data.</p>
+<aside>Lesson recorded on 15 December: the chip's size depends strongly on how the data arrives, so there is a sweet spot between sensor and chip. The misses at 19/22 are the near-circles: 16–20 px circles and an octagon.</aside>
+</section>

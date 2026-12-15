@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frequency matrix chip</title>
+<style>
+:root {
+  --l10-plum: #792b45;
+  --l10-peach: #f9caa4;
+  --l10-orange: #f3954a;
+  --l10-graphite: #3c3c3c;
+  --l10-peach-100: #fdeadb;
+  --l10-white: #ffffff;
+  --surface-page: #f9caa4;
+  --surface-inverse: #792b45;
+  --surface-accent: #f3954a;
+  --text-on-light: #792b45;
+  --text-on-plum: #ffffff;
+  --text-hero: #f9caa4;
+  --text-body: #3c3c3c;
+}
+
+body { font-family: 'Aribau Grotesk', Arial, sans-serif; }
+
+section {
+  padding: 128px;
+  background: var(--surface-page);
+  color: var(--text-body);
+  font-family: 'Aribau Grotesk', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+section.dark { background: var(--surface-inverse); color: var(--text-on-plum); }
+section.accent { background: var(--surface-accent); color: var(--l10-plum); }
+
+h1, h2, h3 { font-family: 'Domaine Display', Georgia, serif; font-weight: 700; letter-spacing: 0.025em; color: var(--text-on-light); }
+h1 { font-size: 96px; line-height: 1.05; }
+h2 { font-size: 60px; line-height: 1.1; }
+h3 { font-size: 40px; line-height: 1.15; }
+.dark h1, .dark h2, .dark h3 { color: var(--text-hero); }
+p, li { font-size: 28px; line-height: 1.4; }
+.eyebrow { font-size: 24px; font-weight: 700; color: var(--text-on-light); letter-spacing: 0.04em; }
+.dark .eyebrow { color: var(--text-hero); }
+.lead { font-size: 32px; line-height: 1.4; }
+.small { font-size: 24px; line-height: 1.4; }
+.muted { color: #5a4a4f; }
+.dark .muted { color: var(--l10-peach-100); }
+
+.row { display: flex; flex-direction: row; gap: 48px; }
+.col { display: flex; flex-direction: column; gap: 20px; flex: 1; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+
+.block { background: var(--l10-peach-100); padding: 32px 36px; display: flex; flex-direction: column; gap: 14px; }
+.dark .block { background: #8e3a57; }
+.block h3 { font-size: 36px; }
+.block p { font-size: 26px; }
+
+.num { font-family: 'Domaine Display', Georgia, serif; font-weight: 700; font-size: 72px; line-height: 1; color: var(--text-on-light); }
+.dark .num { color: var(--text-hero); }
+.numlabel { font-size: 24px; line-height: 1.35; }
+
+.formula { font-family: 'Domaine Display', Georgia, serif; font-size: 44px; color: var(--text-on-light); }
+
+table.t { font-size: 26px; color: var(--text-body); width: 100%; }
+table.t th { font-weight: 700; color: var(--text-on-light); background: var(--l10-peach-100); }
+.dark table.t { color: var(--text-on-plum); }
+.dark table.t th { color: var(--l10-plum); background: var(--l10-peach); }
+table.t td.hl { background: var(--l10-peach-100); font-weight: 700; color: var(--text-on-light); }
+
+.flow { display: flex; flex-direction: row; align-items: center; gap: 0; }
+.stage { background: var(--l10-peach-100); padding: 24px 22px; display: flex; flex-direction: column; gap: 8px; width: 260px; }
+.stage h3 { font-size: 30px; }
+.stage p { font-size: 24px; line-height: 1.3; }
+.stage.core { background: var(--l10-plum); }
+.stage.core h3 { color: var(--l10-peach); }
+.stage.core p { color: var(--l10-white); }
+
+.chip { font-size: 24px; font-weight: 700; color: var(--l10-white); background: var(--l10-plum); padding: 10px 22px; border-radius: 9999px; }
+
+ul.tight li { margin-top: 10px; }
+
+section .rise { animation: rise 500ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+html, body { margin: 0; background: #e9e4e1; }
+.page { max-width: 1280px; margin: 24px auto 40px; padding: 0 16px; }
+.frame { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,.15); }
+.stagebox { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+.stagebox > section { width: 1920px; height: 1080px; box-sizing: border-box; overflow: hidden; }
+.stagebox h1, .stagebox h2, .stagebox h3, .stagebox p { margin: 0; }
+.note { font-size: 15px; line-height: 1.45; color: #3c3c3c; margin: 10px 4px 0; }
+section .rise { animation: none; }
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { background: none; }
+  .page { max-width: none; margin: 0; padding: 0; page-break-after: always; }
+  .frame { width: 1920px; height: 1080px; aspect-ratio: auto; box-shadow: none; }
+  .stagebox { transform: none !important; }
+  .note { display: none; }
+}
+</style></head><body>
+<div class="page"><div class="frame"><div class="stagebox"><section id="cover" class="dark" style="justify-content:center;gap:48px">
+<p class="eyebrow">Frequency adder project · 15 December 2026</p>
+<h1 style="font-size:120px;line-height:1.02">The frequency matrix chip</h1>
+<p class="lead" style="color:#fdeadb;max-width:1300px">How computing with frequencies works, what the experiments on the matrix showed, and where the hardware stands.</p>
+<p class="small" style="color:#f9caa4">Christian Kamdal</p>
+
+</section>
+</div></div><p class="note"><b>1.</b> Overview deck: technology, experiments 1–4 with result figures, market position, clock multiplier option and FPGA status. All chip numbers are hand estimates or simulation results, not silicon measurements.</p></div><div class="page"><div class="frame"><div class="stagebox"><section id="fa">
+<p class="eyebrow">How it works · 1</p>
+<h2>One idea: a value is a frequency</h2>
+<div class="row" style="gap:64px;flex:1">
+<div class="col" style="gap:24px">
+<p class="lead">Every signal is a square wave between 0 and 2 MHz. Its frequency is the number it carries.</p>
+<ul class="tight">
+<li>Each input is measured, and the adder works on the exact value as a 48-bit number.</li>
+<li>The result is regenerated as a square wave by an NCO, so adders chain.</li>
+<li>Up to 63 inputs per adder, plus one input that selects ADD or SUB.</li>
+</ul>
+</div>
+<div class="col" style="gap:28px;flex:0 0 720px">
+<div class="block rise" style="--i:0"><p class="eyebrow">ADD</p><p class="formula">f out = min(Σf, K)</p></div>
+<div class="block rise" style="--i:1"><p class="eyebrow">SUB</p><p class="formula">f out = max(0, K − Σf)</p></div>
+<div class="block rise" style="--i:2"><p class="eyebrow">Full scale</p><p class="formula">K = 2 MHz</p><p class="small">f_clk / 100 at a 200 MHz clock</p></div>
+</div>
+</div>
+
+</section>
+</div></div><p class="note"><b>2.</b> The single frequency adder is the building block. Values are exact inside the chip: measured once, added as integers, clamped at K, and only turned back into a frequency at an output pin.</p></div><div class="page"><div class="frame"><div class="stagebox"><section id="matrix">
+<p class="eyebrow">How it works · 2</p>
+<h2>Many adders, any connection: value routing</h2>
+<div class="flow" style="gap:20px;justify-content:space-between">
+<div class="stage rise" style="--i:0"><h3>64 input pins</h3><p>Frequencies or logic levels</p></div>
+<x-shape kind="arrow-right" style="width:48px;height:26px;background:#792b45"></x-shape>
+<div class="stage rise" style="--i:1"><h3>Front ends</h3><p>Each input measured once</p></div>
+<x-shape kind="arrow-right" style="width:48px;height:26px;background:#792b45"></x-shape>
+<div class="stage core rise" style="--i:2;width:420px"><h3>Value RAM + list RAM + 13 sum engines</h3><p>Each adder is a list of up to 64 source addresses; engines add, clamp and write back</p></div>
+<x-shape kind="arrow-right" style="width:48px;height:26px;background:#792b45"></x-shape>
+<div class="stage rise" style="--i:3"><h3>16 outputs</h3><p>NCO square wave, raw copy or a level</p></div>
+</div>
+<div class="grid3" style="grid-template-columns:repeat(4,1fr);gap:32px">
+<div class="col" style="gap:8px"><p class="num">20 000</p><p class="numlabel">adders on one chip, any input to any source, free fan-out</p></div>
+<div class="col" style="gap:8px"><p class="num">6.6 mm</p><p class="numlabel">die in 65 nm, about $2.18 silicon, LQFP128</p></div>
+<div class="col" style="gap:8px"><p class="num">0.5 ms</p><p class="numlabel">for a full 20 000-adder pass; small designs take microseconds</p></div>
+<div class="col" style="gap:8px"><p class="num">≤ 94 mW</p><p class="numlabel">worst case; no heat sink needed</p></div>
+</div>
+
+</section>
+</div></div><p class="note"><b>3.</b> The matrix and the adders are merged: an adder is one list in the list RAM, one slot in the value RAM and a share of an engine's time. Configuration is written over quad SPI into a shadow bank and committed. Passes only run when an input or the configuration changes. Die, cost and power are hand estimates from the cost model.</p></div><div class="page"><div class="frame"><div class="stagebox"><section id="blocks">
+<div class="row" style="gap:48px;flex:1">
+<div class="col" style="gap:28px;flex:0 0 615px">
+<p class="eyebrow">How it works · 3</p>
+<h2>The chip, block by block</h2>
+<p><b style="color:#792b45">Solid boxes are decided:</b> the matrix core, SPI configuration, SYNC, and the value link that chains chips.</p>
+<p><b style="color:#792b45">The link:</b> up to 8 receive and 5 transmit ports, 3 pins each, taken from input and output pins. A forwarding table sends each value on.</p>
+<p><b style="color:#792b45">Dashed is a proposal:</b> the clock unit with PLL or bypass.</p>
+</div>
+<img src="img/block-diagram-link.png" alt="Block diagram of the frequency matrix chip: inputs, front ends, value RAM, outputs, list RAM ×13, engines ×13, SYNC pin, quad SPI and config, RX ports R1–R8, link RX, link TX and TX ports T1–T5 as decided blocks; clock unit and reference/CLK pins as proposals" style="width:1001px;height:824px;object-fit:contain;background:#ffffff">
+</div>
+
+</section>
+</div></div><p class="note"><b>4.</b> From docs/matrix/block-diagram-link.svg, redrawn 15 December to the section model. The value link was decided on 15 December: it is in the RTL and passes the testbench (two-chip ring with live update). Unused ports stay normal inputs and outputs, so the LQFP128 is kept. A CRC on link packets is still a proposal.</p></div><div class="page"><div class="frame"><div class="stagebox"><section id="section">
+<div class="row" style="gap:48px;flex:1">
+<div class="col" style="gap:26px;flex:0 0 579px">
+<p class="eyebrow">How it works · 4</p>
+<h2>One section: 7 linked chips</h2>
+<div class="col rise" style="--i:0;gap:6px;flex:0"><p class="num">7 chips</p><p class="numlabel">1 input chip, 5 compute chips, 1 output chip</p></div>
+<div class="col rise" style="--i:1;gap:6px;flex:0"><p class="num">140 000</p><p class="numlabel">adders, still 64 inputs and 16 outputs</p></div>
+<div class="col rise" style="--i:2;gap:6px;flex:0"><p class="num">~3 µs</p><p class="numlabel">input to output: at most 3 hops</p></div>
+<p class="small">The 5 transmit ports per chip set the size: every compute chip reaches every other one and the output chip directly.</p>
+</div>
+<img src="img/section-diagram.png" alt="Section diagram: an input chip with 64 inputs and 5 transmit ports feeds five compute chips C1 to C5 in a full mesh, each with 4 transmit and 4 receive ports; all five feed an output chip with 5 receive ports and 16 outputs; clock reference, quad SPI, UPDATE and SYNC are shared" style="width:1037px;height:824px;object-fit:contain;background:#ffffff">
+</div>
+
+</section>
+</div></div><p class="note"><b>5.</b> From docs/matrix/section-diagram.svg. Arrows are one-way links (clock + 2 data), about 1 µs per hop. The section is one netlist: the host splits it over the chips and fills in the forwarding and import tables. Beyond 7 chips the ports are used as a 2D torus instead of a full mesh: next slide.</p></div><div class="page"><div class="frame"><div class="stagebox"><section id="scale">
+<p class="eyebrow">How it works · 5</p>
+<h2>The address space allows 1 024 chips</h2>
+<table class="t">
+<tr><th style="width:18%">Tier</th><th style="width:14%">Chips</th><th style="width:24%">Links</th><th style="width:16%">Adders</th><th style="width:14%">Longest path</th><th>Power</th></tr>
+<tr><td>One chip</td><td>1</td><td>none</td><td>20 000</td><td>µs</td><td>10–150 mW</td></tr>
+<tr><td class="hl">Section</td><td class="hl">up to 7</td><td class="hl">full mesh, 1 hop</td><td class="hl">140 000</td><td class="hl">~3 µs</td><td class="hl">0.1–1 W</td></tr>
+<tr><td>Board</td><td>8 × 8 = 64</td><td>2D torus</td><td>~1.3 million</td><td>~8 µs</td><td>1–10 W</td></tr>
+<tr><td>Rack</td><td>32 × 32 = 1 024</td><td>torus across boards</td><td>~20 million</td><td>~32 µs</td><td>10–150 W</td></tr>
+</table>
+<div class="grid3" style="gap:32px">
+<div class="block"><h3>10-bit chip number</h3><p>Up to 1 024 chips in one system: the ceiling.</p></div>
+<div class="block"><h3>16-bit value id</h3><p>65 536 values shared across the whole system.</p></div>
+<div class="block"><h3>Per chip</h3><p>1 024 import slots and 4 000–16 000 routing entries.</p></div>
+</div>
+
+</section>
+</div></div><p class="note"><b>6.</b> The ~80-bit packet was fixed so that large systems need no chip change: 10-bit source chip, 16-bit global value id, 48-bit value, 6 control bits. Only edge chips have real I/O, so more inputs or outputs means more input or output chips. All chips share one clock reference. Figures are hand estimates from the architecture note; a CRC on packets is still a proposal.</p></div><div class="page"><div class="frame"><div class="stagebox"><section id="reach">
+<div class="row" style="gap:48px;flex:1">
+<div class="col" style="gap:28px;flex:0 0 615px">
+<p class="eyebrow">How it works · 6</p>
+<h2>One input can feed 20 million adders</h2>
+<p class="lead" style="font-size:28px">The input is measured once. Its exact value goes out under one number, and the forwarding tables deliver it to every chip that uses it.</p>
+<p class="small"><b style="color:#792b45">Not the adders, but crossings limit it:</b> 65 536 values can cross between chips, each chip takes 1 024, and every crossing costs a hop and a pass.</p>
+<p class="small">So keep most work inside chips, 20 000 adders each.</p>
+</div>
+<img src="img/one-input-system.png" alt="Diagram: one input pin enters an input chip that measures it once and sends value number 1 to a 4 × 4 torus of compute chips with 20 000 adders each, standing for up to 1 024 chips; a highlighted chain crosses five chips to an output chip and a result pin; boxes below give the limits: 65 536 values crossing chips, 1 024 imports per chip, about 32 hops across 1 024 chips" style="width:1001px;height:824px;object-fit:contain;background:#ffffff">
+</div>
+
+</section>
+</div></div><p class="note"><b>7.</b> From docs/matrix/one-input-system.svg. Values stay exact 48-bit numbers on every hop; they are never turned back into a frequency and measured again. A chain that crosses chips many times in series adds a pass each time, between microseconds and 0.5 ms depending on how full the chip is. Results leave only through output chips, 16 pins each.</p></div><div class="page"><div class="frame"><div class="stagebox"><section id="window">
+<div class="row" style="gap:48px;flex:1">
+<div class="col" style="gap:24px;flex:0 0 615px">
+<p class="eyebrow">How it works · 7</p>
+<h2>The input window</h2>
+<p class="lead" style="font-size:28px">An input only has to hold steady while it is measured: one gate, 0.5 ms. After that, the chain works on a stored number and never looks at the pin again.</p>
+<p class="small">A new measurement sends a new value. Each chip runs one more pass, and every adder settles on the newest value. A ~32-hop chain (~32 µs) finishes well inside one gate.</p>
+<p class="small"><b style="color:#792b45">The catch:</b> where two paths of different length meet in one adder, it can mix a new value with an old one for a few µs: a short blip that settles.</p>
+<p class="small"><b>Options, not decided:</b> hold outputs for the settle time · a measurement counter in the packet's control bits · start all gates on SYNC.</p>
+</div>
+<svg viewBox="0 0 1000 820" style="width:1001px;height:824px;background:#ffffff" font-family="Aribau Grotesk, sans-serif" role="img" aria-label="Timeline: the input holds steady only during each 0.5 ms gate; at the end of the gate value 1 is sent and the chain settles in about 32 microseconds; the next gate gives value 2. Below: two paths of different length meet in one adder, giving a short blip before the output settles.">
+  <text x="40" y="52" font-size="30" fill="#3c3c3c" font-family="Domaine Display, serif">One input, over time</text>
+  <!-- row labels -->
+  <g font-size="20" fill="#3c3c3c">
+    <text x="40" y="130">Input pin</text>
+    <text x="40" y="230">Measured</text>
+    <text x="40" y="330">Chain</text>
+  </g>
+  <!-- gates -->
+  <rect x="200" y="95" width="300" height="160" fill="#fdeadb"/>
+  <rect x="560" y="95" width="300" height="160" fill="#fdeadb"/>
+  <text x="350" y="88" font-size="18" fill="#792b45" text-anchor="middle">gate 1: hold steady (0.5 ms)</text>
+  <text x="710" y="88" font-size="18" fill="#792b45" text-anchor="middle">gate 2: hold steady</text>
+  <!-- input waveform: steady in gates, free between -->
+  <g stroke="#3c3c3c" stroke-width="2" fill="none">
+    <path d="M200 140 h15 v-25 h15 v25 h15 v-25 h15 v25 h15 v-25 h15 v25 h15 v-25 h15 v25 h15 v-25 h15 v25 h15 v-25 h15 v25 h15 v-25 h15 v25 h15 v-25 h15 v25 h15 v-25 h15 v25 h15 v-25 h15"/>
+    <path d="M500 140 h6 v-25 h6 v25 h12 v-25 h9 v25 h7 v-25 h20" stroke-dasharray="4 3"/>
+    <path d="M560 140 h8 v-25 h8 v25 h8 v-25 h8 v25 h8 v-25 h8 v25 h8 v-25 h8 v25 h8 v-25 h8 v25 h8 v-25 h8 v25 h8 v-25 h8 v25 h8 v-25 h8 v25 h8 v-25 h8 v25 h8 v-25 h8 v25 h8 v-25 h8 v25 h8 v-25 h8 v25 h8 v-25 h8 v25 h8 v-25 h8 v25 h8 v-25 h8 v25 h8 v-25 h8 v25 h8 v-25 h8 v25 h8 v-25 h8 v25 h12"/>
+  </g>
+  <text x="530" y="170" font-size="15" fill="#3c3c3c" text-anchor="middle">may change</text>
+  <!-- measured values -->
+  <g font-size="18">
+    <rect x="500" y="205" width="60" height="36" fill="#792b45"/>
+    <text x="530" y="229" fill="#ffffff" text-anchor="middle">#1</text>
+    <rect x="860" y="205" width="60" height="36" fill="#792b45"/>
+    <text x="890" y="229" fill="#ffffff" text-anchor="middle">#2</text>
+  </g>
+  <text x="350" y="229" font-size="16" fill="#3c3c3c" text-anchor="middle">counting edges</text>
+  <text x="710" y="229" font-size="16" fill="#3c3c3c" text-anchor="middle">counting edges</text>
+  <!-- chain -->
+  <rect x="500" y="308" width="40" height="34" fill="#f3954a"/>
+  <rect x="860" y="308" width="40" height="34" fill="#f3954a"/>
+  <path d="M530 242 v62" stroke="#3c3c3c" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M890 242 v62" stroke="#3c3c3c" stroke-width="2" marker-end="url(#a)"/>
+  <text x="545" y="370" font-size="16" fill="#3c3c3c">~32 µs: all chips settle on #1</text>
+  <text x="560" y="330" font-size="16" fill="#3c3c3c">results hold until #2</text>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#3c3c3c"/></marker></defs>
+  <line x1="40" y1="420" x2="960" y2="420" stroke="#e5e5e5" stroke-width="2"/>
+  <!-- mixed blip -->
+  <text x="40" y="475" font-size="30" fill="#3c3c3c" font-family="Domaine Display, serif">Where two paths meet</text>
+  <g font-size="18" fill="#3c3c3c">
+    <rect x="40" y="520" width="120" height="50" fill="#792b45"/>
+    <text x="100" y="551" fill="#fff" text-anchor="middle">input chip</text>
+    <path d="M160 535 H470" stroke="#3c3c3c" stroke-width="2" marker-end="url(#a)"/>
+    <text x="300" y="525" text-anchor="middle">short path: 1 hop</text>
+    <path d="M160 560 v60 H220" stroke="#3c3c3c" stroke-width="2" fill="none"/>
+    <rect x="220" y="603" width="50" height="34" fill="#fdeadb" stroke="#3c3c3c"/>
+    <rect x="290" y="603" width="50" height="34" fill="#fdeadb" stroke="#3c3c3c"/>
+    <rect x="360" y="603" width="50" height="34" fill="#fdeadb" stroke="#3c3c3c"/>
+    <path d="M270 620 h20 M340 620 h20" stroke="#3c3c3c" stroke-width="2"/>
+    <path d="M410 620 H500 V575" stroke="#3c3c3c" stroke-width="2" fill="none" marker-end="url(#a)"/>
+    <text x="315" y="665" text-anchor="middle">long path: 4 hops</text>
+    <rect x="470" y="515" width="70" height="58" fill="#f3954a"/>
+    <text x="505" y="550" text-anchor="middle">adder</text>
+    <path d="M540 544 H590" stroke="#3c3c3c" stroke-width="2" marker-end="url(#a)"/>
+  </g>
+  <!-- result trace -->
+  <g font-size="16" fill="#3c3c3c">
+    <text x="600" y="510">result</text>
+    <path d="M600 590 H700 V545 H740 V560 H930" stroke="#3c3c3c" stroke-width="3" fill="none"/>
+    <rect x="700" y="530" width="40" height="75" fill="#f3954a" opacity="0.25"/>
+    <text x="720" y="628" text-anchor="middle" fill="#792b45">blip</text>
+    <text x="720" y="648" text-anchor="middle">new + old, a few µs</text>
+    <text x="835" y="550" text-anchor="middle">settled</text>
+    <text x="650" y="612" text-anchor="middle">old</text>
+  </g>
+  <g font-size="16" fill="#3c3c3c">
+    <text x="40" y="720">Short path delivers #2 first; until the long path catches up, the adder sees #2 on one input and #1 on the other.</text>
+    <text x="40" y="748">Today packets carry no measurement number, so the chip cannot tell them apart.</text>
+    <text x="40" y="790" font-size="14" fill="#888">Gate default 0.5 ms; shorter gate classes bring the gate closer to the chain time. Not to scale.</text>
+  </g>
+</svg>
+</div>
+
+</section>
+</div></div><p class="note"><b>8.</b> Recorded as an open question in HANDOFF (2026-12-15). Options: (a) settle-time hold on outputs, cheapest; (b) measurement counter in the 6 control bits, competes with the CRC proposal; (c) SYNC-aligned gates, narrows the window but does not remove it.</p></div><div class="page"><div class="frame"><div class="stagebox"><section id="window-clock">
+<p class="eyebrow">How it works · 8</p>
+<h2>The input window, clock speed and power</h2>
+<div class="row" style="gap:56px;align-items:flex-start">
+<div class="col" style="gap:16px;flex:0 0 620px">
+<p class="lead" style="font-size:26px">The clock is the ruler the input is measured with: a finer ruler gives the same precision in a shorter window.</p>
+<p class="small"><b style="color:#792b45">Precision</b> = one clock step ÷ the window. 5 ns at 200 MHz gives 10 ppm in 0.5 ms; 2.5 ns at 400 MHz gives 10 ppm in 0.25 ms, or 5 ppm in 0.5 ms.</p>
+<p class="small"><b style="color:#792b45">Power follows changes, not the clock.</b> A change costs the same work at any clock (~19 pJ per list entry read). A shorter window means more values per second, so more passes and more power. Only the always-running parts (front ends, timestamp, outputs) grow with the clock.</p>
+</div>
+<div class="col" style="gap:14px;flex:1">
+<table class="t" style="font-size:24px">
+<tr><th style="width:40%">Clock, window</th><th>200 MHz, 0.5 ms</th><th>400 MHz, 0.5 ms</th><th>400 MHz, 0.25 ms</th></tr>
+<tr><td>Time step</td><td>5 ns</td><td>2.5 ns</td><td>2.5 ns</td></tr>
+<tr><td>Precision per value</td><td>10 ppm</td><td class="hl">5 ppm</td><td>10 ppm</td></tr>
+<tr><td>Values per input per second</td><td>2 000</td><td>2 000</td><td class="hl">4 000</td></tr>
+<tr><td>Full 20 000-adder pass</td><td>0.5 ms</td><td>0.25 ms</td><td>0.25 ms</td></tr>
+<tr><td>Pass power, full chip updating once per window</td><td>~50 mW</td><td>~50 mW</td><td>~100 mW</td></tr>
+<tr><td>Chip, typical</td><td>10–30 mW</td><td>15–40 mW</td><td>rises with change rate</td></tr>
+<tr><td>Chip, worst case (engines never idle)</td><td>~94 mW</td><td>~150 mW</td><td>~150 mW</td></tr>
+<tr><td>Experiment 4: scan / energy per image</td><td>114 ms / ~9 mJ</td><td>~67 ms / ~7 mJ</td><td>—</td></tr>
+</table>
+<p class="small muted">So: a faster clock buys either a finer value or a shorter window. Finer values cost little; a shorter window costs power in proportion to how often the inputs change.</p>
+</div>
+</div>
+
+</section>
+</div></div><p class="note"><b>9.</b> Settling: passes take half the time at 400 MHz, so a chain settles faster; the link transfer (~0.2 µs a packet) does not change. Hand estimates, 65 nm. A full pass reads ~1.3 M list entries (13 engines × 0.5 ms × 200 MHz), ~25 µJ at ~19 pJ each; once per 0.5 ms that is ~50 mW. Worst-case and typical figures from architecture.md (PLL proposal, 2026-12-10). The 400 MHz clock is a proposal, not decided. Gate times are set in clock cycles, so the host doubles their values at 400 MHz. Experiment 4 scans use a 4 µs gate and are pass-bound; its energy uses ~80 mW at 200 MHz and ~100 mW at 400 MHz.</p></div><div class="page"><div class="frame"><div class="stagebox"><section id="onlyadders">
+<p class="eyebrow">How it works · 9</p>
+<h2>Everything is built from connections</h2>
+<table class="t">
+<tr><th style="width:26%">Needed</th><th>How the matrix does it, with adders only</th></tr>
+<tr><td>Weight × 7</td><td>The same source connected 7 times to one adder</td></tr>
+<tr><td>Subtract</td><td>SUB mode: K − Σ, used twice gives a − b</td></tr>
+<tr><td>Compare a ≥ b</td><td>The difference through 4 adders that each connect the previous one 63 times: K or 0</td></tr>
+<tr><td>AND, OR, NOT</td><td>Adders on K / 0 levels</td></tr>
+<tr><td>Memory, counters</td><td>Loops: an adder reads its own previous value (master / slave pairs)</td></tr>
+<tr><td>Divide</td><td>Not possible; constant sources C1–C8 cover fixed ratios</td></tr>
+</table>
+<p class="lead" style="color:#792b45"><b>No weight field and no sign bit:</b> every configuration is a netlist that can be traced and simulated exactly.</p>
+
+</section>
+</div></div><p class="note"><b>10.</b> This is the design principle of simplicity and traceability. A weight of 2.7 cannot be wired, so trained designs round weights to whole numbers. Every unit of weight is one list entry, which is what drives pass time.</p></div><div class="page"><div class="frame"><div class="stagebox"><section id="verify" class="dark">
+<p class="eyebrow">How it works · 10</p>
+<h2>The design is checked bit for bit</h2>
+<div class="grid3" style="flex:1">
+<div class="block rise" style="--i:0"><h3>RTL</h3><p>VHDL-2008 for the decided chip and the chip-to-chip value link. All testbenches pass bit-exact in GHDL; random netlists on 1–13 engines match the reference model.</p></div>
+<div class="block rise" style="--i:1"><h3>Host software</h3><p>fmtool loads netlists over SPI, fmsim runs the chip as a process, fmtrain trains designs. The model equals the RTL over 562 SPI frames.</p></div>
+<div class="block rise" style="--i:2"><h3>Experiments</h3><p>Every experiment netlist runs in an exact chip simulation with measurement noise, in-between readings and random input order.</p></div>
+</div>
+
+</section>
+</div></div><p class="note"><b>11.</b> Nothing has run on hardware yet; the FPGA status is later in the deck.</p></div><div class="page"><div class="frame"><div class="stagebox"><section id="unique">
+<p class="eyebrow">Market</p>
+<h2>A new combination</h2>
+<table class="t">
+<tr><th style="width:30%">Related family</th><th style="width:30%">Shared idea</th><th>Difference</th></tr>
+<tr><td>Pulse-stream neural chips</td><td>Values as pulse rates</td><td>Analogue arithmetic, research only</td></tr>
+<tr><td>Stochastic computing</td><td>Values as bit streams</td><td>Approximate, estimated over time</td></tr>
+<tr><td>Neuromorphic: Loihi 2, SpiNNaker2, Pulsar</td><td>Rate coding, routed links</td><td>Spikes are internal; not exact addition</td></tr>
+<tr><td>Analogue arrays (FPAA)</td><td>Configurable blocks and routing</td><td>Voltages, not frequencies</td></tr>
+<tr><td>Pulse arithmetic patents, DDS chips</td><td>Adders on pulse trains</td><td>Building blocks, no array</td></tr>
+</table>
+<p class="small" style="color:#792b45"><b>What looks new:</b> exact digital values behind a frequency pin interface, 20 000 adders in a netlist-configured array, lossless chip-to-chip chaining, and pins that are also logic levels.</p>
+
+</section>
+</div></div><p class="note"><b>12.</b> Based on a quick search on 13 December 2026, not a patent search or legal opinion. Before publishing or patenting, a patent attorney's search should start with pulse-domain arithmetic, pulse-stream neural hardware and stochastic computing. US 6,157,672 (granted 2000) has very likely expired; US 10,608,660 is recent. The repository has no licence file yet.</p></div><div class="page"><div class="frame"><div class="stagebox"><section id="clock">
+<p class="eyebrow">Clock multiplier</p>
+<h2>A cheap crystal and an on-chip multiplier</h2>
+<div class="grid2" style="gap:56px">
+<div class="col" style="gap:18px">
+<h3>Today</h3>
+<p>External 200 MHz LVDS oscillator: 55–400 mW, $9–14.</p>
+<h3 style="margin-top:12px">With a PLL from a 10–40 MHz crystal</h3>
+<p>Crystal or TCXO about 5–7 mW and $1; PLL 1–4 mW, under 0.1 % of the die. A bypass keeps today’s 200 MHz input as an option.</p>
+</div>
+<div class="col" style="gap:14px">
+<h3>Core at 400 MHz, K stays 2 MHz</h3>
+<table class="t">
+<tr><th style="width:52%">Figure</th><th style="width:24%">200 MHz</th><th>400 MHz</th></tr>
+<tr><td>Full 20 000-adder pass</td><td>0.5 ms</td><td>0.25 ms</td></tr>
+<tr><td>Input timing step</td><td>5 ns</td><td>2.5 ns</td></tr>
+<tr><td>Experiment 3b scan</td><td>0.26 s</td><td>~0.18 s</td></tr>
+<tr><td>Experiment 4 scan</td><td>114 ms</td><td>~67 ms</td></tr>
+<tr><td>Chip, typical</td><td>10–30 mW</td><td>15–40 mW</td></tr>
+</table>
+</div>
+</div>
+<p class="small muted">The oscillator saving (~50 mW or more) covers the chip’s increase. Adder function and configurations don’t change. The FPGA board already works this way: 20 MHz TCXO → on-chip MMCM.</p>
+
+</section>
+</div></div><p class="note"><b>13.</b> Proposal recorded 10 December 2026, not decided. Scan times are pass-bound, so halving pass time cuts experiment 4 by about 40 %; the measurement gate does not shrink. Worst case rises from about 94 to 150 mW, still far below the no-heat-sink budget. PLL hard macro: quotes needed; rough guess tens of thousands of USD one-time, or an in-house digital PLL. Also: jitter at 2 MHz falls from about 1 % to 0.5 %.</p></div><div class="page"><div class="frame"><div class="stagebox"><section id="fpga">
+<p class="eyebrow">FPGA development status</p>
+<h2>Designed and verified, not yet on hardware</h2>
+<table class="t">
+<tr><th style="width:24%">Item</th><th style="width:44%">Done</th><th>Still open</th></tr>
+<tr><td>RTL (VHDL-2008)</td><td>Complete chip and value link, bit-exact</td><td>Banked list RAM, timing in Vivado</td></tr>
+<tr><td>ECP5-45F prototype</td><td>Bitstream: 8 in / 4 out, 32 adders, 70 % logic, 25.8 MHz</td><td>Board pins; never run on hardware</td></tr>
+<tr><td class="hl">Artix-7 35T test board</td><td class="hl">Schematic, BOM ~USD 88, 6-layer placement, BGA fan-out, constraints, fab package</td><td class="hl">Routing (Freerouting run), review, first Vivado run, manufacture</td></tr>
+<tr><td>Host software</td><td>fmtool, fmsim, fmtrain; model equals RTL over SPI</td><td>First run against the board</td></tr>
+</table>
+<p class="small muted">Capacity with banked lists: Artix-7 35T about 1 070 adders, 100T about 2 650 (same footprint; today’s RTL fits about a third). Experiment 3b fits a 35T; experiment 4 (1 240) needs the 100T.</p>
+
+</section>
+</div></div><p class="note"><b>14.</b> Board: 64 inputs and 16 outputs on IDC headers with Schmitt buffers, USB-C with FT2232H for JTAG and SPI, three bucks, 20 MHz TCXO into the FPGA's MMCM, optional external 10 MHz reference. Fab is NCAB, bare boards only; assembly needs a separate house. The FPGA prototype runs a scaled clock (20 MHz core) with K kept at 2 MHz.</p></div><div class="page"><div class="frame"><div class="stagebox"><section id="overview">
+<p class="eyebrow">Experiments</p>
+<h2>What has been tried on the matrix</h2>
+<table class="t">
+<tr><th style="width:24%">Experiment</th><th style="width:44%">Task</th><th style="width:14%">Adders</th><th>Result</th></tr>
+<tr><td>Speech</td><td>Spoken letters from an external FFT block</td><td>432</td><td>97.4 %</td></tr>
+<tr><td>Evolution</td><td>3-bit encoder and band detector, evolved</td><td>7 and 5</td><td>hand: 11 and 15</td></tr>
+<tr><td>Imaging 1</td><td>Count dots, pixels on 5 inputs</td><td>21 654</td><td>22 / 22</td></tr>
+<tr><td>Imaging 2</td><td>Count dots, one self-clocked line</td><td>21 280</td><td>22 / 22</td></tr>
+<tr><td>Imaging 3</td><td>Circles from 3×3 pattern counts</td><td>2 702</td><td>19 / 22</td></tr>
+<tr><td>Imaging 3b</td><td>As 3, 10 parallel rows; then evolved</td><td>635 → 334</td><td>19 → 20 / 22</td></tr>
+<tr><td class="hl">Imaging 4</td><td class="hl">Letters and digits, anywhere, any size</td><td class="hl">1 240</td><td class="hl">96.8 %</td></tr>
+</table>
+
+</section>
+</div></div><p class="note"><b>15.</b> Imaging 1 to 3b are scored on one shared test set of 22 images. Experiment 4 is scored on 2 880 test images in fonts it trained on.</p></div><div class="page"><div class="frame"><div class="stagebox"><section id="dots">
+<p class="eyebrow">Imaging 1 and 2</p>
+<h2>Counting dots: it works, but big and slow</h2>
+<div class="row" style="gap:64px;flex:1">
+<div class="col" style="gap:24px">
+<p class="lead">An invented sensor streams the picture into the chip as frequencies. The chip counts the dots wider and taller than 20 pixels and shows the count as a frequency.</p>
+<ul class="tight">
+<li>Imaging 1: 5 inputs (red, green, blue, x, y).</li>
+<li>Imaging 2: one line; the chip learns the sensor's clock and finds the position itself.</li>
+<li>Right on every test image up to about ±1 500–2 000 ppm measurement error.</li>
+</ul>
+</div>
+<div class="col" style="gap:36px;flex:0 0 560px">
+<div class="col" style="gap:6px;flex:0"><p class="num">~21 500</p><p class="numlabel">adders: two chips</p></div>
+<div class="col" style="gap:6px;flex:0"><p class="num">11–15 s</p><p class="numlabel">per 200 × 200 image</p></div>
+<div class="col" style="gap:6px;flex:0"><p class="num">22 / 22</p><p class="numlabel">on the shared test set</p></div>
+</div>
+</div>
+
+</section>
+</div></div><p class="note"><b>16.</b> The chip had to rebuild positions and store whole rows, which is what made these designs large. The next experiments changed how the data arrives.</p></div><div class="page"><div class="frame"><div class="stagebox"><section id="patterns">
+<p class="eyebrow">Imaging 3 and 3b</p>
+<h2>Count small shapes, fit the sensor</h2>
+<p class="lead" style="max-width:1600px">Imaging 3 counts 22 small 3×3 patterns over the picture; a circle shows as edges balanced in every direction. Imaging 3b reads 10 rows in parallel with a column-ready and a row-done pulse, so the chip stores only 2 columns.</p>
+<div class="col" style="gap:14px;flex:0">
+<p class="small muted">Adders per design (log scale)</p>
+<div class="row" style="gap:20px;align-items:center"><p class="small" style="width:280px">Imaging 1</p><div class="rise" style="--i:0;width:973px;height:34px;background:#792b45"></div><p class="small"><b>21 654</b></p></div>
+<div class="row" style="gap:20px;align-items:center"><p class="small" style="width:280px">Imaging 2</p><div class="rise" style="--i:1;width:966px;height:34px;background:#792b45"></div><p class="small"><b>21 280</b></p></div>
+<div class="row" style="gap:20px;align-items:center"><p class="small" style="width:280px">Imaging 3</p><div class="rise" style="--i:2;width:596px;height:34px;background:#792b45"></div><p class="small"><b>2 702</b></p></div>
+<div class="row" style="gap:20px;align-items:center"><p class="small" style="width:280px">Imaging 3b</p><div class="rise" style="--i:3;width:334px;height:34px;background:#792b45"></div><p class="small"><b>635</b> · 0.26 s per image</p></div>
+<div class="row" style="gap:20px;align-items:center"><p class="small" style="width:280px">3b evolved</p><div class="rise" style="--i:4;width:218px;height:34px;background:#3c3c3c"></div><p class="small"><b>334</b> · 0.19 s per image</p></div>
+</div>
+<p class="lead" style="color:#792b45"><b>34× fewer adders</b> from 1 to 3b, mostly by changing how the sensor sends its data.</p>
+
+</section>
+</div></div><p class="note"><b>17.</b> Lesson recorded on 15 December: the chip's size depends strongly on how the data arrives, so there is a sweet spot between sensor and chip. The misses at 19/22 are the near-circles: 16–20 px circles and an octagon.</p></div><div class="page"><div class="frame"><div class="stagebox"><section id="evo3b">
+<p class="eyebrow">Imaging 3b, evolved</p>
+<h2>Evolution halves the design</h2>
+<div class="grid3" style="grid-template-columns:repeat(4,1fr);gap:32px">
+<div class="col rise" style="--i:0;gap:8px"><p class="num">−47 %</p><p class="numlabel">adders: 635 → 334</p></div>
+<div class="col rise" style="--i:1;gap:8px"><p class="num">−27 %</p><p class="numlabel">scan time: 0.26 → 0.19 s</p></div>
+<div class="col rise" style="--i:2;gap:8px"><p class="num">20 / 22</p><p class="numlabel">on the test set (hand design 19)</p></div>
+<div class="col rise" style="--i:3;gap:8px"><p class="num">91.7 %</p><p class="numlabel">on unseen shapes (hand 91.9 %)</p></div>
+</div>
+<div class="grid2">
+<div class="block"><h3>What evolved</h3><p>Fewer patterns with “don’t care” pixels, fewer counters and a smaller decision, starting from the hand design.</p></div>
+<div class="block"><h3>What it taught</h3><p>Train on enough shapes. With 420 training shapes the designs learned them by heart: 83–87 % on unseen shapes. With 1 500: 92 %.</p></div>
+</div>
+
+</section>
+</div></div><p class="note"><b>18.</b> Criteria set by the user: at least 19/22, then fewer adders and a shorter scan time. Every evolved design was rebuilt and run in the chip simulation; its answers equal the prediction on all 22 images.</p></div><div class="page"><div class="frame"><div class="stagebox"><section id="letters">
+<p class="eyebrow">Imaging 4</p>
+<h2>Reading letters and digits</h2>
+<div class="row" style="gap:56px;flex:1">
+<div class="col" style="gap:16px">
+<p class="lead">0–9 and A–Z, one character per 64 × 64 frame, anywhere and 14–44 px high, in 8 fonts.</p>
+<div class="block" style="padding:24px 32px;gap:12px"><h3>Step 1: basic shapes</h3><p>5 evolved 3×3 patterns, counted over the frame.</p></div>
+<div class="block" style="padding:24px 32px;gap:12px"><h3>Step 2: alignment</h3><p>The same counts per third of the character’s box: top, bottom, left, right.</p></div>
+<div class="block" style="padding:24px 32px;gap:12px"><h3>Output</h3><p>8 channels × 5 bands between 1 and 2 MHz: 40 codes for 36 characters.</p></div>
+</div>
+<img src="img/letters.png" alt="Grid of example test frames: the characters 0, 3, 6, 9, A, B, E, M, O, Q, R and W at random positions and sizes, one row per font" style="width:700px;height:583px;object-fit:contain;flex:0 0 700px">
+</div>
+
+</section>
+</div></div><p class="note"><b>19.</b> The reader is 36 integer scores, each a weighted sum of the counts; the highest wins and its code is put on the output channels. Same 12 inputs as 3b; the chip finds the character’s box in a first scan.</p></div><div class="page"><div class="frame"><div class="stagebox"><section id="letters-results">
+<p class="eyebrow">Imaging 4 · results</p>
+<h2>Alignment is what makes it read</h2>
+<table class="t">
+<tr><th style="width:40%">Design</th><th style="width:14%">Patterns</th><th style="width:14%">Adders</th><th style="width:14%">Test</th><th>Unseen fonts</th></tr>
+<tr><td>Step 1 only, evolved</td><td>21</td><td>1 197</td><td>74.4 %</td><td>64.7 %</td></tr>
+<tr><td>Step 2, 22 hand patterns</td><td>22</td><td>2 459</td><td>94.0 %</td><td>87.4 %</td></tr>
+<tr><td>Step 2, evolved from the hand patterns</td><td>11</td><td>1 404</td><td>93.0 %</td><td>85.1 %</td></tr>
+<tr><td>Step 2, evolved from scratch</td><td>5</td><td>1 224</td><td>94.1 %</td><td>85.4 %</td></tr>
+<tr><td class="hl">Step 2, from scratch, 97 % target</td><td class="hl">5</td><td class="hl">1 240</td><td class="hl">96.8 %</td><td class="hl">86.8 %</td></tr>
+</table>
+<div class="grid3" style="gap:40px">
+<p class="small"><b>+20 points from step 2.</b> Whole-frame counts can’t tell Q from Y or J from 1; counts per third can.</p>
+<p class="small"><b>Half the adders.</b> 5 evolved patterns with “don’t care” pixels beat the 22 hand-made ones.</p>
+<p class="small"><b>New fonts are the limit.</b> 86–87 %; look-alikes O / 0 and I / 1 / L remain.</p>
+</div>
+
+</section>
+</div></div><p class="note"><b>20.</b> Test: 2 880 new images in the 8 training fonts. Unseen fonts: 1 440 images in FreeSans and Caladea. Every built netlist gave exactly the model’s counts, scores and answers in the chip simulation, at ±1 250 ppm with random measurement order.</p></div><div class="page"><div class="frame"><div class="stagebox"><section id="patterns-img">
+<p class="eyebrow">Imaging 4 · the patterns</p>
+<h2>Five patterns read 36 characters</h2>
+<img src="img/patterns-step2-scratch-97.png" alt="The five evolved 3×3 patterns P1 to P5 as black, white and grey (don't care) tiles, each with the counters built from it and the characters it favours and counts against" style="width:1664px;height:434px;object-fit:contain;background:#ffffff">
+<p class="lead"><b style="color:#792b45">How A is read:</b> a “\” stroke on the right (P5), a “/” edge (P2), no bar at the top and a bar in the middle (P4), no upright strokes (P1), and a wide box.</p>
+
+</section>
+</div></div><p class="note"><b>21.</b> Black is a dark pixel, white a light pixel, grey with a cross is “don’t care”. The zone counters turn the shapes into where they are: P4 counted in the top third raises T, 7 and P, in the bottom third L and E. A was read right on 80 of 80 test images and 39 of 40 in unseen fonts.</p></div><div class="page"><div class="frame"><div class="stagebox"><section id="figures">
+<p class="eyebrow">Results</p>
+<h2>Result figures, imaging experiments</h2>
+<table class="t">
+<tr><th style="width:17%">Experiment</th><th style="width:18%">Adders</th><th style="width:10%">Inputs</th><th style="width:18%">Scan per image</th><th style="width:19%">Energy per image</th><th>Result</th></tr>
+<tr><td>1</td><td>21 654 (2 chips)</td><td>5</td><td>15 s</td><td>~2 J</td><td>22 / 22</td></tr>
+<tr><td>2</td><td>21 280 (2 chips)</td><td>1</td><td>11 s</td><td>~1.4 J</td><td>22 / 22</td></tr>
+<tr><td>3</td><td>2 702</td><td>1</td><td>1.6 s</td><td>~120 mJ</td><td>19 / 22</td></tr>
+<tr><td>3b</td><td>635</td><td>12</td><td>0.26 s</td><td>~18 mJ</td><td>19 / 22</td></tr>
+<tr><td>3b evolved</td><td>334</td><td>12</td><td>0.19 s</td><td>~12 mJ</td><td>20 / 22</td></tr>
+<tr><td class="hl">4</td><td class="hl">1 240</td><td class="hl">12</td><td class="hl">0.11 s</td><td class="hl">~9 mJ</td><td class="hl">96.8 %</td></tr>
+</table>
+<p class="small muted">Experiments 1–3b: 200 × 200 images, shared 22-image test set. Experiment 4: 64 × 64 frames, sent twice; 56 ms and ~4 mJ if the sensor sends zone lines. Scan times use a 4 µs measurement gate. All figures are simulation results and hand estimates for the 65 nm chip.</p>
+
+</section>
+</div></div><p class="note"><b>22.</b> Energy per image is chip power times scan time. Power is on the next slide. Experiment 3's input count is one data line with a fixed clock; experiment 2 learns its clock from the same line.</p></div><div class="page"><div class="frame"><div class="stagebox"><section id="power" class="dark">
+<p class="eyebrow">Results · power</p>
+<h2>Power stays near the floor; energy per image falls</h2>
+<div class="grid3" style="grid-template-columns:repeat(4,1fr);gap:32px">
+<div class="col rise" style="--i:0;gap:8px"><p class="num">~45 mW</p><p class="numlabel">floor while on: memory leakage 23, engines 13, I/O 9</p></div>
+<div class="col rise" style="--i:1;gap:8px"><p class="num">60–80 mW</p><p class="numlabel">one-chip experiments while scanning</p></div>
+<div class="col rise" style="--i:2;gap:8px"><p class="num">~130 mW</p><p class="numlabel">experiments 1–2, two chips</p></div>
+<div class="col rise" style="--i:3;gap:8px"><p class="num">200×</p><p class="numlabel">less energy per image, experiment 1 → 4</p></div>
+</div>
+<div class="grid2">
+<div class="block"><h3>Leakage dominates small designs</h3><p>The experiments use 300–2 700 of 20 000 adders, but all the memory leaks. A 2 000-adder chip would have a floor near 12 mW.</p></div>
+<div class="block"><h3>The system adds the clock</h3><p>The external 200 MHz oscillator draws 20–60 mW, often more than the chip. The clock multiplier is the fix.</p></div>
+</div>
+
+</section>
+</div></div><p class="note"><b>23.</b> Hand estimates from the repository's 65 nm cost and power model: about 19 pJ per list entry read, plus the fixed floor. Not measurements. The FPGA test board will draw several hundred mW to about 1 W whatever runs on it.</p></div><div class="page"><div class="frame"><div class="stagebox"><section id="next" class="dark">
+<p class="eyebrow">Next steps</p>
+<h2>From simulation to a running board</h2>
+<div class="grid3" style="gap:40px">
+<div class="block rise" style="--i:0"><h3>Hardware</h3><p>Route and review the Artix-7 board, run Vivado, manufacture at NCAB, then load netlists with fmtool and compare with fmsim.</p></div>
+<div class="block rise" style="--i:1"><h3>Chip</h3><p>Banked list RAM in the RTL. PLL quotes and the 400 MHz decision. The matrix chip’s LQFP128 pinout. Parity and lockstep.</p></div>
+<div class="block rise" style="--i:2"><h3>Experiments and IP</h3><p>A “close call” output, more fonts for experiment 4. A patent search and a licence before publishing.</p></div>
+</div>
+
+</section>
+</div></div><p class="note"><b>24.</b> Ordered as in the project handoff. The imaging winner so far is experiment 3b with 10 lines; experiment 4 is kept as is for its ability to read characters anywhere in the picture.</p></div>
+<script>
+function fit() {
+  document.querySelectorAll('.frame').forEach(f => {
+    f.querySelector('.stagebox').style.transform = 'scale(' + f.clientWidth / 1920 + ')';
+  });
+}
+addEventListener('resize', fit); fit();
+</script>
+</body></html>

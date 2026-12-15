@@ -1,0 +1,13 @@
+<section id="fpga">
+<p class="eyebrow">FPGA development status</p>
+<h2>Designed and verified, not yet on hardware</h2>
+<table class="t">
+<tr><th style="width:24%">Item</th><th style="width:44%">Done</th><th>Still open</th></tr>
+<tr><td>RTL (VHDL-2008)</td><td>Complete chip and value link, bit-exact</td><td>Banked list RAM, timing in Vivado</td></tr>
+<tr><td>ECP5-45F prototype</td><td>Bitstream: 8 in / 4 out, 32 adders, 70 % logic, 25.8 MHz</td><td>Board pins; never run on hardware</td></tr>
+<tr><td class="hl">Artix-7 35T test board</td><td class="hl">Schematic, BOM ~USD 88, 6-layer placement, BGA fan-out, constraints, fab package</td><td class="hl">Routing (Freerouting run), review, first Vivado run, manufacture</td></tr>
+<tr><td>Host software</td><td>fmtool, fmsim, fmtrain; model equals RTL over SPI</td><td>First run against the board</td></tr>
+</table>
+<p class="small muted">Capacity with banked lists: Artix-7 35T about 1 070 adders, 100T about 2 650 (same footprint; today’s RTL fits about a third). Experiment 3b fits a 35T; experiment 4 (1 240) needs the 100T.</p>
+<aside>Board: 64 inputs and 16 outputs on IDC headers with Schmitt buffers, USB-C with FT2232H for JTAG and SPI, three bucks, 20 MHz TCXO into the FPGA's MMCM, optional external 10 MHz reference. Fab is NCAB, bare boards only; assembly needs a separate house. The FPGA prototype runs a scaled clock (20 MHz core) with K kept at 2 MHz.</aside>
+</section>

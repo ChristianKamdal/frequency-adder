@@ -2,3 +2,6 @@ netlist.txt
 *.rgb
 sim_netlist
 image.png
+netlist_line.txt
+netlist_line_probes.txt
+sim_line

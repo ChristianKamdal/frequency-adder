@@ -1,0 +1,13 @@
+inputs 12, scans 1
+FAs 1221
+list entries incl. ADD/SUB 19997
+dependency depth (levels) 73
+gain stages [63, 63, 63, 34]
+  interface       260
+  position         16
+  box             122
+  patterns        185
+  counters        132
+  scores          171
+  argmax          106
+  outputs         229

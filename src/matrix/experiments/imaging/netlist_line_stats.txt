@@ -1,0 +1,14 @@
+columns 200, rows 202 (incl. 2 blank), one input line
+FAs 21280
+list entries incl. ADD/SUB 122347
+loop entries (previous-pass reads) 4610
+dependency depth (levels) 440
+  line: f_clk, clk, pixel          30
+  column ring                    1406
+  row phase ring                   24
+  row banks                      5400
+  processing: bank select        4000
+  processing: runs and flags     5200
+  processing: events             1599
+  flag latches                   3600
+  count                            21

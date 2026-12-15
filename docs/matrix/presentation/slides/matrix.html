@@ -1,0 +1,20 @@
+<section id="matrix">
+<p class="eyebrow">How it works · 2</p>
+<h2>Many adders, any connection: value routing</h2>
+<div class="flow" style="gap:20px;justify-content:space-between">
+<div class="stage rise" style="--i:0"><h3>64 input pins</h3><p>Frequencies or logic levels</p></div>
+<x-shape kind="arrow-right" style="width:48px;height:26px;background:#792b45"></x-shape>
+<div class="stage rise" style="--i:1"><h3>Front ends</h3><p>Each input measured once</p></div>
+<x-shape kind="arrow-right" style="width:48px;height:26px;background:#792b45"></x-shape>
+<div class="stage core rise" style="--i:2;width:420px"><h3>Value RAM + list RAM + 13 sum engines</h3><p>Each adder is a list of up to 64 source addresses; engines add, clamp and write back</p></div>
+<x-shape kind="arrow-right" style="width:48px;height:26px;background:#792b45"></x-shape>
+<div class="stage rise" style="--i:3"><h3>16 outputs</h3><p>NCO square wave, raw copy or a level</p></div>
+</div>
+<div class="grid3" style="grid-template-columns:repeat(4,1fr);gap:32px">
+<div class="col" style="gap:8px"><p class="num">20 000</p><p class="numlabel">adders on one chip, any input to any source, free fan-out</p></div>
+<div class="col" style="gap:8px"><p class="num">6.6 mm</p><p class="numlabel">die in 65 nm, about $2.18 silicon, LQFP128</p></div>
+<div class="col" style="gap:8px"><p class="num">0.5 ms</p><p class="numlabel">for a full 20 000-adder pass; small designs take microseconds</p></div>
+<div class="col" style="gap:8px"><p class="num">≤ 94 mW</p><p class="numlabel">worst case; no heat sink needed</p></div>
+</div>
+<aside>The matrix and the adders are merged: an adder is one list in the list RAM, one slot in the value RAM and a share of an engine's time. Configuration is written over quad SPI into a shadow bank and committed. Passes only run when an input or the configuration changes. Die, cost and power are hand estimates from the cost model.</aside>
+</section>

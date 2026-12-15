@@ -4,7 +4,96 @@ An invented sensor streams an image into the frequency matrix one pixel at a tim
 
 ![Test image: 2 × 2 grid of dots, 34, 26, 18 and 12 px](test_image.png)
 
-## Sensor interface (invented)
+**Shared test set (2026-12-15):** all imaging experiments are also run on one common set of images and conditions, for comparison: [`../imaging_testset/README.md`](../imaging_testset/README.md).
+
+There are two versions of the input:
+
+* **Version 1** (2026-12-11, below): 5 inputs R, G, B, X, Y, values from 7.8 kHz to 2 MHz.
+* **Version 2** (2026-12-14, next section): **one input line**. Pixels in the high band (1–2 MHz), and a
+  return to a clock frequency between pixels. The chip learns the clock frequency itself and counts the
+  pixels from the clock ticks.
+
+## Version 2: one self-clocked line (2026-12-14)
+
+### Line protocol (invented sensor)
+
+```
+f_clk  p(0,0)  f_clk  p(1,0)  f_clk  ...  p(199,0)  f_clk  p(0,1)  ...   (raster order, then 2 white rows)
+pixel  p = f_clk + (g + 2) × Δ      g = grey 0–255 (here max(R, G, B)), Δ = 3 906.25 Hz = 2 MHz / 512
+f_clk  ≈ 1 MHz, any value with f_clk + 257 Δ ≤ 2 MHz; the line starts at f_clk
+```
+
+* **The clock is on the data line.** f_clk is the lowest frequency the line uses. Every return to it is a
+  tick: the next pixel follows.
+* **f_clk is not configured.** The chip keeps the lowest frequency it has seen as the reference and decodes
+  every pixel as the difference to it. It was tested with f_clk = 0.75, 0.90, 0.95 and 0.99 MHz without any
+  change to the chip.
+* **No position inputs.** The chip counts the ticks itself.
+* **The output** is the same as version 1: count × U, U = 7 812.5 Hz.
+
+### What is new in the netlist (`gen_netlist_line.py`)
+
+| Block | FAs | What it does |
+|---|---|---|
+| line front end | 30 | present = line has a frequency; **f_clk** = lowest frequency seen (max-tracker of K − f, starts at "none"); diff = f − f_clk; **clk** = diff < 1 Δ; active = a pixel is on the line; **peak** = largest diff since the last clk; dark = peak < 65.5 Δ (grey ≤ 63) |
+| column ring | 1 406 | master/slave shift ring, one position per column, moved one step by each clk tick: one-hot column select without comparators |
+| row phase ring | 24 | ring of 3 (row phase y mod 3), moved by the tick that leaves the last column |
+| row banks, processing, flags, count | 19 820 | unchanged from version 1 |
+| **Total** | **21 280** | 122 347 list entries (version 1: 179 331), 440 levels |
+
+* **Measurements across a frequency change.** A gate that straddles a change measures a value between the
+  old and the new frequency. Between pixel and clk such a value always lies between f_clk and the pixel.
+  * Peak hold: the pixel's peak is its own value, whatever in-between values came first or last.
+  * The clk tick cannot double: the values move one way through the clk threshold.
+* **Clean logic signals.** The clk and grey thresholds use 4 gain stages of 63 instead of 2. With 2 stages, a
+  value within ~500 Hz of the threshold gives a partial logic level. In-between measurements land there now
+  and then, and a partial tick corrupted the column ring (count 256 instead of 2). With 4 stages that band is
+  ~0.13 Hz.
+* **The column ring replaces the comparators.** The ring has no X decoder (200 comparators) and no
+  Y decoder (202 comparators): these made up a third of version 1's list entries.
+
+### Results (`sim_line.c`, `results_line.txt`)
+
+Exact 48-bit FA arithmetic in level order, one pass per measured value. Every change of the line gives one
+measurement across the change (random mix of old and new) and then a clean one. All runs use one netlist; the
+chip is never told f_clk.
+
+| Test | Result |
+|---|---|
+| All 5 images, ±500 ppm measurement error | **all counts right** (2, 2, 0, 4, 2) |
+| f_clk = 0.75 / 0.90 / 0.95 / 0.99 MHz | right; learned f_clk within the measurement error of the sent one |
+| Measurement error ±1 000 / ±1 500 ppm | right |
+| Measurement error ±2 000 ppm | **fails**: clk ticks lost (margin 1 Δ ≈ ±1 970 ppm at 0.99 MHz) |
+| Worst-case greys (`image6.png`: dots at grey 63 on grey 64) | right up to ±800 ppm, fails at ±1 000 ppm (margin ½ Δ ≈ ±870 ppm) |
+| Sensor clock drift ±5 000 ppm, +10 000 ppm | right |
+| Worst-case greys with drift | right at +7 000 ppm, fails at +9 000 ppm (margin ±7 700 ppm) |
+
+**What learning f_clk gains, and what it does not:**
+* **Gained:** the ~1 MHz base frequency cancels. The sensor may use any f_clk, and a drift of its clock
+  moves f_clk without effect.
+* **Not gained:** the difference to f_clk (up to 257 Δ) still scales with the sensor's clock error. A
+  pixel near the grey threshold allows ±7 700 ppm.
+
+### Speed (estimate)
+
+* **Pass time.** 122 347 entries / 13 engines + 440 levels × ~5 clocks ≈ 11 600 clocks ≈ **58 µs** at
+  200 MHz (version 1: ~80 µs).
+* **Time per symbol.** The sensor holds each symbol (pixel or clk) until the chip has run a pass on a clean
+  measurement: in-between measurement (one gate, 10 µs for ±500 ppm) + clean measurement + 1–2 passes ≈
+  70–140 µs.
+* **Image time.** 2 symbols per pixel gives **~0.14–0.27 ms per pixel, ~6–11 s per 200 × 200 image**
+  (version 1: 8–18 s).
+* **The limit is now the pass time, not the measurement.** Version 1 waited up to 128 µs for 7.8 kHz
+  values; version 2 only measures values near 1–2 MHz.
+
+### Chips
+
+* **2 chips**, as in version 1: 21 280 FAs.
+* **Line input:** it goes to both chips (board fan-out).
+* **Front end and ring:** each chip needs its own line front end (30 FAs). The column ring is either kept
+  whole on both chips (+1 400 FAs), or split with one token import over the link per row half.
+
+## Version 1: sensor interface (invented)
 
 | Input | Carries | Frequency (unit U = 7 812.5 Hz = 2 MHz / 256) |
 |---|---|---|
@@ -16,7 +105,7 @@ An invented sensor streams an image into the frequency matrix one pixel at a tim
 - **End of image:** after the image the sensor sends 2 white rows, so the lowest dots are finished.
 - **Output:** count × U, e.g. 2 dots → 15 625 Hz.
 
-## How the netlist works
+## Version 1: how the netlist works
 
 All blocks are plain FAs (ADD = min(Σ, K), SUB = max(0, K − Σ), the ADD/SUB source's level selects SUB). Logic values are K (true) or 0 (false).
 
@@ -39,7 +128,7 @@ All blocks are plain FAs (ADD = min(Σ, K), SUB = max(0, K − Σ), the ADD/SUB 
 - **Exact comparisons:** comparators compare against half-unit thresholds ((k − ½) U) with two gain stages of 63. They are exact while the measurement error is below ½ U.
 - **Counting each dot once:** a dot is counted once, at the bottom of its last run, with the flags gathered over all its rows. The dots are assumed convex; a U-shaped dot could be counted twice.
 
-## Results
+## Version 1: results
 
 Every run was simulated with exact 48-bit FA arithmetic in level order, with one pass after every input change (`sim_netlist.c`). See `results.txt`.
 
@@ -54,7 +143,7 @@ Every run was simulated with exact 48-bit FA arithmetic in level order, with one
 
 The margin: ½ U at the largest value, 255 U, is ±1 960 ppm. A gate of ≥ 5 µs (1 000 ppm) is enough; 10 µs (500 ppm) leaves room.
 
-## Size, chips and speed
+## Version 1: size, chips and speed
 
 - **FAs:** 21 654, so 2 chips, as allowed by the experiment's conditions.
 - **Natural split:** columns 0–99 on one chip and 100–199 on the other.
@@ -80,3 +169,7 @@ The margin: ½ U at the largest value, 255 U, is ±1 960 ppm. A gate of ≥ 5 µ
 | `sim_netlist.c` | Streams an image through the netlist with exact FA arithmetic: `gcc -O3 -o sim_netlist sim_netlist.c`, `./sim_netlist netlist.txt image.rgb 200 200 <ppm> <extra passes> <seed>` |
 | `results.txt` | All runs |
 | `test_image.png`, `image2.png` … `image5.png` | The test images |
+| `gen_netlist_line.py` | Version 2: generates `netlist_line.txt`, `netlist_line_probes.txt` (ids of f_clk, clk, peak, ...) and `netlist_line_stats.txt` |
+| `sim_line.c` | Version 2: streams an image on one line: `gcc -O3 -o sim_line sim_line.c`, `./sim_line netlist_line.txt image.rgb 200 200 <f_clk Hz> <ppm> <reps> <mix 0/1> <drift ppm> <seed> netlist_line_probes.txt` |
+| `results_line.txt` | Version 2: all runs and the calculated margins |
+| `image6.png` | Version 2 worst case: the test image's dots at grey 63 on a background of grey 64 (`python3 make_image.py image6 34 26 18 12 1 boundary`) |

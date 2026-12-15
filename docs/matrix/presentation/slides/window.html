@@ -1,0 +1,85 @@
+<section id="window">
+<div class="row" style="gap:48px;flex:1">
+<div class="col" style="gap:24px;flex:0 0 615px">
+<p class="eyebrow">How it works · 7</p>
+<h2>The input window</h2>
+<p class="lead" style="font-size:28px">An input only has to hold steady while it is measured: one gate, 0.5 ms. After that, the chain works on a stored number and never looks at the pin again.</p>
+<p class="small">A new measurement sends a new value. Each chip runs one more pass, and every adder settles on the newest value. A ~32-hop chain (~32 µs) finishes well inside one gate.</p>
+<p class="small"><b style="color:#792b45">The catch:</b> where two paths of different length meet in one adder, it can mix a new value with an old one for a few µs: a short blip that settles.</p>
+<p class="small"><b>Options, not decided:</b> hold outputs for the settle time · a measurement counter in the packet's control bits · start all gates on SYNC.</p>
+</div>
+<svg viewBox="0 0 1000 820" style="width:1001px;height:824px;background:#ffffff" font-family="Aribau Grotesk, sans-serif" role="img" aria-label="Timeline: the input holds steady only during each 0.5 ms gate; at the end of the gate value 1 is sent and the chain settles in about 32 microseconds; the next gate gives value 2. Below: two paths of different length meet in one adder, giving a short blip before the output settles.">
+  <text x="40" y="52" font-size="30" fill="#3c3c3c" font-family="Domaine Display, serif">One input, over time</text>
+  <!-- row labels -->
+  <g font-size="20" fill="#3c3c3c">
+    <text x="40" y="130">Input pin</text>
+    <text x="40" y="230">Measured</text>
+    <text x="40" y="330">Chain</text>
+  </g>
+  <!-- gates -->
+  <rect x="200" y="95" width="300" height="160" fill="#fdeadb"/>
+  <rect x="560" y="95" width="300" height="160" fill="#fdeadb"/>
+  <text x="350" y="88" font-size="18" fill="#792b45" text-anchor="middle">gate 1: hold steady (0.5 ms)</text>
+  <text x="710" y="88" font-size="18" fill="#792b45" text-anchor="middle">gate 2: hold steady</text>
+  <!-- input waveform: steady in gates, free between -->
+  <g stroke="#3c3c3c" stroke-width="2" fill="none">
+    <path d="M200 140 h15 v-25 h15 v25 h15 v-25 h15 v25 h15 v-25 h15 v25 h15 v-25 h15 v25 h15 v-25 h15 v25 h15 v-25 h15 v25 h15 v-25 h15 v25 h15 v-25 h15 v25 h15 v-25 h15 v25 h15 v-25 h15"/>
+    <path d="M500 140 h6 v-25 h6 v25 h12 v-25 h9 v25 h7 v-25 h20" stroke-dasharray="4 3"/>
+    <path d="M560 140 h8 v-25 h8 v25 h8 v-25 h8 v25 h8 v-25 h8 v25 h8 v-25 h8 v25 h8 v-25 h8 v25 h8 v-25 h8 v25 h8 v-25 h8 v25 h8 v-25 h8 v25 h8 v-25 h8 v25 h8 v-25 h8 v25 h8 v-25 h8 v25 h8 v-25 h8 v25 h8 v-25 h8 v25 h8 v-25 h8 v25 h8 v-25 h8 v25 h8 v-25 h8 v25 h8 v-25 h8 v25 h8 v-25 h8 v25 h12"/>
+  </g>
+  <text x="530" y="170" font-size="15" fill="#3c3c3c" text-anchor="middle">may change</text>
+  <!-- measured values -->
+  <g font-size="18">
+    <rect x="500" y="205" width="60" height="36" fill="#792b45"/>
+    <text x="530" y="229" fill="#ffffff" text-anchor="middle">#1</text>
+    <rect x="860" y="205" width="60" height="36" fill="#792b45"/>
+    <text x="890" y="229" fill="#ffffff" text-anchor="middle">#2</text>
+  </g>
+  <text x="350" y="229" font-size="16" fill="#3c3c3c" text-anchor="middle">counting edges</text>
+  <text x="710" y="229" font-size="16" fill="#3c3c3c" text-anchor="middle">counting edges</text>
+  <!-- chain -->
+  <rect x="500" y="308" width="40" height="34" fill="#f3954a"/>
+  <rect x="860" y="308" width="40" height="34" fill="#f3954a"/>
+  <path d="M530 242 v62" stroke="#3c3c3c" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M890 242 v62" stroke="#3c3c3c" stroke-width="2" marker-end="url(#a)"/>
+  <text x="545" y="370" font-size="16" fill="#3c3c3c">~32 µs: all chips settle on #1</text>
+  <text x="560" y="330" font-size="16" fill="#3c3c3c">results hold until #2</text>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#3c3c3c"/></marker></defs>
+  <line x1="40" y1="420" x2="960" y2="420" stroke="#e5e5e5" stroke-width="2"/>
+  <!-- mixed blip -->
+  <text x="40" y="475" font-size="30" fill="#3c3c3c" font-family="Domaine Display, serif">Where two paths meet</text>
+  <g font-size="18" fill="#3c3c3c">
+    <rect x="40" y="520" width="120" height="50" fill="#792b45"/>
+    <text x="100" y="551" fill="#fff" text-anchor="middle">input chip</text>
+    <path d="M160 535 H470" stroke="#3c3c3c" stroke-width="2" marker-end="url(#a)"/>
+    <text x="300" y="525" text-anchor="middle">short path: 1 hop</text>
+    <path d="M160 560 v60 H220" stroke="#3c3c3c" stroke-width="2" fill="none"/>
+    <rect x="220" y="603" width="50" height="34" fill="#fdeadb" stroke="#3c3c3c"/>
+    <rect x="290" y="603" width="50" height="34" fill="#fdeadb" stroke="#3c3c3c"/>
+    <rect x="360" y="603" width="50" height="34" fill="#fdeadb" stroke="#3c3c3c"/>
+    <path d="M270 620 h20 M340 620 h20" stroke="#3c3c3c" stroke-width="2"/>
+    <path d="M410 620 H500 V575" stroke="#3c3c3c" stroke-width="2" fill="none" marker-end="url(#a)"/>
+    <text x="315" y="665" text-anchor="middle">long path: 4 hops</text>
+    <rect x="470" y="515" width="70" height="58" fill="#f3954a"/>
+    <text x="505" y="550" text-anchor="middle">adder</text>
+    <path d="M540 544 H590" stroke="#3c3c3c" stroke-width="2" marker-end="url(#a)"/>
+  </g>
+  <!-- result trace -->
+  <g font-size="16" fill="#3c3c3c">
+    <text x="600" y="510">result</text>
+    <path d="M600 590 H700 V545 H740 V560 H930" stroke="#3c3c3c" stroke-width="3" fill="none"/>
+    <rect x="700" y="530" width="40" height="75" fill="#f3954a" opacity="0.25"/>
+    <text x="720" y="628" text-anchor="middle" fill="#792b45">blip</text>
+    <text x="720" y="648" text-anchor="middle">new + old, a few µs</text>
+    <text x="835" y="550" text-anchor="middle">settled</text>
+    <text x="650" y="612" text-anchor="middle">old</text>
+  </g>
+  <g font-size="16" fill="#3c3c3c">
+    <text x="40" y="720">Short path delivers #2 first; until the long path catches up, the adder sees #2 on one input and #1 on the other.</text>
+    <text x="40" y="748">Today packets carry no measurement number, so the chip cannot tell them apart.</text>
+    <text x="40" y="790" font-size="14" fill="#888">Gate default 0.5 ms; shorter gate classes bring the gate closer to the chain time. Not to scale.</text>
+  </g>
+</svg>
+</div>
+<aside>Recorded as an open question in HANDOFF (2026-12-15). Options: (a) settle-time hold on outputs, cheapest; (b) measurement counter in the 6 control bits, competes with the CRC proposal; (c) SYNC-aligned gates, narrows the window but does not remove it.</aside>
+</section>

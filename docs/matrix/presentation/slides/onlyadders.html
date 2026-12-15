@@ -1,0 +1,15 @@
+<section id="onlyadders">
+<p class="eyebrow">How it works · 9</p>
+<h2>Everything is built from connections</h2>
+<table class="t">
+<tr><th style="width:26%">Needed</th><th>How the matrix does it, with adders only</th></tr>
+<tr><td>Weight × 7</td><td>The same source connected 7 times to one adder</td></tr>
+<tr><td>Subtract</td><td>SUB mode: K − Σ, used twice gives a − b</td></tr>
+<tr><td>Compare a ≥ b</td><td>The difference through 4 adders that each connect the previous one 63 times: K or 0</td></tr>
+<tr><td>AND, OR, NOT</td><td>Adders on K / 0 levels</td></tr>
+<tr><td>Memory, counters</td><td>Loops: an adder reads its own previous value (master / slave pairs)</td></tr>
+<tr><td>Divide</td><td>Not possible; constant sources C1–C8 cover fixed ratios</td></tr>
+</table>
+<p class="lead" style="color:#792b45"><b>No weight field and no sign bit:</b> every configuration is a netlist that can be traced and simulated exactly.</p>
+<aside>This is the design principle of simplicity and traceability. A weight of 2.7 cannot be wired, so trained designs round weights to whole numbers. Every unit of weight is one list entry, which is what drives pass time.</aside>
+</section>

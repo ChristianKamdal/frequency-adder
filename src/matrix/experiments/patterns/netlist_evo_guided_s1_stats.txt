@@ -1,0 +1,12 @@
+evolved classifier guided_s1: 10 parallel row lines + column-ready + row-done (12 inputs)
+FAs 329
+list entries incl. ADD/SUB 4091
+dependency depth (levels) 24
+patterns 5: 10x/0xx/x1x->c19, 1xx/x0x/x1x->c7, x0x/x1x/0xx->c22, x01/xxx/1xx->c18, 10x/xxx/x11->c19
+counters 4, decision FAs 9
+  clock and row done               16
+  data front ends                  90
+  column stages                   150
+  pattern bank                     40
+  counters                         24
+  decision                          9

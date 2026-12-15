@@ -1,0 +1,12 @@
+evolved classifier scratch_s2: 10 parallel row lines + column-ready + row-done (12 inputs)
+FAs 337
+list entries incl. ADD/SUB 4345
+dependency depth (levels) 24
+patterns 8: xx0/1x1/1x0->c23, 01x/xx0/x11->c23, x01/1xx/01x->c23, 1xx/0xx/1xx->c23, x01/x0x/1xx->c23, 1x0/11x/0x0->c23, 0x1/01x/x00->c20, 11x/xxx/010->c20
+counters 2, decision FAs 5
+  clock and row done               16
+  data front ends                  90
+  column stages                   150
+  pattern bank                     64
+  counters                         12
+  decision                          5

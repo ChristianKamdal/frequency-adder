@@ -8,8 +8,9 @@ Files in this folder (index with reading order: `README.md`):
 - `prior-art-and-licensing.md` – related chips and licences (2026-12-13)
 - `capabilities.md` – what one chip can do (summary of the 2026-12-09 investigation)
 - `examples.md`, `example_3bit.py`, `example_8bit.py`, `example_band_mul.py` – worked configurations, computed with the engines' arithmetic
-- `block-diagram-link.svg` – block diagram including the proposed value link and PLL
+- `block-diagram-link.svg` – block diagram with the value link (section-model ports, decided 2026-12-15) and the proposed PLL
 - `section-diagram.svg` – multi-chip section (input chip, compute mesh, output chip)
+- `one-input-system.svg` – one input feeding a linked system (up to 1 024 chips, ~20 M adders) and its limits: values crossing chips, imports per chip, hops
 - `../../src/matrix/` – VHDL-2008 RTL of this design (decided blocks + value link; PLL/TDC placeholders) with GHDL testbenches; see its README for the register map and the simplifications compared with silicon
 - `src/matrix/experiments/speech/` – audio and spoken-letter investigation (FFT signatures, recognition simulation, zero crossings, evolved classifier)
 - `src/matrix/experiments/evolution/` – evolutionary design experiments (CGP in C with the exact FA arithmetic, verification sweeps, in-chip evolution and chip pair)
@@ -209,7 +210,11 @@ Decided 2026-12-09.
   - 800 MHz considered and not proposed: SRAM and 48-bit additions at 800 MHz are risky in 65 nm, for 4 engines, $1.95 and ~100–110 mW worst case.
 - **Licensing routes** (prices are quoted per project, not published): commercial 65 nm PLL hard macros (e.g. True Circuits: per-use licence with reuse options, no royalty; Silicon Creations; Analog Bits for GF 65LPe; UMC 65 nm catalogue PLLs), arranged directly or through Europractice (TSMC 65 nm access for small European companies); or an in-house synthesizable digital PLL (no licence, design time and respin risk). Rough guess, not a quote: tens of thousands of USD one-time for a mature-node hard macro. Next step: quotes from 2–3 vendors for "65 nm, 10–40 MHz in, 200/400 MHz out, integer-N, low power".
 
-## Proposal: chip-to-chip value link (2026-12-10)
+## Chip-to-chip value link (proposed 2026-12-10, decided 2026-12-15)
+**Decided (user, 2026-12-15):** the value link is part of the design: it is implemented in the RTL and tested in the
+testbench (two-chip link ring with live update, copy during link traffic). Still a proposal: a CRC in the packet's
+6 control bits.
+
 Diagrams: [block-diagram-link.svg](block-diagram-link.svg) (one chip with the link), [section-diagram.svg](section-diagram.svg) (multi-chip section).
 
 ### Section model (update 2026-12-10, replaces the ring as the general case)
@@ -475,7 +480,7 @@ The body size is set by the 128 pins, not by the die. Both nodes' dies fit a sma
 - **Budget check with all proposals (2026-12-10):** LQFP128 unchanged; die ~6.6–6.7 mm (< ~7 mm limit); power typical ~20–50 mW, worst ~180 mW per chip (400 MHz core 150 mW + 5 busy TX ports ~25 mW + PLL; with parity and lockstep, die ~6.8 mm and worst case ~200 mW, still within the limits); temperature rise ~4–9 °C vs ~0.8–1 W no-heat-sink budget. Systems: 7-chip section ~0.15–1.3 W, 64-chip board ~1.5–12 W (airflow/spacing, no heat sinks), ~1 024 chips ~20–180 W.
 - TDC front ends (proposal B, kept as proposal): see *Measurement speed*. Reset values of the four gate classes.
 - Default values for the global timeout and k at reset (proposal: timeout 2 s, k = 4).
-- Chip-to-chip value link: recorded as a proposal, section model with one-way ports (5 TX / 8 RX), 80-bit packets, 4 000–16 000 routing entries, scaling to ~1 024 chips (dual-use pins preferred, LQFP144 alternative); see *Proposal: chip-to-chip value link*.
+- Chip-to-chip value link: **decided 2026-12-15** (section model with one-way ports, 5 TX / 8 RX, 80-bit packets, 4 000–16 000 routing entries, scaling to ~1 024 chips, dual-use pins); see *Chip-to-chip value link*. Open: CRC in the packet, routing-table size for the chosen system tier.
 - Parity on list and value RAM (repair from the shadow bank, scrubber) and lockstep engines: recorded as a proposal (~6.75 mm, ~$2.30, ~110 mW worst case); see *Redundancy and fault detection*. Decide full lockstep or the rotating 14th engine.
 - Process node: 65 nm LP for first silicon; a 28 nm / 22 nm low-leakage version for volume or large systems (see *Process node*).
 - On-chip PLL with bypass and 400 MHz internal clock: recorded as a proposal (see *Proposal: on-chip PLL*); needs IP quotes.

@@ -1,0 +1,15 @@
+<section id="evo3b">
+<p class="eyebrow">Imaging 3b, evolved</p>
+<h2>Evolution halves the design</h2>
+<div class="grid3" style="grid-template-columns:repeat(4,1fr);gap:32px">
+<div class="col rise" style="--i:0;gap:8px"><p class="num">−47 %</p><p class="numlabel">adders: 635 → 334</p></div>
+<div class="col rise" style="--i:1;gap:8px"><p class="num">−27 %</p><p class="numlabel">scan time: 0.26 → 0.19 s</p></div>
+<div class="col rise" style="--i:2;gap:8px"><p class="num">20 / 22</p><p class="numlabel">on the test set (hand design 19)</p></div>
+<div class="col rise" style="--i:3;gap:8px"><p class="num">91.7 %</p><p class="numlabel">on unseen shapes (hand 91.9 %)</p></div>
+</div>
+<div class="grid2">
+<div class="block"><h3>What evolved</h3><p>Fewer patterns with “don’t care” pixels, fewer counters and a smaller decision, starting from the hand design.</p></div>
+<div class="block"><h3>What it taught</h3><p>Train on enough shapes. With 420 training shapes the designs learned them by heart: 83–87 % on unseen shapes. With 1 500: 92 %.</p></div>
+</div>
+<aside>Criteria set by the user: at least 19/22, then fewer adders and a shorter scan time. Every evolved design was rebuilt and run in the chip simulation; its answers equal the prediction on all 22 images.</aside>
+</section>

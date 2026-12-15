@@ -1,0 +1,10 @@
+10 parallel row lines + detector clock + row done (12 inputs)
+FAs 635
+list entries incl. ADD/SUB 8460
+dependency depth (levels) 30
+  clock and row done               16
+  data front ends                  90
+  column stages                   150
+  pattern bank                    176
+  counters                        132
+  signature                        71

@@ -1,0 +1,23 @@
+id,group,description,dots,circles,sig_ref,shapes,dark_px
+T1,dot images,"dots 34, 26, 18, 12 (= imaging test_image)",2,1,1,4,1820
+T2,dot images,"dots 40, 22, 20, 18 (= imaging image2)",2,1,1,4,2220
+T3,dot images,"dots 20, 20, 20, 20, none counts (= image3)",0,1,0,4,1264
+T4,dot images,"dots 44, 30, 60, 24 (= image4)",4,1,1,4,5520
+T5,dot images,"dots 21, 20, 21, 19, size boundary (= image5)",2,1,1,4,1307
+T6,dot images,"T1 at grey 63 on grey 64, threshold boundary (= image6)",2,1,1,4,1820
+T7,dot images,"dots 36, 23, 41, 19, 27, 15, 21 off the grid (irregular, sub-pixel centres)",5,1,1,7,4138
+S1,single shapes,"circle 60, filled",1,1,1,1,2831
+S2,single shapes,"circle 30, filled",1,1,1,1,707
+S3,single shapes,"circle 22, filled",1,1,1,1,380
+S4,single shapes,"circle 16, filled (below 21 px)",0,1,0,1,201
+S5,single shapes,"circle 100, outline",0,1,1,116,280
+S6,single shapes,"circle 40, outline",0,1,1,45,111
+S7,single shapes,"square 60, filled",1,0,0,1,3600
+S8,single shapes,"square 60, filled, turned 30 degrees",1,0,0,1,3600
+S9,single shapes,"square 50, outline, turned 45 degrees",0,0,0,137,139
+S10,single shapes,"triangle 70, filled",1,0,0,1,1579
+S11,single shapes,"ellipse 80 x 48, filled, turned 20 degrees",1,0,0,1,3018
+S12,single shapes,"hexagon 60, outline",0,0,0,59,161
+S13,single shapes,"octagon 60, filled, turned 10 degrees",1,0,1,1,2980
+M1,mixed,"squares 34, 26, 18, 12 (T1 layout)",2,0,0,4,2300
+M2,mixed,"circles 40, 30 and squares 40, 30",4,0,0,4,4469

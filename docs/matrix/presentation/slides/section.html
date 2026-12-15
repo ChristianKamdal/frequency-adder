@@ -1,0 +1,14 @@
+<section id="section">
+<div class="row" style="gap:48px;flex:1">
+<div class="col" style="gap:26px;flex:0 0 579px">
+<p class="eyebrow">How it works · 4</p>
+<h2>One section: 7 linked chips</h2>
+<div class="col rise" style="--i:0;gap:6px;flex:0"><p class="num">7 chips</p><p class="numlabel">1 input chip, 5 compute chips, 1 output chip</p></div>
+<div class="col rise" style="--i:1;gap:6px;flex:0"><p class="num">140 000</p><p class="numlabel">adders, still 64 inputs and 16 outputs</p></div>
+<div class="col rise" style="--i:2;gap:6px;flex:0"><p class="num">~3 µs</p><p class="numlabel">input to output: at most 3 hops</p></div>
+<p class="small">The 5 transmit ports per chip set the size: every compute chip reaches every other one and the output chip directly.</p>
+</div>
+<img src="img/section-diagram.png" alt="Section diagram: an input chip with 64 inputs and 5 transmit ports feeds five compute chips C1 to C5 in a full mesh, each with 4 transmit and 4 receive ports; all five feed an output chip with 5 receive ports and 16 outputs; clock reference, quad SPI, UPDATE and SYNC are shared" style="width:1037px;height:824px;object-fit:contain;background:#ffffff">
+</div>
+<aside>From docs/matrix/section-diagram.svg. Arrows are one-way links (clock + 2 data), about 1 µs per hop. The section is one netlist: the host splits it over the chips and fills in the forwarding and import tables. Beyond 7 chips the ports are used as a 2D torus instead of a full mesh: next slide.</aside>
+</section>

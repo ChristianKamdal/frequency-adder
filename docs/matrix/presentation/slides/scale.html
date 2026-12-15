@@ -1,0 +1,17 @@
+<section id="scale">
+<p class="eyebrow">How it works · 5</p>
+<h2>The address space allows 1 024 chips</h2>
+<table class="t">
+<tr><th style="width:18%">Tier</th><th style="width:14%">Chips</th><th style="width:24%">Links</th><th style="width:16%">Adders</th><th style="width:14%">Longest path</th><th>Power</th></tr>
+<tr><td>One chip</td><td>1</td><td>none</td><td>20 000</td><td>µs</td><td>10–150 mW</td></tr>
+<tr><td class="hl">Section</td><td class="hl">up to 7</td><td class="hl">full mesh, 1 hop</td><td class="hl">140 000</td><td class="hl">~3 µs</td><td class="hl">0.1–1 W</td></tr>
+<tr><td>Board</td><td>8 × 8 = 64</td><td>2D torus</td><td>~1.3 million</td><td>~8 µs</td><td>1–10 W</td></tr>
+<tr><td>Rack</td><td>32 × 32 = 1 024</td><td>torus across boards</td><td>~20 million</td><td>~32 µs</td><td>10–150 W</td></tr>
+</table>
+<div class="grid3" style="gap:32px">
+<div class="block"><h3>10-bit chip number</h3><p>Up to 1 024 chips in one system: the ceiling.</p></div>
+<div class="block"><h3>16-bit value id</h3><p>65 536 values shared across the whole system.</p></div>
+<div class="block"><h3>Per chip</h3><p>1 024 import slots and 4 000–16 000 routing entries.</p></div>
+</div>
+<aside>The ~80-bit packet was fixed so that large systems need no chip change: 10-bit source chip, 16-bit global value id, 48-bit value, 6 control bits. Only edge chips have real I/O, so more inputs or outputs means more input or output chips. All chips share one clock reference. Figures are hand estimates from the architecture note; a CRC on packets is still a proposal.</aside>
+</section>

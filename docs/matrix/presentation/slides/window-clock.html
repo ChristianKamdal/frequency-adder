@@ -1,0 +1,26 @@
+<section id="window-clock">
+<p class="eyebrow">How it works · 8</p>
+<h2>The input window, clock speed and power</h2>
+<div class="row" style="gap:56px;align-items:flex-start">
+<div class="col" style="gap:16px;flex:0 0 620px">
+<p class="lead" style="font-size:26px">The clock is the ruler the input is measured with: a finer ruler gives the same precision in a shorter window.</p>
+<p class="small"><b style="color:#792b45">Precision</b> = one clock step ÷ the window. 5 ns at 200 MHz gives 10 ppm in 0.5 ms; 2.5 ns at 400 MHz gives 10 ppm in 0.25 ms, or 5 ppm in 0.5 ms.</p>
+<p class="small"><b style="color:#792b45">Power follows changes, not the clock.</b> A change costs the same work at any clock (~19 pJ per list entry read). A shorter window means more values per second, so more passes and more power. Only the always-running parts (front ends, timestamp, outputs) grow with the clock.</p>
+</div>
+<div class="col" style="gap:14px;flex:1">
+<table class="t" style="font-size:24px">
+<tr><th style="width:40%">Clock, window</th><th>200 MHz, 0.5 ms</th><th>400 MHz, 0.5 ms</th><th>400 MHz, 0.25 ms</th></tr>
+<tr><td>Time step</td><td>5 ns</td><td>2.5 ns</td><td>2.5 ns</td></tr>
+<tr><td>Precision per value</td><td>10 ppm</td><td class="hl">5 ppm</td><td>10 ppm</td></tr>
+<tr><td>Values per input per second</td><td>2 000</td><td>2 000</td><td class="hl">4 000</td></tr>
+<tr><td>Full 20 000-adder pass</td><td>0.5 ms</td><td>0.25 ms</td><td>0.25 ms</td></tr>
+<tr><td>Pass power, full chip updating once per window</td><td>~50 mW</td><td>~50 mW</td><td>~100 mW</td></tr>
+<tr><td>Chip, typical</td><td>10–30 mW</td><td>15–40 mW</td><td>rises with change rate</td></tr>
+<tr><td>Chip, worst case (engines never idle)</td><td>~94 mW</td><td>~150 mW</td><td>~150 mW</td></tr>
+<tr><td>Experiment 4: scan / energy per image</td><td>114 ms / ~9 mJ</td><td>~67 ms / ~7 mJ</td><td>—</td></tr>
+</table>
+<p class="small muted">So: a faster clock buys either a finer value or a shorter window. Finer values cost little; a shorter window costs power in proportion to how often the inputs change.</p>
+</div>
+</div>
+<aside>Settling: passes take half the time at 400 MHz, so a chain settles faster; the link transfer (~0.2 µs a packet) does not change. Hand estimates, 65 nm. A full pass reads ~1.3 M list entries (13 engines × 0.5 ms × 200 MHz), ~25 µJ at ~19 pJ each; once per 0.5 ms that is ~50 mW. Worst-case and typical figures from architecture.md (PLL proposal, 2026-12-10). The 400 MHz clock is a proposal, not decided. Gate times are set in clock cycles, so the host doubles their values at 400 MHz. Experiment 4 scans use a 4 µs gate and are pass-bound; its energy uses ~80 mW at 200 MHz and ~100 mW at 400 MHz.</aside>
+</section>

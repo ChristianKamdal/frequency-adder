@@ -1,0 +1,14 @@
+<section id="letters">
+<p class="eyebrow">Imaging 4</p>
+<h2>Reading letters and digits</h2>
+<div class="row" style="gap:56px;flex:1">
+<div class="col" style="gap:16px">
+<p class="lead">0–9 and A–Z, one character per 64 × 64 frame, anywhere and 14–44 px high, in 8 fonts.</p>
+<div class="block" style="padding:24px 32px;gap:12px"><h3>Step 1: basic shapes</h3><p>5 evolved 3×3 patterns, counted over the frame.</p></div>
+<div class="block" style="padding:24px 32px;gap:12px"><h3>Step 2: alignment</h3><p>The same counts per third of the character’s box: top, bottom, left, right.</p></div>
+<div class="block" style="padding:24px 32px;gap:12px"><h3>Output</h3><p>8 channels × 5 bands between 1 and 2 MHz: 40 codes for 36 characters.</p></div>
+</div>
+<img src="img/letters.png" alt="Grid of example test frames: the characters 0, 3, 6, 9, A, B, E, M, O, Q, R and W at random positions and sizes, one row per font" style="width:700px;height:583px;object-fit:contain;flex:0 0 700px">
+</div>
+<aside>The reader is 36 integer scores, each a weighted sum of the counts; the highest wins and its code is put on the output channels. Same 12 inputs as 3b; the chip finds the character’s box in a first scan.</aside>
+</section>

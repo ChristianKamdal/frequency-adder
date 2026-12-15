@@ -1,0 +1,13 @@
+<section id="reach">
+<div class="row" style="gap:48px;flex:1">
+<div class="col" style="gap:28px;flex:0 0 615px">
+<p class="eyebrow">How it works · 6</p>
+<h2>One input can feed 20 million adders</h2>
+<p class="lead" style="font-size:28px">The input is measured once. Its exact value goes out under one number, and the forwarding tables deliver it to every chip that uses it.</p>
+<p class="small"><b style="color:#792b45">Not the adders, but crossings limit it:</b> 65 536 values can cross between chips, each chip takes 1 024, and every crossing costs a hop and a pass.</p>
+<p class="small">So keep most work inside chips, 20 000 adders each.</p>
+</div>
+<img src="img/one-input-system.png" alt="Diagram: one input pin enters an input chip that measures it once and sends value number 1 to a 4 × 4 torus of compute chips with 20 000 adders each, standing for up to 1 024 chips; a highlighted chain crosses five chips to an output chip and a result pin; boxes below give the limits: 65 536 values crossing chips, 1 024 imports per chip, about 32 hops across 1 024 chips" style="width:1001px;height:824px;object-fit:contain;background:#ffffff">
+</div>
+<aside>From docs/matrix/one-input-system.svg. Values stay exact 48-bit numbers on every hop; they are never turned back into a frequency and measured again. A chain that crosses chips many times in series adds a pass each time, between microseconds and 0.5 ms depending on how full the chip is. Results leave only through output chips, 16 pins each.</aside>
+</section>

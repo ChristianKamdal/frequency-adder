@@ -1,0 +1,13 @@
+*.grey
+*.ref
+sim_pat
+netlist_pat.txt
+netlist_pat_probes.txt
+netlist_pat_learned.txt
+netlist_pat_learned_probes.txt
+__pycache__/
+netlist_par*.txt
+!netlist_par*_stats.txt
+sim_par
+netlist_evo_*.txt
+!netlist_evo_*_stats.txt

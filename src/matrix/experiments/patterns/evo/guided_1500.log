@@ -1,0 +1,17 @@
+hand design: training 1368/1500, test 19/22, built netlist 635 FAs; what OUT uses: 495 FAs, 7320 entries, 30 levels, scan 0.242 s  (setup 4 s)
+gen        1      4 s  train 1368/1500 (need 1368)  test 19/22  FAs 495  entries 7289  levels 30  scan 0.241 s
+gen    37076     64 s  train 1368/1500 (need 1368)  test 19/22  FAs 366  entries 4344  levels 26  scan 0.192 s
+gen    86360    124 s  train 1370/1500 (need 1368)  test 20/22  FAs 362  entries 4335  levels 25  scan 0.191 s
+gen   136679    184 s  train 1378/1500 (need 1368)  test 19/22  FAs 352  entries 4254  levels 25  scan 0.189 s
+gen   190162    244 s  train 1374/1500 (need 1368)  test 19/22  FAs 352  entries 4254  levels 25  scan 0.189 s
+gen   234154    304 s  train 1382/1500 (need 1368)  test 19/22  FAs 352  entries 4254  levels 25  scan 0.189 s
+gen   277147    364 s  train 1370/1500 (need 1368)  test 19/22  FAs 352  entries 4254  levels 25  scan 0.189 s
+gen   322917    424 s  train 1372/1500 (need 1368)  test 19/22  FAs 352  entries 4248  levels 25  scan 0.189 s
+gen   365330    484 s  train 1374/1500 (need 1368)  test 19/22  FAs 351  entries 4246  levels 25  scan 0.189 s
+gen   413000    544 s  train 1371/1500 (need 1368)  test 19/22  FAs 350  entries 4245  levels 25  scan 0.189 s
+gen   456806    604 s  train 1374/1500 (need 1368)  test 19/22  FAs 350  entries 4245  levels 25  scan 0.189 s
+gen   509313    664 s  train 1372/1500 (need 1368)  test 19/22  FAs 350  entries 4245  levels 25  scan 0.189 s
+gen   559769    724 s  train 1372/1500 (need 1368)  test 19/22  FAs 350  entries 4245  levels 25  scan 0.189 s
+gen   605352    784 s  train 1370/1500 (need 1368)  test 19/22  FAs 342  entries 4181  levels 25  scan 0.188 s
+gen   633524    844 s  train 1368/1500 (need 1368)  test 19/22  FAs 342  entries 4181  levels 25  scan 0.188 s
+done: 666228 generations, criteria met: train 1370/1500, test 19/22, FAs 342, entries 4181, levels 25, scan 0.188 s

@@ -1,0 +1,15 @@
+<section id="overview">
+<p class="eyebrow">Experiments</p>
+<h2>What has been tried on the matrix</h2>
+<table class="t">
+<tr><th style="width:24%">Experiment</th><th style="width:44%">Task</th><th style="width:14%">Adders</th><th>Result</th></tr>
+<tr><td>Speech</td><td>Spoken letters from an external FFT block</td><td>432</td><td>97.4 %</td></tr>
+<tr><td>Evolution</td><td>3-bit encoder and band detector, evolved</td><td>7 and 5</td><td>hand: 11 and 15</td></tr>
+<tr><td>Imaging 1</td><td>Count dots, pixels on 5 inputs</td><td>21 654</td><td>22 / 22</td></tr>
+<tr><td>Imaging 2</td><td>Count dots, one self-clocked line</td><td>21 280</td><td>22 / 22</td></tr>
+<tr><td>Imaging 3</td><td>Circles from 3×3 pattern counts</td><td>2 702</td><td>19 / 22</td></tr>
+<tr><td>Imaging 3b</td><td>As 3, 10 parallel rows; then evolved</td><td>635 → 334</td><td>19 → 20 / 22</td></tr>
+<tr><td class="hl">Imaging 4</td><td class="hl">Letters and digits, anywhere, any size</td><td class="hl">1 240</td><td class="hl">96.8 %</td></tr>
+</table>
+<aside>Imaging 1 to 3b are scored on one shared test set of 22 images. Experiment 4 is scored on 2 880 test images in fonts it trained on.</aside>
+</section>

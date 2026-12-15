@@ -1,0 +1,25 @@
+<section id="clock">
+<p class="eyebrow">Clock multiplier</p>
+<h2>A cheap crystal and an on-chip multiplier</h2>
+<div class="grid2" style="gap:56px">
+<div class="col" style="gap:18px">
+<h3>Today</h3>
+<p>External 200 MHz LVDS oscillator: 55–400 mW, $9–14.</p>
+<h3 style="margin-top:12px">With a PLL from a 10–40 MHz crystal</h3>
+<p>Crystal or TCXO about 5–7 mW and $1; PLL 1–4 mW, under 0.1 % of the die. A bypass keeps today’s 200 MHz input as an option.</p>
+</div>
+<div class="col" style="gap:14px">
+<h3>Core at 400 MHz, K stays 2 MHz</h3>
+<table class="t">
+<tr><th style="width:52%">Figure</th><th style="width:24%">200 MHz</th><th>400 MHz</th></tr>
+<tr><td>Full 20 000-adder pass</td><td>0.5 ms</td><td>0.25 ms</td></tr>
+<tr><td>Input timing step</td><td>5 ns</td><td>2.5 ns</td></tr>
+<tr><td>Experiment 3b scan</td><td>0.26 s</td><td>~0.18 s</td></tr>
+<tr><td>Experiment 4 scan</td><td>114 ms</td><td>~67 ms</td></tr>
+<tr><td>Chip, typical</td><td>10–30 mW</td><td>15–40 mW</td></tr>
+</table>
+</div>
+</div>
+<p class="small muted">The oscillator saving (~50 mW or more) covers the chip’s increase. Adder function and configurations don’t change. The FPGA board already works this way: 20 MHz TCXO → on-chip MMCM.</p>
+<aside>Proposal recorded 10 December 2026, not decided. Scan times are pass-bound, so halving pass time cuts experiment 4 by about 40 %; the measurement gate does not shrink. Worst case rises from about 94 to 150 mW, still far below the no-heat-sink budget. PLL hard macro: quotes needed; rough guess tens of thousands of USD one-time, or an in-house digital PLL. Also: jitter at 2 MHz falls from about 1 % to 0.5 %.</aside>
+</section>

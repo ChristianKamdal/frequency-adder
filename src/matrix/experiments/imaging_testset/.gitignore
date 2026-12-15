@@ -1,0 +1,4 @@
+images/*.rgb
+build/
+run.log
+__pycache__/

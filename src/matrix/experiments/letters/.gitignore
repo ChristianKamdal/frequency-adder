@@ -1,0 +1,7 @@
+data/
+evo/old/
+evo/*.err
+netlist_*.txt
+!netlist_*_stats.txt
+sim_letters
+__pycache__/

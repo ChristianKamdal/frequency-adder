@@ -1,0 +1,54 @@
+{
+ "v": 5,
+ "lists": "css",
+ "title": "Frequency matrix chip",
+ "cover": "cover",
+ "order": [
+  "cover",
+  "fa",
+  "matrix",
+  "blocks",
+  "section",
+  "scale",
+  "reach",
+  "window",
+  "window-clock",
+  "onlyadders",
+  "verify",
+  "unique",
+  "clock",
+  "fpga",
+  "overview",
+  "dots",
+  "patterns",
+  "evo3b",
+  "letters",
+  "letters-results",
+  "patterns-img",
+  "figures",
+  "power",
+  "next"
+ ],
+ "sections": {
+  "s1": {
+   "description": "How the technology works: frequency adders, the matrix and how it computes with connections only.",
+   "start": "cover"
+  },
+  "s4": {
+   "description": "Where we are now: market uniqueness, clock multiplier and FPGA status.",
+   "start": "unique"
+  },
+  "s2": {
+   "description": "What we can do: speech, evolution and imaging experiments 1 to 4.",
+   "start": "overview"
+  },
+  "s3": {
+   "description": "Result figures across the experiments, and power.",
+   "start": "figures"
+  },
+  "s5": {
+   "description": "Next steps.",
+   "start": "next"
+  }
+ }
+}

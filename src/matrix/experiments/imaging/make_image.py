@@ -5,7 +5,10 @@ Colour values are 1..255 (0 would be a stopped input). Writes image.rgb (raw R, 
 bytes, row by row), image.png, and prints the reference count: connected dark pixels
 (R, G and B all below 64) whose bounding box is at least 21 x 21 pixels.
 
-    python3 make_image.py [name] [d1 d2 d3 d4] [seed]
+    python3 make_image.py [name] [d1 d2 d3 d4] [seed] [boundary]
+
+With `boundary`, every dark pixel becomes grey 63 and every light pixel grey 64 (all channels): the
+worst case for the dark threshold (used for version 2, the one-line input).
 """
 import sys
 import numpy as np
@@ -50,6 +53,9 @@ if __name__ == "__main__":
     diams = [float(v) for v in sys.argv[2:6]] if len(sys.argv) >= 6 else [34, 26, 18, 12]
     seed = int(sys.argv[6]) if len(sys.argv) > 6 else 1
     img = make(diams, seed)
+    if len(sys.argv) > 7 and sys.argv[7] == "boundary":
+        dark = (img < THRESH).all(axis=2)
+        img = np.repeat(np.where(dark, THRESH - 1, THRESH)[..., None], 3, axis=2).astype(np.uint8)
     img.tofile(f"{name}.rgb")
     try:
         from PIL import Image

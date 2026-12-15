@@ -1,0 +1,133 @@
+N,gate_us,id,seed,answer,truth,correct,counts_exact,same_as_exp3,raw
+3,4,T1,500,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=1476 u7=24 u8=0 u9=24 u10=0 u11=24 u12=0 u13=24 u14=0 eN=20 eS=20 eW=20 eE=20 dNW=6 dNE=6 dSE=6 dSW=6 Sh=40 Sv=40 Dp=12 Dn=
+3,4,T2,501,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=1836 u7=27 u8=0 u9=27 u10=0 u11=27 u12=0 u13=27 u14=0 eN=24 eS=24 eW=24 eE=24 dNW=9 dNE=9 dSE=9 dSW=9 Sh=48 Sv=48 Dp=18 Dn=
+3,4,T3,502,0,1,0,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=960 u7=20 u8=0 u9=20 u10=0 u11=20 u12=0 u13=20 u14=0 eN=16 eS=16 eW=16 eE=16 dNW=0 dNE=0 dSE=0 dSW=0 Sh=32 Sv=32 Dp=0 Dn=0 
+3,4,T4,503,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=4904 u7=44 u8=0 u9=44 u10=0 u11=44 u12=0 u13=44 u14=0 eN=38 eS=38 eW=38 eE=38 dNW=16 dNE=16 dSE=16 dSW=16 Sh=76 Sv=76 Dp=32
+3,4,T5,504,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=999 u7=22 u8=0 u9=22 u10=0 u11=22 u12=0 u13=22 u14=0 eN=19 eS=19 eW=19 eE=19 dNW=8 dNE=8 dSE=8 dSW=8 Sh=38 Sv=38 Dp=16 Dn=1
+3,4,T6,505,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=1476 u7=24 u8=0 u9=24 u10=0 u11=24 u12=0 u13=24 u14=0 eN=20 eS=20 eW=20 eE=20 dNW=6 dNE=6 dSE=6 dSW=6 Sh=40 Sv=40 Dp=12 Dn=
+3,4,T7,506,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=3438 u7=49 u8=0 u9=51 u10=0 u11=49 u12=0 u13=52 u14=0 eN=45 eS=40 eW=40 eE=46 dNW=15 dNE=20 dSE=20 dSW=21 Sh=85 Sv=86 Dp=35
+3,4,S1,507,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=2595 u7=17 u8=0 u9=17 u10=0 u11=16 u12=0 u13=18 u14=0 eN=15 eS=13 eW=13 eE=15 dNW=6 dNE=6 dSE=6 dSW=7 Sh=28 Sv=28 Dp=12 Dn=
+3,4,S2,508,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=591 u7=8 u8=0 u9=8 u10=0 u11=9 u12=0 u13=8 u14=0 eN=7 eS=8 eW=9 eE=5 dNW=3 dNE=3 dSE=3 dSW=4 Sh=15 Sv=14 Dp=6 Dn=7 passes=3
+3,4,S3,509,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=296 u7=6 u8=0 u9=5 u10=0 u11=6 u12=0 u13=6 u14=0 eN=5 eS=5 eW=4 eE=6 dNW=2 dNE=3 dSE=0 dSW=1 Sh=10 Sv=10 Dp=2 Dn=4 passes=3
+3,4,S4,510,0,1,0,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=141 u7=4 u8=0 u9=4 u10=0 u11=4 u12=0 u13=5 u14=0 eN=5 eS=2 eW=3 eE=5 dNW=1 dNE=3 dSE=0 dSW=2 Sh=7 Sv=8 Dp=1 Dn=5 passes=392
+3,4,S5,511,1,1,1,1,1,circle 1 u1=0 u2=47 u3=47 u4=24 u5=22 u6=0 u7=0 u8=0 u9=0 u10=0 u11=0 u12=0 u13=0 u14=0 eN=0 eS=0 eW=0 eE=0 dNW=0 dNE=0 dSE=0 dSW=0 Sh=47 Sv=47 Dp=22 Dn=24 pass
+3,4,S6,512,1,1,1,1,1,circle 1 u1=0 u2=19 u3=18 u4=9 u5=7 u6=0 u7=0 u8=0 u9=0 u10=0 u11=0 u12=0 u13=0 u14=0 eN=0 eS=0 eW=0 eE=0 dNW=0 dNE=0 dSE=0 dSW=0 Sh=18 Sv=19 Dp=7 Dn=9 passes=3
+3,4,S7,513,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=3364 u7=0 u8=0 u9=0 u10=0 u11=0 u12=0 u13=0 u14=0 eN=58 eS=58 eW=58 eE=58 dNW=0 dNE=0 dSE=0 dSW=0 Sh=116 Sv=116 Dp=0 Dn=0 p
+3,4,S8,514,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=3279 u7=29 u8=0 u9=29 u10=0 u11=29 u12=0 u13=29 u14=0 eN=0 eS=1 eW=0 eE=0 dNW=8 dNE=8 dSE=7 dSW=8 Sh=1 Sv=0 Dp=15 Dn=16 pas
+3,4,S9,515,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=67 u5=66 u6=0 u7=0 u8=0 u9=0 u10=0 u11=0 u12=0 u13=0 u14=0 eN=0 eS=0 eW=0 eE=0 dNW=0 dNE=0 dSE=0 dSW=0 Sh=0 Sv=0 Dp=66 Dn=67 passes=3
+3,4,S10,516,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=1361 u7=28 u8=0 u9=0 u10=0 u11=29 u12=0 u13=0 u14=0 eN=0 eS=57 eW=0 eE=0 dNW=8 dNE=8 dSE=0 dSW=0 Sh=57 Sv=0 Dp=8 Dn=8 passe
+3,4,S11,517,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=2762 u7=11 u8=0 u9=11 u10=0 u11=26 u12=0 u13=25 u14=0 eN=22 eS=23 eW=9 eE=7 dNW=3 dNE=10 dSE=2 dSW=9 Sh=45 Sv=16 Dp=5 Dn=19
+3,4,S12,518,0,0,1,1,1,circle 0 u1=0 u2=1 u3=55 u4=8 u5=8 u6=0 u7=0 u8=0 u9=0 u10=0 u11=0 u12=0 u13=0 u14=0 eN=0 eS=0 eW=0 eE=0 dNW=0 dNE=0 dSE=0 dSW=0 Sh=55 Sv=1 Dp=8 Dn=8 passes=392
+3,4,S13,519,1,0,0,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=2732 u7=18 u8=0 u9=18 u10=0 u11=18 u12=0 u13=17 u14=0 eN=15 eS=17 eW=16 eE=15 dNW=7 dNE=7 dSE=8 dSW=7 Sh=32 Sv=31 Dp=15 Dn=
+3,4,M1,520,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=1956 u7=0 u8=0 u9=0 u10=0 u11=0 u12=0 u13=0 u14=0 eN=82 eS=82 eW=82 eE=82 dNW=0 dNE=0 dSE=0 dSW=0 Sh=164 Sv=164 Dp=0 Dn=0 p
+3,4,M2,521,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=3925 u7=19 u8=0 u9=19 u10=0 u11=19 u12=0 u13=21 u14=0 eN=85 eS=80 eW=80 eE=85 dNW=5 dNE=9 dSE=5 dSW=9 Sh=165 Sv=165 Dp=10 D
+3,1,T1,500,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=1476 u7=24 u8=0 u9=24 u10=0 u11=24 u12=0 u13=24 u14=0 eN=20 eS=20 eW=20 eE=20 dNW=6 dNE=6 dSE=6 dSW=6 Sh=40 Sv=40 Dp=12 Dn=
+3,1,T2,501,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=1836 u7=27 u8=0 u9=27 u10=0 u11=27 u12=0 u13=27 u14=0 eN=24 eS=24 eW=24 eE=24 dNW=9 dNE=9 dSE=9 dSW=9 Sh=48 Sv=48 Dp=18 Dn=
+3,1,T3,502,0,1,0,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=960 u7=20 u8=0 u9=20 u10=0 u11=20 u12=0 u13=20 u14=0 eN=16 eS=16 eW=16 eE=16 dNW=0 dNE=0 dSE=0 dSW=0 Sh=32 Sv=32 Dp=0 Dn=0 
+3,1,T4,503,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=4904 u7=44 u8=0 u9=44 u10=0 u11=44 u12=0 u13=44 u14=0 eN=38 eS=38 eW=38 eE=38 dNW=16 dNE=16 dSE=16 dSW=16 Sh=76 Sv=76 Dp=32
+3,1,T5,504,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=999 u7=22 u8=0 u9=22 u10=0 u11=22 u12=0 u13=22 u14=0 eN=19 eS=19 eW=19 eE=19 dNW=8 dNE=8 dSE=8 dSW=8 Sh=38 Sv=38 Dp=16 Dn=1
+3,1,T6,505,0,1,0,0,1,circle 0 u1=0 u2=0 u3=8273 u4=0 u5=0 u6=692 u7=10 u8=0 u9=8 u10=3 u11=9 u12=1 u13=7 u14=2 eN=1201 eS=827 eW=6 eE=1 dNW=1 dNE=1 dSE=2 dSW=1 Sh=10301 Sv=7 Dp=3 Dn
+3,1,T7,506,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=3438 u7=49 u8=0 u9=51 u10=0 u11=49 u12=0 u13=52 u14=0 eN=45 eS=40 eW=40 eE=46 dNW=15 dNE=20 dSE=20 dSW=21 Sh=85 Sv=86 Dp=35
+3,1,S1,507,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=2595 u7=17 u8=0 u9=17 u10=0 u11=16 u12=0 u13=18 u14=0 eN=15 eS=13 eW=13 eE=15 dNW=6 dNE=6 dSE=6 dSW=7 Sh=28 Sv=28 Dp=12 Dn=
+3,1,S2,508,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=591 u7=8 u8=0 u9=8 u10=0 u11=9 u12=0 u13=8 u14=0 eN=7 eS=8 eW=9 eE=5 dNW=3 dNE=3 dSE=3 dSW=4 Sh=15 Sv=14 Dp=6 Dn=7 passes=3
+3,1,S3,509,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=296 u7=6 u8=0 u9=5 u10=0 u11=6 u12=0 u13=6 u14=0 eN=5 eS=5 eW=4 eE=6 dNW=2 dNE=3 dSE=0 dSW=1 Sh=10 Sv=10 Dp=2 Dn=4 passes=3
+3,1,S4,510,0,1,0,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=141 u7=4 u8=0 u9=4 u10=0 u11=4 u12=0 u13=5 u14=0 eN=5 eS=2 eW=3 eE=5 dNW=1 dNE=3 dSE=0 dSW=2 Sh=7 Sv=8 Dp=1 Dn=5 passes=392
+3,1,S5,511,1,1,1,1,1,circle 1 u1=0 u2=47 u3=47 u4=24 u5=22 u6=0 u7=0 u8=0 u9=0 u10=0 u11=0 u12=0 u13=0 u14=0 eN=0 eS=0 eW=0 eE=0 dNW=0 dNE=0 dSE=0 dSW=0 Sh=47 Sv=47 Dp=22 Dn=24 pass
+3,1,S6,512,1,1,1,1,1,circle 1 u1=0 u2=19 u3=18 u4=9 u5=7 u6=0 u7=0 u8=0 u9=0 u10=0 u11=0 u12=0 u13=0 u14=0 eN=0 eS=0 eW=0 eE=0 dNW=0 dNE=0 dSE=0 dSW=0 Sh=18 Sv=19 Dp=7 Dn=9 passes=3
+3,1,S7,513,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=3364 u7=0 u8=0 u9=0 u10=0 u11=0 u12=0 u13=0 u14=0 eN=58 eS=58 eW=58 eE=58 dNW=0 dNE=0 dSE=0 dSW=0 Sh=116 Sv=116 Dp=0 Dn=0 p
+3,1,S8,514,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=3279 u7=29 u8=0 u9=29 u10=0 u11=29 u12=0 u13=29 u14=0 eN=0 eS=1 eW=0 eE=0 dNW=8 dNE=8 dSE=7 dSW=8 Sh=1 Sv=0 Dp=15 Dn=16 pas
+3,1,S9,515,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=67 u5=66 u6=0 u7=0 u8=0 u9=0 u10=0 u11=0 u12=0 u13=0 u14=0 eN=0 eS=0 eW=0 eE=0 dNW=0 dNE=0 dSE=0 dSW=0 Sh=0 Sv=0 Dp=66 Dn=67 passes=3
+3,1,S10,516,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=1361 u7=28 u8=0 u9=0 u10=0 u11=29 u12=0 u13=0 u14=0 eN=0 eS=57 eW=0 eE=0 dNW=8 dNE=8 dSE=0 dSW=0 Sh=57 Sv=0 Dp=8 Dn=8 passe
+3,1,S11,517,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=2762 u7=11 u8=0 u9=11 u10=0 u11=26 u12=0 u13=25 u14=0 eN=22 eS=23 eW=9 eE=7 dNW=3 dNE=10 dSE=2 dSW=9 Sh=45 Sv=16 Dp=5 Dn=19
+3,1,S12,518,0,0,1,1,1,circle 0 u1=0 u2=1 u3=55 u4=8 u5=8 u6=0 u7=0 u8=0 u9=0 u10=0 u11=0 u12=0 u13=0 u14=0 eN=0 eS=0 eW=0 eE=0 dNW=0 dNE=0 dSE=0 dSW=0 Sh=55 Sv=1 Dp=8 Dn=8 passes=392
+3,1,S13,519,1,0,0,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=2732 u7=18 u8=0 u9=18 u10=0 u11=18 u12=0 u13=17 u14=0 eN=15 eS=17 eW=16 eE=15 dNW=7 dNE=7 dSE=8 dSW=7 Sh=32 Sv=31 Dp=15 Dn=
+3,1,M1,520,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=1956 u7=0 u8=0 u9=0 u10=0 u11=0 u12=0 u13=0 u14=0 eN=82 eS=82 eW=82 eE=82 dNW=0 dNE=0 dSE=0 dSW=0 Sh=164 Sv=164 Dp=0 Dn=0 p
+3,1,M2,521,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=3925 u7=19 u8=0 u9=19 u10=0 u11=19 u12=0 u13=21 u14=0 eN=85 eS=80 eW=80 eE=85 dNW=5 dNE=9 dSE=5 dSW=9 Sh=165 Sv=165 Dp=10 D
+10,4,T1,500,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=1476 u7=24 u8=0 u9=24 u10=0 u11=24 u12=0 u13=24 u14=0 eN=20 eS=20 eW=20 eE=20 dNW=6 dNE=6 dSE=6 dSW=6 Sh=40 Sv=40 Dp=12 Dn=
+10,4,T2,501,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=1836 u7=27 u8=0 u9=27 u10=0 u11=27 u12=0 u13=27 u14=0 eN=24 eS=24 eW=24 eE=24 dNW=9 dNE=9 dSE=9 dSW=9 Sh=48 Sv=48 Dp=18 Dn=
+10,4,T3,502,0,1,0,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=960 u7=20 u8=0 u9=20 u10=0 u11=20 u12=0 u13=20 u14=0 eN=16 eS=16 eW=16 eE=16 dNW=0 dNE=0 dSE=0 dSW=0 Sh=32 Sv=32 Dp=0 Dn=0 
+10,4,T4,503,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=4904 u7=44 u8=0 u9=44 u10=0 u11=44 u12=0 u13=44 u14=0 eN=38 eS=38 eW=38 eE=38 dNW=16 dNE=16 dSE=16 dSW=16 Sh=76 Sv=76 Dp=32
+10,4,T5,504,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=999 u7=22 u8=0 u9=22 u10=0 u11=22 u12=0 u13=22 u14=0 eN=19 eS=19 eW=19 eE=19 dNW=8 dNE=8 dSE=8 dSW=8 Sh=38 Sv=38 Dp=16 Dn=1
+10,4,T6,505,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=1476 u7=24 u8=0 u9=24 u10=0 u11=24 u12=0 u13=24 u14=0 eN=20 eS=20 eW=20 eE=20 dNW=6 dNE=6 dSE=6 dSW=6 Sh=40 Sv=40 Dp=12 Dn=
+10,4,T7,506,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=3438 u7=49 u8=0 u9=51 u10=0 u11=49 u12=0 u13=52 u14=0 eN=45 eS=40 eW=40 eE=46 dNW=15 dNE=20 dSE=20 dSW=21 Sh=85 Sv=86 Dp=35
+10,4,S1,507,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=2595 u7=17 u8=0 u9=17 u10=0 u11=16 u12=0 u13=18 u14=0 eN=15 eS=13 eW=13 eE=15 dNW=6 dNE=6 dSE=6 dSW=7 Sh=28 Sv=28 Dp=12 Dn=
+10,4,S2,508,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=591 u7=8 u8=0 u9=8 u10=0 u11=9 u12=0 u13=8 u14=0 eN=7 eS=8 eW=9 eE=5 dNW=3 dNE=3 dSE=3 dSW=4 Sh=15 Sv=14 Dp=6 Dn=7 passes=1
+10,4,S3,509,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=296 u7=6 u8=0 u9=5 u10=0 u11=6 u12=0 u13=6 u14=0 eN=5 eS=5 eW=4 eE=6 dNW=2 dNE=3 dSE=0 dSW=1 Sh=10 Sv=10 Dp=2 Dn=4 passes=1
+10,4,S4,510,0,1,0,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=141 u7=4 u8=0 u9=4 u10=0 u11=4 u12=0 u13=5 u14=0 eN=5 eS=2 eW=3 eE=5 dNW=1 dNE=3 dSE=0 dSW=2 Sh=7 Sv=8 Dp=1 Dn=5 passes=116
+10,4,S5,511,1,1,1,1,1,circle 1 u1=0 u2=47 u3=47 u4=24 u5=22 u6=0 u7=0 u8=0 u9=0 u10=0 u11=0 u12=0 u13=0 u14=0 eN=0 eS=0 eW=0 eE=0 dNW=0 dNE=0 dSE=0 dSW=0 Sh=47 Sv=47 Dp=22 Dn=24 pass
+10,4,S6,512,1,1,1,1,1,circle 1 u1=0 u2=19 u3=18 u4=9 u5=7 u6=0 u7=0 u8=0 u9=0 u10=0 u11=0 u12=0 u13=0 u14=0 eN=0 eS=0 eW=0 eE=0 dNW=0 dNE=0 dSE=0 dSW=0 Sh=18 Sv=19 Dp=7 Dn=9 passes=1
+10,4,S7,513,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=3364 u7=0 u8=0 u9=0 u10=0 u11=0 u12=0 u13=0 u14=0 eN=58 eS=58 eW=58 eE=58 dNW=0 dNE=0 dSE=0 dSW=0 Sh=116 Sv=116 Dp=0 Dn=0 p
+10,4,S8,514,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=3279 u7=29 u8=0 u9=29 u10=0 u11=29 u12=0 u13=29 u14=0 eN=0 eS=1 eW=0 eE=0 dNW=8 dNE=8 dSE=7 dSW=8 Sh=1 Sv=0 Dp=15 Dn=16 pas
+10,4,S9,515,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=67 u5=66 u6=0 u7=0 u8=0 u9=0 u10=0 u11=0 u12=0 u13=0 u14=0 eN=0 eS=0 eW=0 eE=0 dNW=0 dNE=0 dSE=0 dSW=0 Sh=0 Sv=0 Dp=66 Dn=67 passes=1
+10,4,S10,516,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=1361 u7=28 u8=0 u9=0 u10=0 u11=29 u12=0 u13=0 u14=0 eN=0 eS=57 eW=0 eE=0 dNW=8 dNE=8 dSE=0 dSW=0 Sh=57 Sv=0 Dp=8 Dn=8 passe
+10,4,S11,517,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=2762 u7=11 u8=0 u9=11 u10=0 u11=26 u12=0 u13=25 u14=0 eN=22 eS=23 eW=9 eE=7 dNW=3 dNE=10 dSE=2 dSW=9 Sh=45 Sv=16 Dp=5 Dn=19
+10,4,S12,518,0,0,1,1,1,circle 0 u1=0 u2=1 u3=55 u4=8 u5=8 u6=0 u7=0 u8=0 u9=0 u10=0 u11=0 u12=0 u13=0 u14=0 eN=0 eS=0 eW=0 eE=0 dNW=0 dNE=0 dSE=0 dSW=0 Sh=55 Sv=1 Dp=8 Dn=8 passes=116
+10,4,S13,519,1,0,0,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=2732 u7=18 u8=0 u9=18 u10=0 u11=18 u12=0 u13=17 u14=0 eN=15 eS=17 eW=16 eE=15 dNW=7 dNE=7 dSE=8 dSW=7 Sh=32 Sv=31 Dp=15 Dn=
+10,4,M1,520,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=1956 u7=0 u8=0 u9=0 u10=0 u11=0 u12=0 u13=0 u14=0 eN=82 eS=82 eW=82 eE=82 dNW=0 dNE=0 dSE=0 dSW=0 Sh=164 Sv=164 Dp=0 Dn=0 p
+10,4,M2,521,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=3925 u7=19 u8=0 u9=19 u10=0 u11=19 u12=0 u13=21 u14=0 eN=85 eS=80 eW=80 eE=85 dNW=5 dNE=9 dSE=5 dSW=9 Sh=165 Sv=165 Dp=10 D
+10,1,T1,500,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=1476 u7=24 u8=0 u9=24 u10=0 u11=24 u12=0 u13=24 u14=0 eN=20 eS=20 eW=20 eE=20 dNW=6 dNE=6 dSE=6 dSW=6 Sh=40 Sv=40 Dp=12 Dn=
+10,1,T2,501,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=1836 u7=27 u8=0 u9=27 u10=0 u11=27 u12=0 u13=27 u14=0 eN=24 eS=24 eW=24 eE=24 dNW=9 dNE=9 dSE=9 dSW=9 Sh=48 Sv=48 Dp=18 Dn=
+10,1,T3,502,0,1,0,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=960 u7=20 u8=0 u9=20 u10=0 u11=20 u12=0 u13=20 u14=0 eN=16 eS=16 eW=16 eE=16 dNW=0 dNE=0 dSE=0 dSW=0 Sh=32 Sv=32 Dp=0 Dn=0 
+10,1,T4,503,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=4904 u7=44 u8=0 u9=44 u10=0 u11=44 u12=0 u13=44 u14=0 eN=38 eS=38 eW=38 eE=38 dNW=16 dNE=16 dSE=16 dSW=16 Sh=76 Sv=76 Dp=32
+10,1,T5,504,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=999 u7=22 u8=0 u9=22 u10=0 u11=22 u12=0 u13=22 u14=0 eN=19 eS=19 eW=19 eE=19 dNW=8 dNE=8 dSE=8 dSW=8 Sh=38 Sv=38 Dp=16 Dn=1
+10,1,T6,505,0,1,0,0,1,circle 0 u1=0 u2=0 u3=2855 u4=0 u5=0 u6=606 u7=9 u8=2 u9=7 u10=0 u11=9 u12=1 u13=5 u14=1 eN=4194 eS=4241 eW=3 eE=2 dNW=2 dNE=2 dSE=2 dSW=1 Sh=11290 Sv=5 Dp=4 Dn
+10,1,T7,506,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=3438 u7=49 u8=0 u9=51 u10=0 u11=49 u12=0 u13=52 u14=0 eN=45 eS=40 eW=40 eE=46 dNW=15 dNE=20 dSE=20 dSW=21 Sh=85 Sv=86 Dp=35
+10,1,S1,507,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=2595 u7=17 u8=0 u9=17 u10=0 u11=16 u12=0 u13=18 u14=0 eN=15 eS=13 eW=13 eE=15 dNW=6 dNE=6 dSE=6 dSW=7 Sh=28 Sv=28 Dp=12 Dn=
+10,1,S2,508,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=591 u7=8 u8=0 u9=8 u10=0 u11=9 u12=0 u13=8 u14=0 eN=7 eS=8 eW=9 eE=5 dNW=3 dNE=3 dSE=3 dSW=4 Sh=15 Sv=14 Dp=6 Dn=7 passes=1
+10,1,S3,509,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=296 u7=6 u8=0 u9=5 u10=0 u11=6 u12=0 u13=6 u14=0 eN=5 eS=5 eW=4 eE=6 dNW=2 dNE=3 dSE=0 dSW=1 Sh=10 Sv=10 Dp=2 Dn=4 passes=1
+10,1,S4,510,0,1,0,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=141 u7=4 u8=0 u9=4 u10=0 u11=4 u12=0 u13=5 u14=0 eN=5 eS=2 eW=3 eE=5 dNW=1 dNE=3 dSE=0 dSW=2 Sh=7 Sv=8 Dp=1 Dn=5 passes=116
+10,1,S5,511,1,1,1,1,1,circle 1 u1=0 u2=47 u3=47 u4=24 u5=22 u6=0 u7=0 u8=0 u9=0 u10=0 u11=0 u12=0 u13=0 u14=0 eN=0 eS=0 eW=0 eE=0 dNW=0 dNE=0 dSE=0 dSW=0 Sh=47 Sv=47 Dp=22 Dn=24 pass
+10,1,S6,512,1,1,1,1,1,circle 1 u1=0 u2=19 u3=18 u4=9 u5=7 u6=0 u7=0 u8=0 u9=0 u10=0 u11=0 u12=0 u13=0 u14=0 eN=0 eS=0 eW=0 eE=0 dNW=0 dNE=0 dSE=0 dSW=0 Sh=18 Sv=19 Dp=7 Dn=9 passes=1
+10,1,S7,513,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=3364 u7=0 u8=0 u9=0 u10=0 u11=0 u12=0 u13=0 u14=0 eN=58 eS=58 eW=58 eE=58 dNW=0 dNE=0 dSE=0 dSW=0 Sh=116 Sv=116 Dp=0 Dn=0 p
+10,1,S8,514,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=3279 u7=29 u8=0 u9=29 u10=0 u11=29 u12=0 u13=29 u14=0 eN=0 eS=1 eW=0 eE=0 dNW=8 dNE=8 dSE=7 dSW=8 Sh=1 Sv=0 Dp=15 Dn=16 pas
+10,1,S9,515,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=67 u5=66 u6=0 u7=0 u8=0 u9=0 u10=0 u11=0 u12=0 u13=0 u14=0 eN=0 eS=0 eW=0 eE=0 dNW=0 dNE=0 dSE=0 dSW=0 Sh=0 Sv=0 Dp=66 Dn=67 passes=1
+10,1,S10,516,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=1361 u7=28 u8=0 u9=0 u10=0 u11=29 u12=0 u13=0 u14=0 eN=0 eS=57 eW=0 eE=0 dNW=8 dNE=8 dSE=0 dSW=0 Sh=57 Sv=0 Dp=8 Dn=8 passe
+10,1,S11,517,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=2762 u7=11 u8=0 u9=11 u10=0 u11=26 u12=0 u13=25 u14=0 eN=22 eS=23 eW=9 eE=7 dNW=3 dNE=10 dSE=2 dSW=9 Sh=45 Sv=16 Dp=5 Dn=19
+10,1,S12,518,0,0,1,1,1,circle 0 u1=0 u2=1 u3=55 u4=8 u5=8 u6=0 u7=0 u8=0 u9=0 u10=0 u11=0 u12=0 u13=0 u14=0 eN=0 eS=0 eW=0 eE=0 dNW=0 dNE=0 dSE=0 dSW=0 Sh=55 Sv=1 Dp=8 Dn=8 passes=116
+10,1,S13,519,1,0,0,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=2732 u7=18 u8=0 u9=18 u10=0 u11=18 u12=0 u13=17 u14=0 eN=15 eS=17 eW=16 eE=15 dNW=7 dNE=7 dSE=8 dSW=7 Sh=32 Sv=31 Dp=15 Dn=
+10,1,M1,520,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=1956 u7=0 u8=0 u9=0 u10=0 u11=0 u12=0 u13=0 u14=0 eN=82 eS=82 eW=82 eE=82 dNW=0 dNE=0 dSE=0 dSW=0 Sh=164 Sv=164 Dp=0 Dn=0 p
+10,1,M2,521,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=3925 u7=19 u8=0 u9=19 u10=0 u11=19 u12=0 u13=21 u14=0 eN=85 eS=80 eW=80 eE=85 dNW=5 dNE=9 dSE=5 dSW=9 Sh=165 Sv=165 Dp=10 D
+18,4,T1,500,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=1476 u7=24 u8=0 u9=24 u10=0 u11=24 u12=0 u13=24 u14=0 eN=20 eS=20 eW=20 eE=20 dNW=6 dNE=6 dSE=6 dSW=6 Sh=40 Sv=40 Dp=12 Dn=
+18,4,T2,501,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=1836 u7=27 u8=0 u9=27 u10=0 u11=27 u12=0 u13=27 u14=0 eN=24 eS=24 eW=24 eE=24 dNW=9 dNE=9 dSE=9 dSW=9 Sh=48 Sv=48 Dp=18 Dn=
+18,4,T3,502,0,1,0,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=960 u7=20 u8=0 u9=20 u10=0 u11=20 u12=0 u13=20 u14=0 eN=16 eS=16 eW=16 eE=16 dNW=0 dNE=0 dSE=0 dSW=0 Sh=32 Sv=32 Dp=0 Dn=0 
+18,4,T4,503,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=4904 u7=44 u8=0 u9=44 u10=0 u11=44 u12=0 u13=44 u14=0 eN=38 eS=38 eW=38 eE=38 dNW=16 dNE=16 dSE=16 dSW=16 Sh=76 Sv=76 Dp=32
+18,4,T5,504,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=999 u7=22 u8=0 u9=22 u10=0 u11=22 u12=0 u13=22 u14=0 eN=19 eS=19 eW=19 eE=19 dNW=8 dNE=8 dSE=8 dSW=8 Sh=38 Sv=38 Dp=16 Dn=1
+18,4,T6,505,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=1476 u7=24 u8=0 u9=24 u10=0 u11=24 u12=0 u13=24 u14=0 eN=20 eS=20 eW=20 eE=20 dNW=6 dNE=6 dSE=6 dSW=6 Sh=40 Sv=40 Dp=12 Dn=
+18,4,T7,506,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=3438 u7=49 u8=0 u9=51 u10=0 u11=49 u12=0 u13=52 u14=0 eN=45 eS=40 eW=40 eE=46 dNW=15 dNE=20 dSE=20 dSW=21 Sh=85 Sv=86 Dp=35
+18,4,S1,507,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=2595 u7=17 u8=0 u9=17 u10=0 u11=16 u12=0 u13=18 u14=0 eN=15 eS=13 eW=13 eE=15 dNW=6 dNE=6 dSE=6 dSW=7 Sh=28 Sv=28 Dp=12 Dn=
+18,4,S2,508,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=591 u7=8 u8=0 u9=8 u10=0 u11=9 u12=0 u13=8 u14=0 eN=7 eS=8 eW=9 eE=5 dNW=3 dNE=3 dSE=3 dSW=4 Sh=15 Sv=14 Dp=6 Dn=7 passes=9
+18,4,S3,509,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=296 u7=6 u8=0 u9=5 u10=0 u11=6 u12=0 u13=6 u14=0 eN=5 eS=5 eW=4 eE=6 dNW=2 dNE=3 dSE=0 dSW=1 Sh=10 Sv=10 Dp=2 Dn=4 passes=9
+18,4,S4,510,0,1,0,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=141 u7=4 u8=0 u9=4 u10=0 u11=4 u12=0 u13=5 u14=0 eN=5 eS=2 eW=3 eE=5 dNW=1 dNE=3 dSE=0 dSW=2 Sh=7 Sv=8 Dp=1 Dn=5 passes=971
+18,4,S5,511,1,1,1,1,1,circle 1 u1=0 u2=47 u3=47 u4=24 u5=22 u6=0 u7=0 u8=0 u9=0 u10=0 u11=0 u12=0 u13=0 u14=0 eN=0 eS=0 eW=0 eE=0 dNW=0 dNE=0 dSE=0 dSW=0 Sh=47 Sv=47 Dp=22 Dn=24 pass
+18,4,S6,512,1,1,1,1,1,circle 1 u1=0 u2=19 u3=18 u4=9 u5=7 u6=0 u7=0 u8=0 u9=0 u10=0 u11=0 u12=0 u13=0 u14=0 eN=0 eS=0 eW=0 eE=0 dNW=0 dNE=0 dSE=0 dSW=0 Sh=18 Sv=19 Dp=7 Dn=9 passes=9
+18,4,S7,513,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=3364 u7=0 u8=0 u9=0 u10=0 u11=0 u12=0 u13=0 u14=0 eN=58 eS=58 eW=58 eE=58 dNW=0 dNE=0 dSE=0 dSW=0 Sh=116 Sv=116 Dp=0 Dn=0 p
+18,4,S8,514,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=3279 u7=29 u8=0 u9=29 u10=0 u11=29 u12=0 u13=29 u14=0 eN=0 eS=1 eW=0 eE=0 dNW=8 dNE=8 dSE=7 dSW=8 Sh=1 Sv=0 Dp=15 Dn=16 pas
+18,4,S9,515,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=67 u5=66 u6=0 u7=0 u8=0 u9=0 u10=0 u11=0 u12=0 u13=0 u14=0 eN=0 eS=0 eW=0 eE=0 dNW=0 dNE=0 dSE=0 dSW=0 Sh=0 Sv=0 Dp=66 Dn=67 passes=9
+18,4,S10,516,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=1361 u7=28 u8=0 u9=0 u10=0 u11=29 u12=0 u13=0 u14=0 eN=0 eS=57 eW=0 eE=0 dNW=8 dNE=8 dSE=0 dSW=0 Sh=57 Sv=0 Dp=8 Dn=8 passe
+18,4,S11,517,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=2762 u7=11 u8=0 u9=11 u10=0 u11=26 u12=0 u13=25 u14=0 eN=22 eS=23 eW=9 eE=7 dNW=3 dNE=10 dSE=2 dSW=9 Sh=45 Sv=16 Dp=5 Dn=19
+18,4,S12,518,0,0,1,1,1,circle 0 u1=0 u2=1 u3=55 u4=8 u5=8 u6=0 u7=0 u8=0 u9=0 u10=0 u11=0 u12=0 u13=0 u14=0 eN=0 eS=0 eW=0 eE=0 dNW=0 dNE=0 dSE=0 dSW=0 Sh=55 Sv=1 Dp=8 Dn=8 passes=971
+18,4,S13,519,1,0,0,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=2732 u7=18 u8=0 u9=18 u10=0 u11=18 u12=0 u13=17 u14=0 eN=15 eS=17 eW=16 eE=15 dNW=7 dNE=7 dSE=8 dSW=7 Sh=32 Sv=31 Dp=15 Dn=
+18,4,M1,520,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=1956 u7=0 u8=0 u9=0 u10=0 u11=0 u12=0 u13=0 u14=0 eN=82 eS=82 eW=82 eE=82 dNW=0 dNE=0 dSE=0 dSW=0 Sh=164 Sv=164 Dp=0 Dn=0 p
+18,4,M2,521,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=3925 u7=19 u8=0 u9=19 u10=0 u11=19 u12=0 u13=21 u14=0 eN=85 eS=80 eW=80 eE=85 dNW=5 dNE=9 dSE=5 dSW=9 Sh=165 Sv=165 Dp=10 D
+18,1,T1,500,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=1476 u7=24 u8=0 u9=24 u10=0 u11=24 u12=0 u13=24 u14=0 eN=20 eS=20 eW=20 eE=20 dNW=6 dNE=6 dSE=6 dSW=6 Sh=40 Sv=40 Dp=12 Dn=
+18,1,T2,501,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=1836 u7=27 u8=0 u9=27 u10=0 u11=27 u12=0 u13=27 u14=0 eN=24 eS=24 eW=24 eE=24 dNW=9 dNE=9 dSE=9 dSW=9 Sh=48 Sv=48 Dp=18 Dn=
+18,1,T3,502,0,1,0,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=960 u7=20 u8=0 u9=20 u10=0 u11=20 u12=0 u13=20 u14=0 eN=16 eS=16 eW=16 eE=16 dNW=0 dNE=0 dSE=0 dSW=0 Sh=32 Sv=32 Dp=0 Dn=0 
+18,1,T4,503,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=4904 u7=44 u8=0 u9=44 u10=0 u11=44 u12=0 u13=44 u14=0 eN=38 eS=38 eW=38 eE=38 dNW=16 dNE=16 dSE=16 dSW=16 Sh=76 Sv=76 Dp=32
+18,1,T5,504,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=999 u7=22 u8=0 u9=22 u10=0 u11=22 u12=0 u13=22 u14=0 eN=19 eS=19 eW=19 eE=19 dNW=8 dNE=8 dSE=8 dSW=8 Sh=38 Sv=38 Dp=16 Dn=1
+18,1,T6,505,0,1,0,0,1,circle 0 u1=0 u2=0 u3=6459 u4=0 u5=0 u6=974 u7=10 u8=1 u9=5 u10=3 u11=9 u12=1 u13=9 u14=1 eN=1813 eS=1857 eW=4 eE=1 dNW=0 dNE=0 dSE=0 dSW=2 Sh=10129 Sv=5 Dp=0 D
+18,1,T7,506,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=3438 u7=49 u8=0 u9=51 u10=0 u11=49 u12=0 u13=52 u14=0 eN=45 eS=40 eW=40 eE=46 dNW=15 dNE=20 dSE=20 dSW=21 Sh=85 Sv=86 Dp=35
+18,1,S1,507,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=2595 u7=17 u8=0 u9=17 u10=0 u11=16 u12=0 u13=18 u14=0 eN=15 eS=13 eW=13 eE=15 dNW=6 dNE=6 dSE=6 dSW=7 Sh=28 Sv=28 Dp=12 Dn=
+18,1,S2,508,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=591 u7=8 u8=0 u9=8 u10=0 u11=9 u12=0 u13=8 u14=0 eN=7 eS=8 eW=9 eE=5 dNW=3 dNE=3 dSE=3 dSW=4 Sh=15 Sv=14 Dp=6 Dn=7 passes=9
+18,1,S3,509,1,1,1,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=296 u7=6 u8=0 u9=5 u10=0 u11=6 u12=0 u13=6 u14=0 eN=5 eS=5 eW=4 eE=6 dNW=2 dNE=3 dSE=0 dSW=1 Sh=10 Sv=10 Dp=2 Dn=4 passes=9
+18,1,S4,510,0,1,0,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=141 u7=4 u8=0 u9=4 u10=0 u11=4 u12=0 u13=5 u14=0 eN=5 eS=2 eW=3 eE=5 dNW=1 dNE=3 dSE=0 dSW=2 Sh=7 Sv=8 Dp=1 Dn=5 passes=971
+18,1,S5,511,1,1,1,1,1,circle 1 u1=0 u2=47 u3=47 u4=24 u5=22 u6=0 u7=0 u8=0 u9=0 u10=0 u11=0 u12=0 u13=0 u14=0 eN=0 eS=0 eW=0 eE=0 dNW=0 dNE=0 dSE=0 dSW=0 Sh=47 Sv=47 Dp=22 Dn=24 pass
+18,1,S6,512,1,1,1,1,1,circle 1 u1=0 u2=19 u3=18 u4=9 u5=7 u6=0 u7=0 u8=0 u9=0 u10=0 u11=0 u12=0 u13=0 u14=0 eN=0 eS=0 eW=0 eE=0 dNW=0 dNE=0 dSE=0 dSW=0 Sh=18 Sv=19 Dp=7 Dn=9 passes=9
+18,1,S7,513,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=3364 u7=0 u8=0 u9=0 u10=0 u11=0 u12=0 u13=0 u14=0 eN=58 eS=58 eW=58 eE=58 dNW=0 dNE=0 dSE=0 dSW=0 Sh=116 Sv=116 Dp=0 Dn=0 p
+18,1,S8,514,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=3279 u7=29 u8=0 u9=29 u10=0 u11=29 u12=0 u13=29 u14=0 eN=0 eS=1 eW=0 eE=0 dNW=8 dNE=8 dSE=7 dSW=8 Sh=1 Sv=0 Dp=15 Dn=16 pas
+18,1,S9,515,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=67 u5=66 u6=0 u7=0 u8=0 u9=0 u10=0 u11=0 u12=0 u13=0 u14=0 eN=0 eS=0 eW=0 eE=0 dNW=0 dNE=0 dSE=0 dSW=0 Sh=0 Sv=0 Dp=66 Dn=67 passes=9
+18,1,S10,516,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=1361 u7=28 u8=0 u9=0 u10=0 u11=29 u12=0 u13=0 u14=0 eN=0 eS=57 eW=0 eE=0 dNW=8 dNE=8 dSE=0 dSW=0 Sh=57 Sv=0 Dp=8 Dn=8 passe
+18,1,S11,517,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=2762 u7=11 u8=0 u9=11 u10=0 u11=26 u12=0 u13=25 u14=0 eN=22 eS=23 eW=9 eE=7 dNW=3 dNE=10 dSE=2 dSW=9 Sh=45 Sv=16 Dp=5 Dn=19
+18,1,S12,518,0,0,1,1,1,circle 0 u1=0 u2=1 u3=55 u4=8 u5=8 u6=0 u7=0 u8=0 u9=0 u10=0 u11=0 u12=0 u13=0 u14=0 eN=0 eS=0 eW=0 eE=0 dNW=0 dNE=0 dSE=0 dSW=0 Sh=55 Sv=1 Dp=8 Dn=8 passes=971
+18,1,S13,519,1,0,0,1,1,circle 1 u1=0 u2=0 u3=0 u4=0 u5=0 u6=2732 u7=18 u8=0 u9=18 u10=0 u11=18 u12=0 u13=17 u14=0 eN=15 eS=17 eW=16 eE=15 dNW=7 dNE=7 dSE=8 dSW=7 Sh=32 Sv=31 Dp=15 Dn=
+18,1,M1,520,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=1956 u7=0 u8=0 u9=0 u10=0 u11=0 u12=0 u13=0 u14=0 eN=82 eS=82 eW=82 eE=82 dNW=0 dNE=0 dSE=0 dSW=0 Sh=164 Sv=164 Dp=0 Dn=0 p
+18,1,M2,521,0,0,1,1,1,circle 0 u1=0 u2=0 u3=0 u4=0 u5=0 u6=3925 u7=19 u8=0 u9=19 u10=0 u11=19 u12=0 u13=21 u14=0 eN=85 eS=80 eW=80 eE=85 dNW=5 dNE=9 dSE=5 dSW=9 Sh=165 Sv=165 Dp=10 D
